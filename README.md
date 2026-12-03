@@ -1,0 +1,165 @@
+# Ligand-blind ceilings and invisible binding sites in integrin selectivity benchmarks
+
+Code, input tables and figures for the manuscript of the same title.
+
+Everything here is deterministic and runs on a laptop in under a minute. No GPU,
+no model weights, no network access. The only stochastic component is a
+permutation test, and its seed is fixed in the source (`20261204`).
+
+## What this is
+
+The reference dataset for integrin subtype selectivity is the 34-ligand ×
+6-subtype IC50 matrix of Kapp et al. (2017). This repository audits that
+dataset, and the way it is customarily subsetted and fed to sequence models,
+against two bounds that require no model at all:
+
+- a **ligand-only** predictor, which reads the ligand and ignores the subtype;
+- a **ligand-blind** predictor, which ignores the ligand entirely and applies
+  one fixed ranking of the six subtypes to every compound.
+
+Both are trivial. The point is what they reveal about the benchmark.
+
+## The three findings
+
+**1. The ligand-blind ceiling is 0.789.** Enumerating all 720 fixed subtype
+orderings and keeping the best gives a C-index of 0.7888 over the 161 strictly
+resolvable directional pairs. A method that reads no chemistry at all is
+therefore already most of the way to the top of the achievable range. The
+ligand-only predictor, by contrast, scores exactly 0.500 — that is an identity
+of the pairwise framing, not an empirical baseline.
+
+**2. The subset usually chosen as the benchmark core has zero discriminative
+power.** For the αvβ3/αvβ5 pair, all 23 resolvable comparisons point the same
+direction, so the ligand-blind ceiling is 1.000. Any two methods that both
+predict the majority direction are indistinguishable on this subset, however
+they differ elsewhere.
+
+**3. Whether the binding site reaches the model is decided by construct
+length.** When a heterodimeric receptor is concatenated α-then-β into a single
+sequence and chunked by a sliding window, the RGD site falls outside every
+window unless the α chain is long enough. The threshold is exactly **581
+residues**, and two of the six subtypes miss it by 17 and 24 residues. This is
+a property of the sequence bookkeeping, not of the biology, and neither
+PSICHIC nor DeepPurpose emits a warning when it happens.
+
+A leave-one-cluster-out analysis (Butina clustering on Tanimoto similarity,
+2000 permutations) is included. Its result is reported as a **detection floor**,
+not as a p-value: at the main threshold, 83.7% of random regroupings also give
+Δ = 0, so the observed Δ = 0 is uninformative on its own. The honest statement
+is "no detectable effect at this sample size", not "no effect".
+
+## Reproducing the results
+
+Two interpreters are needed. They are not merged here because the RDKit build
+and the matplotlib build live in separate environments on the author's machine;
+merging them is left to the reader rather than claimed untested.
+
+**Environment A** — python 3.11, `numpy==2.2.6`, `matplotlib==3.10.9`:
+
+```bash
+python3.11 blind_baseline_diagnostics.py     # Results 1 and 2, ~2 s
+```
+
+```bash
+python3.11 window_threshold_scan.py          # Result 3, ~5 s
+```
+
+```bash
+python3.11 make_figures.py                   # Figures 1-3, ~10 s
+```
+
+**Environment B** — python 3.11, `rdkit==2026.9.3`, `numpy==2.4.6`,
+`pillow==13.0.0`:
+
+```bash
+python leave_one_cluster_out.py              # permutation test, ~30 s
+```
+
+```bash
+python near_duplicate_check.py               # Tanimoto audit, ~5 s
+```
+
+```bash
+python phase0_rdkit_gate.py                  # formula/stereo reconciliation
+```
+
+```bash
+python make_toc_graphic.py                   # TOC graphic, needs pillow
+```
+
+Every script resolves its inputs relative to its own location, so run them from
+this directory and keep the layout flat.
+
+`leave_one_cluster_out.py` computes each quantity twice — once by direct
+enumeration and once by a vectorised table lookup — and aborts if the two
+disagree on any of 12 checks, including a cross-check that reproduces
+leave-one-ligand-out when every ligand is placed in its own cluster.
+`blind_baseline_diagnostics.py` likewise regenerates
+`table1_pairwise_diagnostics.csv` rather than reading it, so the table cannot
+drift from the text.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `kapp2017_IC50_matrix.csv` | The 34 × 6 IC50 matrix, transcribed from Kapp et al. (2017) Tables 1 and 2. Censored values are preserved as such, not imputed. |
+| `ligands.csv` | Resolved ligand identities: PubChem CID, formula, InChIKey, SMILES, declared stereocentres and their provenance. |
+| `table1_pairwise_diagnostics.csv` | Per-subtype-pair diagnostics for all 15 pairs (regenerated, not hand-entered). |
+| `blind_baseline_diagnostics.py` | Results 1 and 2. |
+| `window_threshold_scan.py` | Result 3: reproduces the sliding-window control flow and locates the threshold by direct scan rather than by algebra. |
+| `leave_one_cluster_out.py` | Leave-one-cluster-out C-index plus the cluster-permutation null. |
+| `near_duplicate_check.py` | Duplicate and near-duplicate audit over the ligand set. |
+| `phase0_rdkit_gate.py` | Reconciles declared formulas and stereocentres against RDKit. |
+| `make_figures.py`, `make_toc_graphic.py` | Figures. Every number is recomputed, none is typed in. |
+| `LOCO_結果_20261204.txt` | Saved output of the permutation test, including the automatic warnings it emits when a p-value is not interpretable. |
+| `figure_captions.md` | Figure captions. |
+| `MANIFEST_MANUSCRIPT_V1.json(.ots)` | See "Priority timestamp" below. |
+
+Comments and saved outputs in this repository are in Traditional Chinese; the
+manuscript, this README and all identifiers are in English.
+
+The manuscript itself is **not** in this repository. It is listed in the
+manifest by hash only, so that its existence on the stamped date can be proven
+without disclosing it before submission.
+
+## Data provenance and licensing
+
+`kapp2017_IC50_matrix.csv` is transcribed by hand from Tables 1 and 2 of:
+
+> Kapp, S. J. et al. A Comprehensive Evaluation of the Activity and Selectivity
+> Profile of Ligands for RGD-binding Integrins. *Sci. Rep.* **7**, 39805 (2017).
+> DOI [10.1038/srep39805](https://doi.org/10.1038/srep39805)
+
+That article is open access under CC BY 4.0. The original tables are not
+published in any machine-readable form; this transcription is redistributed
+under the same CC BY 4.0 terms, with attribution to the original authors. Any
+transcription error is ours, and the file header records the exact source rows.
+
+`ligands.csv` is assembled from PubChem, which the U.S. National Library of
+Medicine places in the public domain.
+
+Code in this repository is MIT licensed; see `LICENSE`.
+
+## Priority timestamp
+
+`MANIFEST_MANUSCRIPT_V1.json` lists the SHA-256 of the first complete
+manuscript draft and of every script, input table and figure that produces a
+number appearing in it. `MANIFEST_MANUSCRIPT_V1.json.ots` is an OpenTimestamps
+proof anchoring that manifest to the Bitcoin blockchain.
+
+To verify:
+
+```bash
+ots verify MANIFEST_MANUSCRIPT_V1.json.ots
+```
+
+This proves only that the listed files existed in exactly their listed form at
+the stamped time. It discloses nothing about their contents, and it is not a
+claim of correctness.
+
+## Citation
+
+A preprint link and DOI will be added here when posted. Until then, cite this
+repository by its commit hash.
+
+Contact: luka@krixvon.com
