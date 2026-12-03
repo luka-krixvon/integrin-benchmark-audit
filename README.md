@@ -110,8 +110,10 @@ drift from the text.
 | `leave_one_cluster_out.py` | Leave-one-cluster-out C-index plus the cluster-permutation null. |
 | `near_duplicate_check.py` | Duplicate and near-duplicate audit over the ligand set. |
 | `phase0_rdkit_gate.py` | Reconciles declared formulas and stereocentres against RDKit. |
+| `chen_tiling_crosscheck.py` | Cross-checks the position-independent guarantee `w - stride` against the released tiling data of Chen (2026), pinned to commit `d6d06e4`. Reads nine published split rates; downloads nothing and runs no model. |
 | `make_figures.py`, `make_toc_graphic.py` | Figures. Every number is recomputed, none is typed in. |
 | `LOCO_結果_20261204.txt` | Saved output of the permutation test, including the automatic warnings it emits when a p-value is not interpretable. |
+| `CHEN交叉驗證_結果_20261204.txt` | Saved output of the cross-check above. |
 | `figure_captions.md` | Figure captions. |
 | `MANIFEST_MANUSCRIPT_V1.json(.ots)` | See "Priority timestamp" below. |
 
