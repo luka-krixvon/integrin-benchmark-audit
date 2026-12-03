@@ -157,7 +157,7 @@ def figure1(res, both):
         ax.text(0.5, top * 0.99, "0.500\nligand-only identity\n= median",
                 ha="center", va="top", fontsize=6.2, color=NEUTRAL,
                 linespacing=1.3)
-        ax.text(c - 0.012, top * 0.70, "%.3f\nreceptor-blind\nceiling" % c,
+        ax.text(c - 0.012, top * 0.70, "%.3f\nligand-blind\nceiling" % c,
                 ha="right", va="top", fontsize=6.2, color=ACCENT,
                 linespacing=1.3)
         ax.text(1.0 - c + 0.012, top * 0.47, "%.3f\n(mirror)" % (1.0 - c),
@@ -181,8 +181,12 @@ def figure2(rows, n_min=10):
     fig, ax = plt.subplots(figsize=(4.4, 3.5))
     fig.subplots_adjust(left=0.125, right=0.985, top=0.955, bottom=0.105)
 
+    # 2026-12-04：補入「三項同・內標準參考值差」。先前 ASSAY 只記塗覆蛋白
+    # 與濃度，avb6/avb8 被標成「完全相同」；SI 宣告的內標準參考值其實是
+    # 33 nM 對 100 nM。dict 的順序即 startswith 的比對順序,不可任意調動。
     style = {
-        "完全相同":      ("o", "#2166ac", "Identical assay conditions"),
+        "完全相同":      ("o", "#2166ac", "All four conditions identical"),
+        "三項同・內標準": ("D", "#2166ac", "Protein, coating, standard match;\nreference value differs 3x"),
         "同蛋白・濃度差": ("s", "#b2182b", "Same coating protein, 5x concentration"),
         # #9e9e9e 疊上 alpha=0.95 後對白底僅 2.52:1，未達非文字 3:1 → 改 TRI(3.54:1)
         "塗覆蛋白不同":  ("^", TRI, "Different coating protein"),
@@ -253,7 +257,7 @@ def figure2(rows, n_min=10):
                         fontsize=6.3, linespacing=1.25, color=INK, ha=ha,
                         arrowprops=dict(arrowstyle="-", lw=0.5, color="#888888"))
 
-    ax.set_xlabel("Mixing index  (1 $-$ receptor-blind C)")
+    ax.set_xlabel("Mixing index  (1 $-$ ligand-blind C)")
     ax.set_ylabel("Resolvable pairs  (n)")
     ax.set_xlim(-0.03, 0.60)
     ax.set_ylim(0, 29)
@@ -263,7 +267,8 @@ def figure2(rows, n_min=10):
     handles = [Line2D([], [], marker=style[k][0], color="none",
                       markerfacecolor=style[k][1], markeredgecolor="white",
                       markersize=5.5, label=style[k][2])
-               for k in ("完全相同", "同蛋白・濃度差", "塗覆蛋白不同") if k in seen]
+               for k in ("完全相同", "三項同・內標準", "同蛋白・濃度差",
+                         "塗覆蛋白不同") if k in seen]
     ax.legend(handles=handles, loc="upper right", frameon=False,
               bbox_to_anchor=(1.01, 1.02), handletextpad=0.5,
               borderpad=0.2, labelspacing=0.4)
@@ -273,13 +278,14 @@ def figure2(rows, n_min=10):
 def figure3():
     """
     左：PSICHIC 的滑窗覆蓋遮罩（αvβ6 串接 1086 殘基），RGD 介面格子落在未覆蓋區
-    中：α 鏈構築長度掃描，581 殘基的懸崖與五個模板的位置
+    中：α 鏈構築長度掃描,每個亞型對著自己的臨界值(700 − p_β,570–588)
     右：為什麼「距離 506 < 視窗寬 700」仍然失敗 —— 安全距離取決於 i mod 350
     """
     import numpy as np
     from window_threshold_scan import (
-        windows, filled, interface_indices, visible,
-        TEMPLATES, WINDOW, INTERVAL, ALPHA_ASP, BETA_ASP,
+        windows, filled, interface_indices, visible, max_visible_alpha,
+        TEMPLATES, WINDOW, INTERVAL,
+        ALPHA_ARG_CONTACT_1B, BETA_MIDAS_1B,
     )
 
     fig, axes = plt.subplots(1, 3, figsize=(6.73, 2.75),
@@ -339,20 +345,27 @@ def figure3():
 
     # ---------------- 中：構築長度 vs 臨界值 ----------------
     ax = axes[1]
-    thr = 581
     pretty = {"αvβ3": r"$\alpha$v$\beta$3", "αvβ6": r"$\alpha$v$\beta$6",
               "αvβ8": r"$\alpha$v$\beta$8", "α5β1": r"$\alpha$5$\beta$1",
               "最小構築": "minimal"}
     order = sorted(TEMPLATES, key=lambda t: t[2])
     ys = np.arange(len(order))
-    for y, (name, _pdb, a, b) in zip(ys, order):
-        vis = visible(a, b)
+    thrs = [max_visible_alpha(BETA_MIDAS_1B[t[5]]) for t in order]
+    # 臨界值隨 β 鏈而異 —— 畫成帶狀,再逐列標各自的刻度
+    ax.axvspan(min(thrs), max(thrs), color=INK, alpha=0.10, zorder=2)
+    for y, (name, _pdb, a, b, akey, bkey) in zip(ys, order):
+        pa, pb = ALPHA_ARG_CONTACT_1B[akey], BETA_MIDAS_1B[bkey]
+        thr = max_visible_alpha(pb)
+        vis = visible(a, b, pa, pb)
         # ⚠️ alpha 必須是 1.0。原本 0.82 讓 visible 長條變成 #4982bb，
         #    而 delta ≤ 0（未達臨界 → visible → 藍條）的標註是**白字畫在條內**，
         #    白 on #4982bb 只有 4.04:1，低於文字門檻 4.5。
         #    alpha=1.0 時白 on #2166ac = 5.90:1。
         ax.barh(y, a, height=0.58, color=OK if vis else BAD, alpha=1.0,
                 edgecolor="white", linewidth=0.5, zorder=3)
+        # 該列自己的臨界刻度
+        ax.plot([thr, thr], [y - 0.34, y + 0.34], color=INK, lw=1.1,
+                solid_capstyle="butt", zorder=6)
         delta = a - thr
         if delta > 0:                      # 超過臨界：標在 bar 右端外
             ax.text(a + 18, y, "%+d" % delta, fontsize=6.3, va="center",
@@ -360,17 +373,17 @@ def figure3():
         else:                              # 未達臨界：標在 bar 內，避開虛線
             ax.text(a - 18, y, "%+d" % delta, fontsize=6.3, va="center",
                     ha="right", color="white", fontweight="bold", zorder=5)
-    ax.axvline(thr, color=INK, lw=1.2, ls="--", zorder=4)
     ax.set_yticks(ys)
     ax.set_yticklabels([pretty[t[0]] for t in order], fontsize=6.6)
     ax.set_xlim(0, 1180)
     ax.set_ylim(-0.78, len(order) + 0.30)
-    ax.text(thr - 16, len(order) + 0.22, "threshold\n$\\alpha$ = 581 aa",
+    ax.text(min(thrs) - 16, len(order) + 0.22,
+            "threshold = 700 $-$ $p_\\beta$\n%d$-$%d aa" % (min(thrs), max(thrs)),
             fontsize=6.2, color=INK, ha="right", va="top", linespacing=1.25)
-    ax.text(thr + 16, -0.68, "interface never filled $\\rightarrow$",
+    ax.text(max(thrs) + 16, -0.68, "interface never filled $\\rightarrow$",
             fontsize=5.8, color=BAD, ha="left", va="bottom")
     ax.set_xlabel("$\\alpha$-chain construct length (aa)")
-    ax.set_title("(b) A cliff at 581 aa", loc="left")
+    ax.set_title("(b) Each subtype, its own cliff", loc="left")
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.tick_params(length=2.5, left=False)
 
@@ -383,7 +396,8 @@ def figure3():
     ax.axhline(INTERVAL, color=NEUTRAL, lw=0.9, ls=":", zorder=3)
     ax.axhline(WINDOW, color=MUTED, lw=0.8, ls="--", zorder=3)  # #999999 僅 2.85
 
-    i_mod = ALPHA_ASP % INTERVAL
+    i0 = ALPHA_ARG_CONTACT_1B["av"] - 1        # 0-based 索引
+    i_mod = i0 % INTERVAL
     safe_here = WINDOW - i_mod - 1
     ax.axvline(i_mod, color="#777777", lw=0.8, ls="-", zorder=3)
     ax.scatter([i_mod], [safe_here], marker="o", s=26, facecolor="white",
@@ -394,19 +408,20 @@ def figure3():
             color=LABEL, ha="right", va="bottom")  # 文字：#777777 僅 4.48 < 4.5
     ax.text(4, INTERVAL - 14, "guarantee = 350", fontsize=5.8,
             color=NEUTRAL, ha="left", va="top")
-    ax.annotate("i = %d $\\Rightarrow$ safe\nonly to %d" % (ALPHA_ASP, safe_here),
+    ax.annotate("i = %d $\\Rightarrow$ safe\nonly to %d" % (i0, safe_here),
                 xy=(i_mod, safe_here), xytext=(i_mod - 18, 830),
                 textcoords="data", fontsize=5.9, color=INK,
                 ha="right", va="top", linespacing=1.25,
                 arrowprops=dict(arrowstyle="-", lw=0.5, color="#888888"), zorder=7)
 
-    for name, _pdb, a, b in TEMPLATES:
-        d = a - ALPHA_ASP + BETA_ASP
-        vis = visible(a, b)
+    for name, _pdb, a, b, akey, bkey in TEMPLATES:
+        pa, pb = ALPHA_ARG_CONTACT_1B[akey], BETA_MIDAS_1B[bkey]
+        d = a - pa + pb
+        vis = visible(a, b, pa, pb)
         ax.scatter([i_mod], [d], marker="o" if vis else "X", s=28,
                    facecolor=OK if vis else BAD, edgecolor="white",
                    linewidth=0.6, zorder=6)
-    ax.annotate("506, 499\nboth $<$ 700, both fail", xy=(i_mod, 503),
+    ax.annotate("506, 492\nboth $<$ 700, both fail", xy=(i_mod, 499),
                 xytext=(16, 4), textcoords="offset points", fontsize=5.8,
                 color=BAD, ha="left", va="center", linespacing=1.2,
                 arrowprops=dict(arrowstyle="-", lw=0.5, color=BAD), zorder=7)
@@ -415,7 +430,7 @@ def figure3():
                 fontsize=5.8, color=BAD, ha="left", va="center",
                 linespacing=1.2,
                 arrowprops=dict(arrowstyle="-", lw=0.5, color=BAD), zorder=7)
-    ax.annotate("353, 339\nboth pass", xy=(i_mod, 346),
+    ax.annotate("355, 339\nboth pass", xy=(i_mod, 347),
                 xytext=(16, -22), textcoords="offset points", fontsize=5.8,
                 color=OK, ha="left", va="center", linespacing=1.2,
                 arrowprops=dict(arrowstyle="-", lw=0.5, color=OK), zorder=7)
@@ -445,7 +460,7 @@ CAPTIONS = {
     ),
     "fig2_subset_selection_two_axes": (
         "Figure 2. Every subtype pair placed on two axes that must be read "
-        "together: the mixing index (1 - receptor-blind C) on the abscissa and the "
+        "together: the mixing index (1 - ligand-blind C) on the abscissa and the "
         "number of scorable ligand pairs on the ordinate. Marker shape encodes "
         "assay comparability. A pair is usable only outside both shaded regions: "
         "below n_min the mixing index is noise, and at mixing = 0 the subset has "
@@ -455,12 +470,16 @@ CAPTIONS = {
         "Figure 3. (a) Which residue pairs of a concatenated alpha-beta integrin "
         "enter the model at all, for a 700-residue window advancing in 350-residue "
         "steps; the RGD interface contact falls outside every window. (b) Five "
-        "construct lengths against the 581-residue threshold. (c) A 50%-overlapping "
-        "tiling fills (i, j) only when one window contains both indices, so the "
-        "guaranteed distance is 350 residues, not the 700-residue window width: at "
-        "i mod 350 = 349 the safe distance collapses to 350. Because i = 218 is "
-        "fixed by the alpha-v chain, the cutoff falls at an alpha-chain construct "
-        "length of exactly 581 aa, independent of beta-chain length."
+        "construct lengths, each against its own threshold: the cutoff is "
+        "700 minus the beta-chain MIDAS position, which ranges from 570 to 588 "
+        "across the family, so the shaded band spans every threshold and the tick "
+        "on each bar marks that pairing's own. (c) A 50%-overlapping tiling fills "
+        "(i, j) only when one window contains both indices, so the guaranteed "
+        "distance is 350 residues, not the 700-residue window width: at "
+        "i mod 350 = 349 the safe distance collapses to 350. The alpha-chain "
+        "contact sits inside the first 350 residues for every subtype, so the "
+        "threshold is set by the beta chain alone and does not depend on the "
+        "alpha-chain assignment or on beta-chain length."
     ),
 }
 

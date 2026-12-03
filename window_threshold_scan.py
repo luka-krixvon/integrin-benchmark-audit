@@ -10,9 +10,9 @@ Result 3 的全部數字，本機實測一次 —— 不用解析式推導當證
 
 驗證五件事：
   (A) 50% 重疊 tiling 實際保證的最大距離（宣稱 350，不是 700）
-  (B) α 鏈構築長度的臨界值（宣稱 581）與它和 β 鏈長的獨立性
+  (B) 可見的最大 α 構築長度 = 700 − p_β，以及它與 β 鏈長度無關
   (C) 五個模板的介面可見性
-  (D) ⚠️ 邊界：β 極短時「總長 ≤ 700 不分窗」會讓 α ≥ 581 仍可見 —— 找出該退化區
+  (D) ⚠️ 邊界：β 極短時「總長 ≤ 700 不分窗」會讓超長 α 仍可見 —— 找出該退化區
   (E) DeepPurpose 的 1000 殘基截斷何時先咬掉介面
 
 用法：/opt/homebrew/bin/python3.11 window_threshold_scan.py
@@ -22,9 +22,31 @@ WINDOW = 700      # PSICHIC 第 177 行的門檻，同時是視窗寬
 INTERVAL = 350    # 第 204 行
 MAX_SEQ_DP = 1000  # DeepPurpose MAX_SEQ_PROTEIN
 
-# RGD 位點的鏈內序號（成熟鏈編號）
-ALPHA_ASP = 218   # αv Asp218
-BETA_ASP = 119    # β 鏈 MIDAS Asp119
+# ---------------------------------------------------------------------------
+# 殘基編號約定 —— 兩個慣例在這裡交會，寫錯就差一位。
+#
+#   * 下面的數字是 **1-based 成熟蛋白編號**（signal peptide 已切除）。
+#     已用 RCSB `rcsb_polymer_entity_align` 核實：1L5G / 9CZD / 6OM2 / 4WK0
+#     四個模板的 `ref_beg_seq_id` 都正好等於該鏈 signal peptide 長度 + 1，
+#     因此「構築序列內的位置」恰好等於成熟蛋白編號。
+#   * 本檔其餘部分一律用 **0-based 索引**（重現 PSICHIC 的 Python 切片）。
+#     轉換只在 interface_indices() 裡做一次，別處不得再減一。
+#
+# β 鏈的 MIDAS Asp 位置**不是常數**。整合素文獻習慣以 β3 的編號稱之為
+# "Asp119"，但那是命名慣例，不是每條 β 鏈的實際位置：
+#
+#     β3 119 | β5 122 | β6 119 | β8 112 | β1 130      （成熟編號，UniProt）
+#
+# 把 119 套用到所有 β 鏈會讓 αvβ8 與 α5β1 的臨界值各錯 7 與 11 個殘基。
+# ---------------------------------------------------------------------------
+ALPHA_POS_1B = 218        # αv，與 RGD 的 Arg 形成鹽橋的 Asp（成熟編號）
+BETA_POS_1B = 119         # β3 的 MIDAS Asp，僅作為預設值
+
+# 成熟編號，UniProt: P05106 P18084 P18564 P26012 P05556
+BETA_MIDAS_1B = {"b1": 130, "b3": 119, "b5": 122, "b6": 119, "b8": 112}
+
+# α 鏈中與 RGD 的 Arg 作用的 Asp。α5 用的是自己的編號,不是 αv 的。
+ALPHA_ARG_CONTACT_1B = {"av": 218, "a5": 227}
 
 
 def windows(seq_len):
@@ -61,14 +83,28 @@ def closed_form(i, j):
     return abs(i - j) + (min(i, j) % INTERVAL) <= WINDOW - 1
 
 
-def interface_indices(alpha_len):
-    """串接 α+β 後，RGD 介面兩端的索引。"""
-    return ALPHA_ASP, alpha_len + BETA_ASP
+def interface_indices(alpha_len, alpha_pos=ALPHA_POS_1B, beta_pos=BETA_POS_1B):
+    """串接 α+β 後，RGD 介面兩端的 **0-based** 索引。
+
+    alpha_pos / beta_pos 是 1-based 成熟編號；這裡是全檔唯一做減一的地方。
+    """
+    return alpha_pos - 1, alpha_len + beta_pos - 1
 
 
-def visible(alpha_len, beta_len):
-    i, j = interface_indices(alpha_len)
+def visible(alpha_len, beta_len, alpha_pos=ALPHA_POS_1B, beta_pos=BETA_POS_1B):
+    i, j = interface_indices(alpha_len, alpha_pos, beta_pos)
     return filled(i, j, alpha_len + beta_len)
+
+
+def max_visible_alpha(beta_pos):
+    """可見的最大 α 鏈構築長度 = WINDOW - beta_pos。
+
+    推導：α 鏈的接觸殘基 0-based 索引 alpha_pos-1 < INTERVAL，故 ⌊i/350⌋ = 0，
+    唯一可用的窗是第 0 個 [0, 700)。要求 j = alpha_len + beta_pos - 1 <= 699，
+    即 alpha_len <= 700 - beta_pos。**與 alpha_pos 無關**（只要它小於 350），
+    也與 β 鏈長度無關。
+    """
+    return WINDOW - beta_pos
 
 
 # ---------------------------------------------------------------- (A)
@@ -127,7 +163,7 @@ def scan_threshold():
     print("(B) α 鏈構築長度的臨界值，以及它與 β 鏈長的關係")
     print("=" * 72)
     betas = [417, 421, 445, 481, 500, 692]
-    print("  %-8s %-10s %-s" % ("β 鏈長", "臨界 α", "狀態翻轉次數（掃 α=200..1200）"))
+    print("  %-8s %-10s %-s" % ("β 鏈長", "首個不可見 α", "狀態翻轉次數（掃 α=200..1200）"))
     thresholds = set()
     for b in betas:
         flips, prev, first_fail = [], None, None
@@ -142,100 +178,109 @@ def scan_threshold():
         print("  %-8d %-10s %d  %s" % (b, first_fail, len(flips), flips))
     print()
     if len(thresholds) == 1:
-        print("  >>> 臨界 α = %d，對全部 β 鏈長相同 ✓" % thresholds.pop())
+        print("  >>> 首個不可見的 α = %d（= 700 − p_β + 1，此處 p_β = %d），\n      對全部 β 鏈長相同 ✓" % (thresholds.pop(), BETA_POS_1B))
     else:
         print("  >>> ⚠️ 臨界值隨 β 改變：%s" % sorted(thresholds))
 
     # (D) 退化區：β 極短時總長 ≤ 700，不分窗
     print()
     print("=" * 72)
-    print("(D) ⚠️ 邊界檢查：β 多短時『不分窗』會讓 α ≥ 581 仍然可見")
+    print("(D) ⚠️ 邊界檢查：β 多短時『不分窗』會讓超長 α 仍然可見")
     print("=" * 72)
     # 三分類（Codex 2026-12-03 複核提出）：把「殘基不存在」與「未填」分開，
     # 否則 β ≤ 119 的越界格會被誤計為「安全」。
     vis = unf = und = 0
-    for a in range(581, 1201):
+    for a in range(max_visible_alpha(BETA_POS_1B) + 1, 1201):
         for b in range(0, 501):
-            if a < ALPHA_ASP + 1 or b < BETA_ASP + 1:
+            if a < ALPHA_POS_1B or b < BETA_POS_1B:
                 und += 1          # Asp218 或 Asp119 不存在 → 題目無意義
             elif visible(a, b):
                 vis += 1          # 真正的例外
             else:
                 unf += 1          # 殘基存在但格子未填
-    print("  三分類掃描 α = 581..1200 × β = 0..500（共 %s 組）："
+    print("  三分類掃描 α = (700−p_β+1)..1200 × β = 0..500（共 %s 組）："
           % format(vis + unf + und, ","))
     print("    visible（真例外）           = %d" % vis)
     print("    valid but unfilled          = %s" % format(unf, ","))
     print("    undefined（β < %d，Asp%d 不存在）= %s"
-          % (BETA_ASP + 1, BETA_ASP, format(und, ",")))
+          % (BETA_POS_1B, BETA_POS_1B, format(und, ",")))
     assert vis == 0, vis
 
     exceptions = []
     for b in range(1, 500):
-        for a in range(581, 701):
+        for a in range(max_visible_alpha(BETA_POS_1B) + 1, 701):
             if visible(a, b):
                 exceptions.append((a, b, a + b))
     if exceptions:
         max_b = max(e[1] for e in exceptions)
-        print("  找到 %d 組 (α≥581 但可見)，全部的 β ≤ %d" % (len(exceptions), max_b))
+        print("  找到 %d 組 (α 超過臨界但仍可見)，全部的 β ≤ %d" % (len(exceptions), max_b))
         print("  原因：α+β ≤ %d 時走第 177 行的單次全長分支，根本不分窗。" % WINDOW)
         print("  整合素 β 鏈最短的實測構築為 417 殘基 → %s"
               % ("落在例外區，臨界值敘述需加條件 ⚠️" if max_b >= 417
                  else "遠大於 %d，不落在例外區 ✓" % max_b))
     else:
-        print("  掃 β = 1..499 × α = 581..700：例外 0 組。")
+        print("  掃 β = 1..499 × α = (700−p_β+1)..700：例外 0 組。")
         print("  原因（兩種情形都排除掉了）：")
-        print("    β ≥ 120：α ≥ 581 ⟹ 總長 = α+β ≥ 701 > %d ⟹ 必定分窗；" % WINDOW)
+        print("    β ≥ p_β+1：α 超過臨界 ⟹ 總長 > %d ⟹ 必定分窗；" % WINDOW)
         print("             而 i = %d < %d ⟹ 唯一可用視窗是 [0, %d) ⟹ 需 j < %d，"
-              % (ALPHA_ASP, INTERVAL, WINDOW, WINDOW))
-        print("             與 j = α + %d ≥ 700 矛盾。" % BETA_ASP)
+              % (ALPHA_POS_1B - 1, INTERVAL, WINDOW, WINDOW))
+        print("             與 j = α + %d ≥ 700 矛盾。" % (BETA_POS_1B - 1))
         print("    β ≤ 119：β 鏈根本沒有第 %d 號殘基，Asp%d 不存在 ——"
-              % (BETA_ASP, BETA_ASP))
+              % (BETA_POS_1B, BETA_POS_1B))
         print("             這是索引越界，不是『可見』，題目本身無意義。")
     print("  >>> 稿件敘述應為：在 β 鏈含有 Asp%d（即 β ≥ %d）的所有情形下，"
-          % (BETA_ASP, BETA_ASP + 1))
-    print("      α ≥ 581 ⟹ 跨鏈介面恆為零。實測整合素 β 鏈最短為 417，遠在此條件內。")
-    return 581
+          % (BETA_POS_1B, BETA_POS_1B))
+    print("      α > 700 − p_β ⟹ 跨鏈介面恆為零。實測整合素 β 鏈最短為 417，遠在此條件內。")
+    return max_visible_alpha(BETA_POS_1B)
 
 
 # ---------------------------------------------------------------- (C)(E)
+# (亞型, 模板, α 構築長, β 構築長, α 鏈 key, β 鏈 key)
+# 構築長度與「構築內位置 = 成熟編號」皆已對 RCSB polymer_entity_align 核實。
 TEMPLATES = [
-    ("αvβ3",  "1L5G", 957, 692),
-    ("αvβ6",  "9CZD", 605, 481),
-    ("αvβ8",  "6OM2", 598, 421),
-    ("α5β1",  "4WK0", 452, 445),
-    ("最小構築", "—",  438, 417),
+    ("αvβ3",  "1L5G", 957, 692, "av", "b3"),
+    ("αvβ6",  "9CZD", 605, 481, "av", "b6"),
+    ("αvβ8",  "6OM2", 598, 421, "av", "b8"),
+    ("α5β1",  "4WK0", 452, 445, "a5", "b1"),
+    ("最小構築", "—",  438, 417, "av", "b3"),
 ]
 
 
-def check_templates(threshold):
+def check_templates(_threshold_unused=None):
     print()
     print("=" * 72)
     print("(C)(E) 五個模板：介面可見性 + DeepPurpose 截斷")
     print("=" * 72)
-    hdr = ("%-10s %-6s %5s %5s %6s %7s %7s  %-10s %-s"
-           % ("亞型", "模板", "α", "β", "串接", "介面距", "距臨界",
-              "PSICHIC", "DeepPurpose"))
+    hdr = ("%-10s %-6s %5s %5s %4s %4s %6s %7s %6s %7s  %-10s %-s"
+           % ("亞型", "模板", "α", "β", "p_α", "p_β", "串接", "介面距",
+              "臨界", "距臨界", "PSICHIC", "DeepPurpose"))
     print("  " + hdr)
     print("  " + "-" * (len(hdr) + 6))
     rows = []
-    for name, pdb, a, b in TEMPLATES:
-        i, j = interface_indices(a)
+    for name, pdb, a, b, akey, bkey in TEMPLATES:
+        pa = ALPHA_ARG_CONTACT_1B[akey]
+        pb = BETA_MIDAS_1B[bkey]
+        i, j = interface_indices(a, pa, pb)
         total = a + b
-        vis = visible(a, b)
-        # DeepPurpose：硬截斷到前 1000 個殘基，j 超過就消失
-        dp_ok = j < MAX_SEQ_DP
-        delta = a - threshold
-        print("  %-10s %-6s %5d %5d %6d %7d %+7d  %-10s %-s"
-              % (name, pdb, a, b, total, j - i, delta,
+        vis = visible(a, b, pa, pb)
+        dp_ok = j < MAX_SEQ_DP          # DeepPurpose 硬截斷到前 1000 個殘基
+        thr = max_visible_alpha(pb)     # 每個亞型自己的臨界值
+        delta = a - thr
+        print("  %-10s %-6s %5d %5d %4d %4d %6d %7d %6d %+7d  %-10s %-s"
+              % (name, pdb, a, b, pa, pb, total, j - i, thr, delta,
                  "✓ 計算" if vis else "✗ 恆為零",
                  "✓ 保留" if dp_ok else "✗ 截斷後消失"))
-        rows.append(dict(name=name, pdb=pdb, a=a, b=b, total=total,
-                         dist=j - i, delta=delta, psichic=vis, dp=dp_ok))
+        rows.append(dict(name=name, pdb=pdb, a=a, b=b, pa=pa, pb=pb, total=total,
+                         dist=j - i, thr=thr, delta=delta, psichic=vis, dp=dp_ok))
     print()
-    print("  健全性：介面距離 = (α − %d) + %d，逐列核對 %s"
-          % (ALPHA_ASP, BETA_ASP,
-             "✓" if all(r["dist"] == r["a"] - ALPHA_ASP + BETA_ASP for r in rows) else "✗"))
+    ok_sep = all(r["dist"] == r["a"] - r["pa"] + r["pb"] for r in rows)
+    ok_thr = all(r["psichic"] == (r["a"] <= r["thr"]) for r in rows)
+    print("  健全性：介面距離 = (α − p_α) + p_β，逐列核對 %s" % ("✓" if ok_sep else "✗"))
+    print("  健全性：可見 ⟺ α ≤ 700 − p_β，逐列核對 %s" % ("✓" if ok_thr else "✗"))
+    print("  臨界值隨 β 鏈而異：%s"
+          % "、".join("%s=%d" % (k, max_visible_alpha(v))
+                      for k, v in sorted(BETA_MIDAS_1B.items())))
+    assert ok_sep and ok_thr
     near = [r for r in rows if 0 < r["delta"] <= 30]
     print("  僅以 30 殘基內之差落在錯誤一側者：%s"
           % ("、".join("%s(+%d)" % (r["name"], r["delta"]) for r in near) or "無"))
@@ -255,8 +300,10 @@ def main():
     print("稿件可引用的三句話")
     print("=" * 72)
     print("  1. 50%% 重疊 tiling 的位置無關保證距離是 %d，不是視窗寬 %d。" % (g, WINDOW))
-    print("  2. 跨鏈介面可見性的臨界構築長度 α = %d，與 β 鏈長無關"
-          "（β ≥ 120 的所有情形）。" % t)
+    thrs = sorted(max_visible_alpha(v) for v in BETA_MIDAS_1B.values())
+    print("  2. 可見的最大 α 構築長度 = 700 − p_β，**隨 β 鏈而異**："
+          "跨六亞型落在 %d–%d；與 β 鏈長度無關，與 p_α 亦無關。"
+          % (thrs[0], thrs[-1]))
     print("  3. 六亞型中 %s 僅分別超過臨界值 %s 個殘基。"
           % ("、".join(r["name"] for r in rows if 0 < r["delta"] <= 30),
              "、".join(str(r["delta"]) for r in rows if 0 < r["delta"] <= 30)))
