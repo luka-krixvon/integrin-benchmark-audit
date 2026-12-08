@@ -131,11 +131,11 @@ Information, and nothing in the paper depends on reading them. The structured
 English equivalents of the first three are `si_cluster_permutation.csv`,
 `chen_tiling_crosscheck.py`'s own output, and `si_window_coverage_scan.csv`.
 
-The repository carries `manuscript_submission.md`, the submission copy that
-`prepare_submission.py` generates from the working draft with the author notes
-stripped. The working draft itself stays out of the repository; the manifest
-lists it by hash, so its existence on the stamped date can be proven without
-publishing it.
+Neither the working draft of the manuscript nor the submission copy derived
+from it is in this repository. The journal's prior-publication policy permits a
+preprint only on a recognised preprint server, and a copy kept here would not
+qualify. `MANIFEST_SUBMISSION.json` lists both files by SHA-256, so their
+existence on the stamped date can be proven without publishing either.
 
 ## Data provenance and licensing
 
@@ -174,7 +174,7 @@ claim of correctness.
 
 ## Citation
 
-A preprint link and DOI will be added here when posted. Until then, cite this
-repository by its commit hash.
+A link to the published paper and its archival DOI will be added here. Until
+then, cite this repository by its commit hash.
 
-Contact: luka@krixvon.com
+Contact: ymchen.bi04g@g2.nctu.edu.tw
