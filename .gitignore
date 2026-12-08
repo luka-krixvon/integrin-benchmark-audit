@@ -17,3 +17,8 @@ manuscript_v1_*.md
 # paper belongs in this repository; prepare_submission.py writes the submission
 # copy next to the working draft, outside it.
 manuscript_submission.md
+
+# The submission-preparation script. It reads the manuscript and writes the
+# submission copy, and neither of those belongs here, so in a clone it has
+# nothing to run on. Kept out rather than shipped broken.
+prepare_submission.py

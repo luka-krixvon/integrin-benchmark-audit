@@ -1,29 +1,29 @@
 {
-  "created_utc": "2026-12-08T02:07:43Z",
+  "created_utc": "2026-12-08T14:06:41Z",
   "schema": "integrin-benchmark-audit/submission/1",
   "study": "integrin-selectivity-benchmark-audit",
-  "supersedes": "MANIFEST_SUBMISSION_20261208_pre-upgrade.json (2026-12-08T01:08:57Z)",
-  "note": "Submission-ready manuscript and every script, input and figure that produces a number in it. Supersedes the pre-upgrade submission manifest of 2026-12-08T01:08:57Z, whose stamped copy is kept alongside as MANIFEST_SUBMISSION_20261208_pre-upgrade.json and whose exact contents are preserved in FROZEN_20261208_pre-upgrade/. This revision records the state after an upgrade review run against the cross-paper review playbook (P1-P14). Eleven defects were confirmed by returning to the sources and fixed: a contradicted uniqueness claim about the assay conditions, an off-by-one in the construct-length criterion of Section 7.1 and the combination count of Section 3.4 that shared its cause, a cross-reference to the wrong section, two unsupported appeals to current practice, two mismatched denominators, a limitation promised in Section 5 but absent from Section 8, the residue numbering of Figure 4a, and an overstated description of what the interface scan script reproduces. Four further allegations were checked against the sources and rejected. Figure 4 was redrawn; the other three figures and every script that produces a number carry the digests they had before. MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft.",
+  "supersedes": "MANIFEST_SUBMISSION_20261208_playbook-review.json (2026-12-08T02:07:43Z, Bitcoin blocks 979227 and 979253)",
+  "note": "Submission-ready manuscript and every script, input and figure that produces a number in it. Supersedes the manifest stamped 2026-12-08T02:07:43Z in Bitcoin blocks 979227 and 979253, which recorded the state after the cross-paper-playbook upgrade review; that file is kept beside this one as MANIFEST_SUBMISSION_20261208_playbook-review.json with its proof, and remains valid as the timestamp of that state; the pre-review state is stamped separately as MANIFEST_SUBMISSION_20261208_pre-upgrade.json and preserved in FROZEN_20261208_pre-upgrade/. This revision records the state after completing the three items that review listed as worth upgrading but did not do, and after an independent recomputation of all three by ten agents that reproduced every number from the sources rather than reading it from the text. That pass raised fourteen defects; six were confirmed by returning to the data and fixed, two were checked and rejected, and the rest were minor and fixed with them. Three of the confirmed six were introduced by this revision itself: a count of observations left at four when a fifth was added, a superlative about which pair loses most that holds only among the pairs clearing the sample-size floor, and a caption claiming strict proportionality for a marker area that carries a visibility floor. Two were older and had survived earlier rounds: a p-value rounded twice, and a public README describing as customary practice the very thing the citation census of Section 1 found nobody has done. Rejecting one of the two allegations surfaced a real gap that neither it nor this revision had named, and Section 7.1 now states it: the two-landmark form of the construct-length criterion admits constructs that still split the interface Section 9 rests on, by sixty-one residues. Section 9 now rests on the 769-residue interface span measured on the released data rather than on two construct-length margins that inherit a sequence convention. The pairwise table of Section 5 gained the ligand-blind ceiling and mixing index over the resolvable + directional set - columns whose values were already in the released diagnostics but had never been shown - together with an observation that reads them, including the two readings that tell against the paper's own control. The permutation test of Section 4 gained a Supporting Information figure drawn from a new lossless histogram of all 20000 null draws, which the writing script asserts recovers every statistic previously reported from those draws. No number published before this revision changed: si_cluster_permutation.csv is byte-identical to its stamped copy, and the four main figures carry the digests they had. MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft.",
   "entries": [
     {
       "path": "manuscript_submission.md",
-      "sha256": "ac541c0aec9a3c16fc81226e54196d5713d74a0a699eb1a05ac43543cd64fecb",
-      "bytes": 103202
+      "sha256": "8e478727aa3fd232ac9e004ef9faf9a92c0a9e44124be51bad0ae8637f531cc2",
+      "bytes": 111627
     },
     {
       "path": "manuscript_v1_20261204.md",
-      "sha256": "40a30cc14cf5b19d835f268cc10b46b9de7ff258552fe6fbde4d3cac3c3407ae",
-      "bytes": 104802
+      "sha256": "e5f0aeb950ce7517e7154526fe233ab59dcfe7c5d5239bf4de054465bc944c80",
+      "bytes": 113227
     },
     {
       "path": "figure_captions.md",
-      "sha256": "d67ae768e7938c36330d53003da5a7c98d814e9f550c6b0401ae29f0bec34108",
-      "bytes": 4508
+      "sha256": "cc646c2e31b2c37ef2672fc0a9190833bba4e50e46ab845fa925d933a56981e2",
+      "bytes": 4525
     },
     {
       "path": "prepare_submission.py",
-      "sha256": "e86c85f1676c5254b5a98c2ea3aebdc9f42692438c00e7f23a30b87e0938c809",
-      "bytes": 10312
+      "sha256": "968f2c22c1cb27a07ba299122a00858830815031fd45e318a3379d5a0a818b55",
+      "bytes": 10768
     },
     {
       "path": "blind_baseline_diagnostics.py",
@@ -32,8 +32,8 @@
     },
     {
       "path": "leave_one_cluster_out.py",
-      "sha256": "1b18117a44fb9046a67f67fb420baf61b63e3355c5f98deb67a169a3fa989c5c",
-      "bytes": 18490
+      "sha256": "1ad40c601e1448f0f16bb4455ac9c7028a2cc4f6360a24ae048c3875da551549",
+      "bytes": 23833
     },
     {
       "path": "near_duplicate_check.py",
@@ -137,8 +137,8 @@
     },
     {
       "path": "make_figure4.py",
-      "sha256": "a2a04c67075935c1ef46c7e90cac994ec49d1e08ee85f60dd9aa73e526f8d59f",
-      "bytes": 15292
+      "sha256": "0a08739993f831e88e9861303331d8ff30861c7a99dc251744b86cd564705f64",
+      "bytes": 15316
     },
     {
       "path": "4UM9.pdb",
@@ -162,7 +162,7 @@
     },
     {
       "path": "fig4_interface_vs_sequence.pdf",
-      "sha256": "a9243f53cb1cf9bdc0d01a54f92dfda9d7cd3e8963dd3b7b60688ecc0e6932f9",
+      "sha256": "b2528a9373940b33ac2e41a60b564bd1f29445971ca508dd18c14e9e35e219cb",
       "bytes": 195160
     },
     {
@@ -217,8 +217,8 @@
     },
     {
       "path": "make_manifest.py",
-      "sha256": "bc716b2d6913421de27e6ac65aa119310e9ee804bd65c8b30579fb48b4c3bdcb",
-      "bytes": 6398
+      "sha256": "1fa3fb2e326bb49e14b87fea08921c07bd62b3ea3e93c7cf644fe1687dd92639",
+      "bytes": 8405
     },
     {
       "path": "export_si.py",
@@ -257,9 +257,39 @@
     },
     {
       "path": "升級審查_20261208_PLAYBOOK.md",
-      "sha256": "78422667685c9c8368a2c95918616ad426369bf5e3d11af31c095d23c294dbc7",
-      "bytes": 28086
+      "sha256": "456e04559593eb060631a2f78d3d4f6f738981a7b3c330a3bbb16ee179f0eaa3",
+      "bytes": 32008
+    },
+    {
+      "path": "codex_upgrade_verify_prompt.md",
+      "sha256": "cd855d87bf2dfa89839994da244b198234e54e04f2577a2715ba61d44be44e2a",
+      "bytes": 7304
+    },
+    {
+      "path": "si_cluster_permutation_nulls.csv",
+      "sha256": "29924f1ccdc547d13f74169555d49a33883eb3bbbd7316e9a0da4a45af2d8b8e",
+      "bytes": 4621
+    },
+    {
+      "path": "make_figure_s1.py",
+      "sha256": "16abf4a8adb9bbf6198f415066ef0e394c891021d856da12c046cbb7e9b42f08",
+      "bytes": 8310
+    },
+    {
+      "path": "figS1_permutation_nulls.pdf",
+      "sha256": "b0c5268ae759950602d792bda6512803e79327e3006a76945653d35dd85cf2b6",
+      "bytes": 29880
+    },
+    {
+      "path": "figS1_caption.md",
+      "sha256": "d0435a3ed14a468ec5084f6d18fe648d3fe9272e67ff37b1353db06f3c972102",
+      "bytes": 2665
+    },
+    {
+      "path": "改稿紀錄_20261208_三項升級.md",
+      "sha256": "ad9befe28c0481851b362c865d6aebf7d6c4d296a565a2fa180cc68f43d4ae5e",
+      "bytes": 9274
     }
   ],
-  "n_entries": 51
+  "n_entries": 57
 }

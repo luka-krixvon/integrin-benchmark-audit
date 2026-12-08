@@ -74,17 +74,53 @@ ENTRIES = [
     "translate_ligand_notes.py",
     "translate_matrix_header.py",
     "LOCO_\u7d50\u679c_20261208.txt",
+    # 2026-12-08, third round: the PLAYBOOK upgrade review
+    "\u5347\u7d1a\u5be9\u67e5_20261208_PLAYBOOK.md",
+    "codex_upgrade_verify_prompt.md",
+    # 2026-12-08, fourth round: the three worth-upgrading items of that review
+    "si_cluster_permutation_nulls.csv",
+    "make_figure_s1.py",
+    "figS1_permutation_nulls.pdf",
+    "figS1_caption.md",
+    "\u6539\u7a3f\u7d00\u9304_20261208_\u4e09\u9805\u5347\u7d1a.md",
 ]
 
 NOTE = (
     "Submission-ready manuscript and every script, input and figure that produces a "
-    "number in it. Supersedes the 2026-12-04 submission manifest. This revision records "
-    "the state after a source-only audit of the three closest recent works (Ye 2026, "
-    "Chen 2026, Kim et al. 2026) in which every citation in the manuscript was checked "
-    "against the published text: eleven passages were tightened, one external objection "
-    "was checked against the source and rejected, and two unverifiable issue numbers were "
-    "removed from the reference list. No computation changed in this round; the scripts, "
-    "input tables and figures carry the same digests as before where they were not edited. "
+    "number in it. Supersedes the manifest stamped 2026-12-08T02:07:43Z in Bitcoin blocks "
+    "979227 and 979253, which recorded the state after the cross-paper-playbook upgrade "
+    "review; that file is kept beside this one as "
+    "MANIFEST_SUBMISSION_20261208_playbook-review.json with its proof, and remains valid "
+    "as the timestamp of that state; "
+    "the pre-review state is stamped separately as "
+    "MANIFEST_SUBMISSION_20261208_pre-upgrade.json and preserved in "
+    "FROZEN_20261208_pre-upgrade/. This revision records the state after completing the "
+    "three items that review listed as worth upgrading but did not do, and after an "
+    "independent recomputation of all three by ten agents that reproduced every number "
+    "from the sources rather than reading it from the text. That pass raised fourteen "
+    "defects; six were confirmed by returning to the data and fixed, two were checked and "
+    "rejected, and the rest were minor and fixed with them. Three of the confirmed six were "
+    "introduced by this revision itself: a count of observations left at four when a fifth "
+    "was added, a superlative about which pair loses most that holds only among the pairs "
+    "clearing the sample-size floor, and a caption claiming strict proportionality for a "
+    "marker area that carries a visibility floor. Two were older and had survived earlier "
+    "rounds: a p-value rounded twice, and a public README describing as customary practice "
+    "the very thing the citation census of Section 1 found nobody has done. Rejecting one "
+    "of the two allegations surfaced a real gap that neither it nor this revision had "
+    "named, and Section 7.1 now states it: the two-landmark form of the construct-length "
+    "criterion admits constructs that still split the interface Section 9 rests on, by "
+    "sixty-one residues. Section 9 now rests "
+    "on the 769-residue interface span measured on the released data rather than on two "
+    "construct-length margins that inherit a sequence convention. The pairwise table of "
+    "Section 5 gained the ligand-blind ceiling and mixing index over the "
+    "resolvable + directional set - columns whose values were already in the released "
+    "diagnostics but had never been shown - together with an observation that reads them, "
+    "including the two readings that tell against the paper's own control. The permutation "
+    "test of Section 4 gained a Supporting Information figure drawn from a new lossless "
+    "histogram of all 20000 null draws, which the writing script asserts recovers every "
+    "statistic previously reported from those draws. No number published before this "
+    "revision changed: si_cluster_permutation.csv is byte-identical to its stamped copy, "
+    "and the four main figures carry the digests they had. "
     "MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft."
 )
 
@@ -145,7 +181,7 @@ def main():
         "created_utc": now,
         "schema": "integrin-benchmark-audit/submission/1",
         "study": "integrin-selectivity-benchmark-audit",
-        "supersedes": "MANIFEST_SUBMISSION.json (2026-12-04T01:55:10Z)",
+        "supersedes": "MANIFEST_SUBMISSION_20261208_playbook-review.json (2026-12-08T02:07:43Z, Bitcoin blocks 979227 and 979253)",
         "note": NOTE,
         "entries": entries,
         "n_entries": len(entries),

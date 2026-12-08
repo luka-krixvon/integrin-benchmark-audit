@@ -1,0 +1,265 @@
+{
+  "created_utc": "2026-12-08T02:07:43Z",
+  "schema": "integrin-benchmark-audit/submission/1",
+  "study": "integrin-selectivity-benchmark-audit",
+  "supersedes": "MANIFEST_SUBMISSION_20261208_pre-upgrade.json (2026-12-08T01:08:57Z)",
+  "note": "Submission-ready manuscript and every script, input and figure that produces a number in it. Supersedes the pre-upgrade submission manifest of 2026-12-08T01:08:57Z, whose stamped copy is kept alongside as MANIFEST_SUBMISSION_20261208_pre-upgrade.json and whose exact contents are preserved in FROZEN_20261208_pre-upgrade/. This revision records the state after an upgrade review run against the cross-paper review playbook (P1-P14). Eleven defects were confirmed by returning to the sources and fixed: a contradicted uniqueness claim about the assay conditions, an off-by-one in the construct-length criterion of Section 7.1 and the combination count of Section 3.4 that shared its cause, a cross-reference to the wrong section, two unsupported appeals to current practice, two mismatched denominators, a limitation promised in Section 5 but absent from Section 8, the residue numbering of Figure 4a, and an overstated description of what the interface scan script reproduces. Four further allegations were checked against the sources and rejected. Figure 4 was redrawn; the other three figures and every script that produces a number carry the digests they had before. MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft.",
+  "entries": [
+    {
+      "path": "manuscript_submission.md",
+      "sha256": "ac541c0aec9a3c16fc81226e54196d5713d74a0a699eb1a05ac43543cd64fecb",
+      "bytes": 103202
+    },
+    {
+      "path": "manuscript_v1_20261204.md",
+      "sha256": "40a30cc14cf5b19d835f268cc10b46b9de7ff258552fe6fbde4d3cac3c3407ae",
+      "bytes": 104802
+    },
+    {
+      "path": "figure_captions.md",
+      "sha256": "d67ae768e7938c36330d53003da5a7c98d814e9f550c6b0401ae29f0bec34108",
+      "bytes": 4508
+    },
+    {
+      "path": "prepare_submission.py",
+      "sha256": "e86c85f1676c5254b5a98c2ea3aebdc9f42692438c00e7f23a30b87e0938c809",
+      "bytes": 10312
+    },
+    {
+      "path": "blind_baseline_diagnostics.py",
+      "sha256": "391f657cd0bed84f2a54d729b983170135013c8f0aa9bde8eeebe3d34dff3006",
+      "bytes": 17953
+    },
+    {
+      "path": "leave_one_cluster_out.py",
+      "sha256": "1b18117a44fb9046a67f67fb420baf61b63e3355c5f98deb67a169a3fa989c5c",
+      "bytes": 18490
+    },
+    {
+      "path": "near_duplicate_check.py",
+      "sha256": "0bc02081ba6b6f8524ada8f5bbddab3880706c05c3412a0befbbec3fddcb5072",
+      "bytes": 9028
+    },
+    {
+      "path": "window_threshold_scan.py",
+      "sha256": "26202f94c7b79b449ec7ab6169920e4f0a976ea090ea712ee9e7d0810f9f1ebf",
+      "bytes": 14869
+    },
+    {
+      "path": "phase0_rdkit_gate.py",
+      "sha256": "6e88c4f71b125fd423703b6e240084fd156c33300ab9cfc2eb1d65c7f3dbd570",
+      "bytes": 11933
+    },
+    {
+      "path": "make_figures.py",
+      "sha256": "edb98401f6d551f16401a42798a5c60d935c83cb97e093bf72439e50f5538361",
+      "bytes": 27807
+    },
+    {
+      "path": "make_toc_graphic.py",
+      "sha256": "5ece33588497cb892fa717d5e98888072aa40f42bf1129aeb6345c653887ac56",
+      "bytes": 12410
+    },
+    {
+      "path": "kapp2017_IC50_matrix.csv",
+      "sha256": "0f480216e34557018be31158fc1db0819bc237b19e80e3d148370764fd26a25b",
+      "bytes": 15673
+    },
+    {
+      "path": "ligands.csv",
+      "sha256": "21aeb93067953862c2e47b50937ff96cc64b53ba95cf4e184913844c49edeeb1",
+      "bytes": 13043
+    },
+    {
+      "path": "table1_pairwise_diagnostics.csv",
+      "sha256": "1d7ec83ef12b1966003aa79b5040ad2eb305ebed464a16d0ed8c24a1c12367f5",
+      "bytes": 1794
+    },
+    {
+      "path": "kapp2017_SI解讀_20261203.md",
+      "sha256": "4eed272b42804b5541480972f8a6e7c390ce6c5accfa910b652ada5481e1ba6e",
+      "bytes": 18705
+    },
+    {
+      "path": "LOCO_結果_20261204.txt",
+      "sha256": "6004458206314bad2d16604cece98f7229e00b969bb6a93d0431655a7c89dd91",
+      "bytes": 6383
+    },
+    {
+      "path": "interface_span_scan.py",
+      "sha256": "daf49f2f4dd6a1dc8ebd7737b5f5482154ba0e1f7b21ff6639c55287c8752a7e",
+      "bytes": 12711
+    },
+    {
+      "path": "interface_span_scan.json",
+      "sha256": "9dadaefaed896dc931ac35f4d6590c83e076b14d34ab8f0eb08521d714efc41e",
+      "bytes": 23473
+    },
+    {
+      "path": "fig4_meta.py",
+      "sha256": "ccdc9305b73b0aa64a652d3dd4930834854fea885cc3dccfcf238b970ed95f1d",
+      "bytes": 6824
+    },
+    {
+      "path": "fig4_psichic_meta.json",
+      "sha256": "ff0c4d99a9fc0f57b5ecbd27aa5f0fc4782f2b469fa267f5a17b7b5aec9dc9e4",
+      "bytes": 1053
+    },
+    {
+      "path": "copy_distances.py",
+      "sha256": "ee4ca30b149507d2b78b7ca854e7e4d0bc4f1a174fb680add8ffb4493032434e",
+      "bytes": 4770
+    },
+    {
+      "path": "fig4_distances.json",
+      "sha256": "4007014bd0300548948395cefab3ecf84ec28f9b333d9868f95d51c55db51928",
+      "bytes": 1469
+    },
+    {
+      "path": "verify_4um9_contacts.py",
+      "sha256": "d947de562abecd2b0bf0a495dea1a7784d800806d9ad453d75ae0191c114ad73",
+      "bytes": 8711
+    },
+    {
+      "path": "verify_4um9_contacts.json",
+      "sha256": "457ef67fa7c5224582dcd9b0305b9b01d68afd2fb3cf837f01b1097e0ca36317",
+      "bytes": 1872
+    },
+    {
+      "path": "render_structure_panel.py",
+      "sha256": "8ccfad3676a92a317d5122621318f123f6524ec951edadd31279ab002c19b53e",
+      "bytes": 6254
+    },
+    {
+      "path": "fig4a_anchors.json",
+      "sha256": "8a30ef7c6711454fea0958439956cd3cab05a4d8d4fc13780327591c71331f1e",
+      "bytes": 335
+    },
+    {
+      "path": "make_figure4.py",
+      "sha256": "a2a04c67075935c1ef46c7e90cac994ec49d1e08ee85f60dd9aa73e526f8d59f",
+      "bytes": 15292
+    },
+    {
+      "path": "4UM9.pdb",
+      "sha256": "fac080192b494728515270e96826b0aa3159a50c49d49a1bab0c60cc0e92ca3b",
+      "bytes": 2547531
+    },
+    {
+      "path": "fig1_blind_ceiling_distribution.pdf",
+      "sha256": "d5864c8d65bca5f44becb8eae50e2c27693d32169166ce3a88d6066780adc9b5",
+      "bytes": 17636
+    },
+    {
+      "path": "fig2_subset_selection_two_axes.pdf",
+      "sha256": "080751cc131ba85356fa94baa337ead3411c654062dd87374e9c0dc2be5cff8c",
+      "bytes": 26140
+    },
+    {
+      "path": "fig3_window_threshold.pdf",
+      "sha256": "98aecd214a6bf86bf08a512f05e79afa328729481e19cab5a5c1fcdebeef7a68",
+      "bytes": 34413
+    },
+    {
+      "path": "fig4_interface_vs_sequence.pdf",
+      "sha256": "a9243f53cb1cf9bdc0d01a54f92dfda9d7cd3e8963dd3b7b60688ecc0e6932f9",
+      "bytes": 195160
+    },
+    {
+      "path": "toc_graphic.tif",
+      "sha256": "b25b644ef2045e36f0bf0a981013f680388b37b5012c90a2e1f2bb62c9f45960",
+      "bytes": 64820
+    },
+    {
+      "path": "toc_graphic.eps",
+      "sha256": "e8b8276b9ba5b45d6285bb20deb535d9799ce737afd9ef91cae97c517cce418b",
+      "bytes": 30380
+    },
+    {
+      "path": "codex_review_prompt.md",
+      "sha256": "ef4bf5e7e6556473cafc9edb7d1b122e7900a2a00212f640d9281c5cbf48d518",
+      "bytes": 4527
+    },
+    {
+      "path": "codex_review_out.txt",
+      "sha256": "715ec94383ba762172dfaed0865e8e80db701de85e73f9c21b53b1e599caae3f",
+      "bytes": 11247
+    },
+    {
+      "path": "改稿紀錄_20261204_PSICHIC實證.md",
+      "sha256": "2b8687fcd0347e963d6062ef7ce97c5606e14343a7f7643612a4e45ec5185dfa",
+      "bytes": 22058
+    },
+    {
+      "path": "codex_refs_recheck_prompt.md",
+      "sha256": "82997cbf6da115a83bb5d8dd78ecb47df3911189959002a1508b8ccb8e6c8f27",
+      "bytes": 5937
+    },
+    {
+      "path": "codex_refs_out.txt",
+      "sha256": "41f0aab5f578d9414bbc7e5ec23ed89a5dc424f8ce726c46ec92a7dece079c43",
+      "bytes": 31081
+    },
+    {
+      "path": "Kim2026_原文核對_20261204.md",
+      "sha256": "2fc2a901449926bcea1e0c990cbfd2d01ffb9c097a15f2ec296d9d1625babafa",
+      "bytes": 7920
+    },
+    {
+      "path": "Ye_Chen_原文核對_20261204.md",
+      "sha256": "996c4ac57bb3cc063f93e91a1432b48f05c77bf995dc8689ec525501bd270c19",
+      "bytes": 12370
+    },
+    {
+      "path": "改稿紀錄_20261208_Codex三篇複核.md",
+      "sha256": "243a410ae891081570906b2469bef9bf8f04b3a181aa1395c083d770117ac344",
+      "bytes": 10076
+    },
+    {
+      "path": "make_manifest.py",
+      "sha256": "bc716b2d6913421de27e6ac65aa119310e9ee804bd65c8b30579fb48b4c3bdcb",
+      "bytes": 6398
+    },
+    {
+      "path": "export_si.py",
+      "sha256": "d9d03200dfe08e272572228dc9338ffcdde3d2bcbcec2be25770ed44c08ad403",
+      "bytes": 4716
+    },
+    {
+      "path": "si_assay_conditions.csv",
+      "sha256": "cdee8cbe673236a6c9caa9c58b1d6d1d9126b06c7e1be9e566bc2b107245b7cb",
+      "bytes": 411
+    },
+    {
+      "path": "si_window_coverage_scan.csv",
+      "sha256": "5a50035bb0f47307bb17008ced837e656eebefb59bb0f39f4059dfc2a80cfbd0",
+      "bytes": 6115
+    },
+    {
+      "path": "si_cluster_permutation.csv",
+      "sha256": "ed757f249fd369a0d04a3b7f8be5d4075ed5aa46c56a3780478d820e51c4a21d",
+      "bytes": 1286
+    },
+    {
+      "path": "translate_ligand_notes.py",
+      "sha256": "33b258469f458df8edaeca7edfb7e782305f88ec154a09f11dfd9b1f968a012d",
+      "bytes": 13497
+    },
+    {
+      "path": "translate_matrix_header.py",
+      "sha256": "63c1b0b0b1f42c4716538960aac5f12606a389e283bfa896249e51338a847873",
+      "bytes": 9244
+    },
+    {
+      "path": "LOCO_結果_20261208.txt",
+      "sha256": "748460891d8bba7ffdd9a440cb4f8d061a2e06479dd054dc0695b1e8c049cb86",
+      "bytes": 6429
+    },
+    {
+      "path": "升級審查_20261208_PLAYBOOK.md",
+      "sha256": "78422667685c9c8368a2c95918616ad426369bf5e3d11af31c095d23c294dbc7",
+      "bytes": 28086
+    }
+  ],
+  "n_entries": 51
+}
