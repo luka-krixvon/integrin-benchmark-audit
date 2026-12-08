@@ -1,58 +1,91 @@
 # Kapp et al. 2017, Sci Rep 7:39805, DOI 10.1038/srep39805 (CC BY 4.0, open access)
 # "A Comprehensive Evaluation of the Activity and Selectivity Profile of Ligands for RGD-binding Integrins"
-# 來源：Table 1（29 個配體）與 Table 2（5 個官能化化合物）。原論文這兩張表無可機讀形式。
+# Source: Table 1 (29 ligands) and Table 2 (5 functionalised compounds). Neither table
+#   exists in machine-readable form in the published paper.
 #
-# === v2，2026-12-03 獨立重轉錄並雙向覆核後定稿 ===
-# 轉錄來源：Nature 出版 PDF（https://www.nature.com/articles/srep39805.pdf）第 3、4 頁。
-#   表格在該 PDF 中為向量繪製（非點陣），以 600 dpi 渲染後切成 12 塊高解析影像判讀。
-#   已驗證：該渲染縮至 PMC 表格 JPEG 尺寸後，二值化逐像素差異為 0（兩張表皆然），
-#   故 PMC 影像與出版版本無版本分歧。Europe PMC 查無任何勘誤或更正。
-# 覆核方式：45 位互不相見的盲判讀者（Table 1 用 36 位讀 10 塊切片，Table 2 用 9 位讀 3 種視角），
-#   逐格多數決後與 v1 轉錄逐格比對。204 格數值**全部一致**，判讀者之間僅 1 處分歧（已裁決）。
-#   highlighted 欄另以純像素灰階計算獨立求得，與 45 位判讀者的回報 100% 吻合。
+# === v2, finalised 2026-12-03 after an independent re-transcription and a two-way check ===
+# Transcribed from: the Nature publisher PDF (https://www.nature.com/articles/srep39805.pdf),
+#   pages 3 and 4. Both tables are vector-drawn in that PDF, not raster; they were rendered
+#   at 600 dpi and cut into 12 high-resolution tiles for reading.
+#   Verified: scaled down to the size of the PMC table JPEGs, the rendering differs from them
+#   by zero pixels after binarisation, for both tables. The PMC images and the published
+#   version therefore do not diverge. Europe PMC lists no erratum or correction.
+# How it was checked: 45 blind readers who could not see each other's work (36 reading 10
+#   tiles for Table 1, 9 reading 3 views for Table 2). Cell-by-cell majority vote, then a
+#   cell-by-cell comparison against the v1 transcription. All 204 values agree; the readers
+#   disagreed on exactly one cell, which was adjudicated. The `highlighted` column was derived
+#   independently from raw pixel greyscale and matches the 45 readers' reports 100%.
 #
-# 單位：nM。IC50 由競爭型 ELISA 測得（20 µM 起始、1:5 稀釋至 6.4 nM），每個亞型使用自己的
-#   天然配體作為固相競爭者，且所有值皆已相對該亞型的內標校正 —— 跨亞型的絕對值不是同一把尺。
-# censored=1 表示原文記為 "> 10000"（＝超出最高測試濃度 20 µM 的量測上界，非任意截斷）；
-#   此時 ic50_nM 記為 10000、sd_nM 留空。
-# ligand = 可供程式比對的識別名；ligand_as_printed = 表格原樣（含星號註腳標記）。
-#   原表以斜體標示化學語意（c = cyclo-、phgiso 等），CSV 無法保留，使用此欄時請回查原文。
-# highlighted = 原表以灰底標示的亞型（caption 稱為「specificity or subtype with the lowest
-#   IC50-value」）。注意 Echistatin 整列六欄全部灰底，與該說明不符，應視為參考化合物標示。
-# table: 1=Table 1, 2=Table 2(functionalized)
+# Units: nM. IC50 values come from a competitive ELISA (from 20 uM, 1:5 dilutions down to
+#   6.4 nM), each subtype using its own natural ligand as the immobilised competitor, and
+#   every value referenced to that subtype's internal standard - so absolute values are NOT
+#   on one common scale across subtypes.
+# censored=1 marks a value printed as "> 10000" in the source: the upper measurement bound
+#   set by the highest tested concentration of 20 uM, not an arbitrary cut. For those rows
+#   ic50_nM is recorded as 10000 and sd_nM is left empty.
+# ligand = an identifier suitable for programmatic matching; ligand_as_printed = exactly as
+#   the table prints it, footnote asterisks included.
+#   The original table uses italics to carry chemical meaning (c = cyclo-, phgiso, and so on),
+#   which CSV cannot preserve; consult the source when using that column.
+# highlighted = the subtype shaded grey in the original table (the caption calls it the
+#   "specificity or subtype with the lowest IC50-value"). Note that all six cells of the
+#   Echistatin row are shaded, which does not fit that description; read it as a marker for
+#   the reference compound.
+# table: 1=Table 1, 2=Table 2 (functionalised)
 #
-# !! ref 欄 = 化合物出處，不是數值出處。原文明文：「we consider that a direct comparison under
-#   identical conditions is very important and thus only represent the data determined during this
-#   work」。表中每一格都是該團隊以統一 ELISA 面板自測的一手資料。把 ref 欄當數值來源，會把這張
-#   一手表誤標成二手彙編。（已有文獻踩到：PMC11313252 把 fluciclatide 寫成「EA-Hy926 Ki = 2.3 nM」，
-#   細胞株取自 Indrevoll 2006、數字取自本表 Table 2 的 αvβ3 IC50。）
+# !! The `ref` column gives the provenance of the COMPOUND, not of the number. The source
+#   states plainly: "we consider that a direct comparison under identical conditions is very
+#   important and thus only represent the data determined during this work". Every cell is
+#   first-hand data the group measured on one uniform ELISA panel. Treating `ref` as the source
+#   of the values would mislabel a primary table as a secondary compilation. (This has already
+#   happened in the literature: PMC11313252 reports fluciclatide as "EA-Hy926 Ki = 2.3 nM",
+#   taking the cell line from Indrevoll 2006 and the number from Table 2 of this paper.)
 #
-# ⚠ 原論文內部矛盾：2026-12-03 初判「四處全部表格對、正文錯」，當日覆查後**撤回其中兩處**。
-#   初判犯了系統性錯誤：在確立「ref 欄＝化合物出處、每格皆為 Kapp 一手自測」這個通則之後，
-#   卻仍拿被引原始文獻的數值去對照表格值。既然數值本就不來自那些文獻，該對照從一開始就不成立。
-#   以下為覆查定稿。兩處成立的裁決現在**只依賴表內與正文的內部證據**，不依賴任何外部文獻。
+# ! Internal contradictions in the source paper: an initial reading on 2026-12-03 judged all
+#   four cases to be "table right, text wrong". Two of those four were WITHDRAWN on review
+#   the same day. The initial reading made one systematic error: having established that `ref`
+#   gives compound provenance and that every cell is Kapp's own measurement, it nevertheless
+#   compared table values against numbers in the cited original papers. Since the values do
+#   not come from those papers, the comparison was never valid. What follows is the reviewed
+#   version. The two upheld adjudications now rest ONLY on internal evidence - the table and
+#   the body text of the same paper - and on no external source.
 #
-#   【成立】環肽的 αvβ6 範圍：正文寫「49–75 nM」，表格中同批環肽為 49 / 55 / 86 / 121。
-#       裁決：表格對，正文上界 75 應為 121。依據為純內部一致性 —— 同段正文的 αvβ3（1.5–6）、
-#       αvβ5（250–503）、α5β1（141–236）三個範圍全部與表格吻合，只有 αvβ6 這一個對不上。
-#   【成立】NC100717 / αvβ5：表格 16.7 ± 2.1，正文寫「αvβ5 (41 nM) in our test system」。
-#       裁決：表格對，41 疑為串格抄錄。依據：41 ± 2.9 是全表 40–42 區間的唯一命中，位於
-#       Table 2 的 F-Galacto-c(RGDfK) / α5β1。對照組證明正文平常準確 —— 同段寫 RGD-10
-#       「the αvβ5 affinity drops to 102 nM」，表格正是 102 ± 11，完全吻合。
-#   【撤回】Eptifibatide / αIIbβ3：表格 2.44 ± 0.45，正文寫「Eptifibatide (2.8 nM)」。
-#       2.44 + 0.45 = 2.89，正文值落在表格的 SD 範圍內；同段 Tirofiban 的 1.3 與表格完全吻合。
-#       不構成矛盾。初判「2.8 不是實驗值、只能是對本表的誤述」係過度解讀，撤回。
-#   【撤回】RTDLDSLRT / αvβ8：內標宣告 100 nM，表格實測 320 ± 25。
-#       初判稱此為「來源錯標、Kraft 1999 從未測 αvβ8」—— 錯。Kapp Methods 明載（全文出現兩次）：
-#       "The following compounds were used as internal standards: ... linear peptide RTDLDSLRT
-#       (αvβ6–33 nM; αvβ8–100 nM) ..."，並稱 "All determined IC50 were referenced to the activity
-#       of the internal standard"。該值是 Kapp 自家實驗室的內標宣告值，非引用 Kraft，故「Kraft
-#       沒測 αvβ8」與之完全不矛盾。內標宣告值與表列實測值本就可不同（αvβ6 亦然：33 vs 29.5）。
-#       旁證：Meena 2020 (BMCL) 獨立列出同一胜肽 αvβ6 33 nM / αvβ8 100 nM。
-#       若將初判寫入稿件，等同對一篇已發表論文做出不成立的指控。
-#   修正後結論：兩處為正文串格或筆誤，兩處原判為誤判。**表格 204 格數值不受影響，一格未改。**
-#   - Table 2 caption 定義了 ** 註腳（＝Peg），但表格中沒有任何名稱印出 **。
-#   - 藥名拼寫：表格印 "Flucilatide"，通用名應為 fluciclatide。
+#   [UPHELD] alpha-v beta-6 range for the cyclic peptides: the text says "49-75 nM", while the
+#       same batch of cyclic peptides reads 49 / 55 / 86 / 121 in the table.
+#       Adjudication: the table is right; the upper bound of 75 in the text should be 121. The
+#       basis is purely internal consistency - in the same passage the alpha-v beta-3 (1.5-6),
+#       alpha-v beta-5 (250-503) and alpha-5 beta-1 (141-236) ranges all match the table, and
+#       only this one does not.
+#   [UPHELD] NC100717 / alpha-v beta-5: the table gives 16.7 +/- 2.1, the text says
+#       "alpha-v beta-5 (41 nM) in our test system".
+#       Adjudication: the table is right; 41 looks like a copy slipped across cells. Basis:
+#       41 +/- 2.9 is the only value in the whole paper in the 40-42 range, and it sits at
+#       F-Galacto-c(RGDfK) / alpha-5 beta-1 in Table 2. A control shows the text is usually
+#       accurate - the same passage says of RGD-10 that "the alpha-v beta-5 affinity drops to
+#       102 nM", and the table reads exactly 102 +/- 11.
+#   [WITHDRAWN] Eptifibatide / alpha-IIb beta-3: the table gives 2.44 +/- 0.45, the text says
+#       "Eptifibatide (2.8 nM)". But 2.44 + 0.45 = 2.89, so the text value falls inside the
+#       table's own SD, and Tirofiban's 1.3 in the same passage matches the table exactly.
+#       This is not a contradiction. The initial claim that "2.8 cannot be an experimental
+#       value and can only be a misstatement of this table" over-read the evidence; withdrawn.
+#   [WITHDRAWN] RTDLDSLRT / alpha-v beta-8: the internal standard is declared at 100 nM while
+#       the table measures 320 +/- 25. The initial reading called this "a mis-attributed source,
+#       since Kraft 1999 never measured alpha-v beta-8" - which is wrong. Kapp's Methods state
+#       it explicitly, twice in the paper: "The following compounds were used as internal
+#       standards: ... linear peptide RTDLDSLRT (alpha-v beta-6 - 33 nM; alpha-v beta-8 - 100
+#       nM) ...", adding that "All determined IC50 were referenced to the activity of the
+#       internal standard". The figure is Kapp's own laboratory's declared standard, not a
+#       quotation from Kraft, so "Kraft did not measure alpha-v beta-8" does not contradict it
+#       at all. A declared standard and a tabulated measurement are free to differ, and do for
+#       alpha-v beta-6 as well: 33 against 29.5. Corroboration: Meena 2020 (BMCL) independently
+#       lists the same peptide at alpha-v beta-6 33 nM / alpha-v beta-8 100 nM. Writing the
+#       initial reading into a manuscript would have levelled an unfounded accusation at a
+#       published paper.
+#   Corrected conclusion: two cases are a copy slip or a typo in the body text, and two initial
+#   readings were themselves wrong. The 204 tabulated values are unaffected; not one was changed.
+#   - The Table 2 caption defines a ** footnote (= Peg), but no name in that table is printed
+#     with **.
+#   - Drug-name spelling: the table prints "Flucilatide"; the generic name is fluciclatide.
 ligand,ligand_as_printed,integrin,ic50_nM,sd_nM,censored,table,ref,highlighted
 Echistatin,Echistatin,avb3,0.46,0.14,0,1,"58,59",1
 Echistatin,Echistatin,avb5,1.4,0.2,0,1,"58,59",1

@@ -1,0 +1,195 @@
+{
+ "created_utc": "2026-12-04T01:55:10Z",
+ "schema": "integrin-benchmark-audit/submission/1",
+ "study": "integrin-selectivity-benchmark-audit",
+ "supersedes": "MANIFEST_MANUSCRIPT_V1.json",
+ "note": "Submission-ready manuscript and every script, input and figure that produces a number in it. Stamped after the 2026-12-04 revision that added the PSICHIC input-layer evidence (section 6.5), redrew Figure 4, and applied the corrections from an independent outside review. The earlier MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft; this one fixes the date of the input-layer finding, the 769-position interface span of 4UM9, and the corrected contact counts (hydrogens excluded) across nine ligand-receptor groups.",
+ "entries": [
+  {
+   "path": "manuscript_submission.md",
+   "sha256": "5d20eb429903909e8997590b5f329da89410c44187160ce01978db3a848ce152",
+   "bytes": 92945
+  },
+  {
+   "path": "manuscript_v1_20261204.md",
+   "sha256": "3dedd9a3780bee609a9ac31d2136ca3073a18b7da844e30a44050bbecadf937e",
+   "bytes": 94431
+  },
+  {
+   "path": "figure_captions.md",
+   "sha256": "85a62a3c8e6d8cfcdb5c2e12db73a9aca918792d28bc68e43e8ff28b7948b17d",
+   "bytes": 4113
+  },
+  {
+   "path": "prepare_submission.py",
+   "sha256": "47bd59a0cca3149e38719c5e4858eda04e21d56b97e4933beeebb54ceb2e5a93",
+   "bytes": 7295
+  },
+  {
+   "path": "blind_baseline_diagnostics.py",
+   "sha256": "f690cd094f88196cac547bff74ece3881f9b8b9501ddba7e841c72a3cce0a706",
+   "bytes": 17838
+  },
+  {
+   "path": "leave_one_cluster_out.py",
+   "sha256": "db6a9be51e9e5b6b11a1eddb10f445ecd897944faee025d73587b1930aa5cb5b",
+   "bytes": 16433
+  },
+  {
+   "path": "near_duplicate_check.py",
+   "sha256": "0bc02081ba6b6f8524ada8f5bbddab3880706c05c3412a0befbbec3fddcb5072",
+   "bytes": 9028
+  },
+  {
+   "path": "window_threshold_scan.py",
+   "sha256": "26202f94c7b79b449ec7ab6169920e4f0a976ea090ea712ee9e7d0810f9f1ebf",
+   "bytes": 14869
+  },
+  {
+   "path": "phase0_rdkit_gate.py",
+   "sha256": "6e88c4f71b125fd423703b6e240084fd156c33300ab9cfc2eb1d65c7f3dbd570",
+   "bytes": 11933
+  },
+  {
+   "path": "make_figures.py",
+   "sha256": "ceb41f0be35c96410e53379389ae4011f14ca4b990dc5fadb3403d0d366b5176",
+   "bytes": 26724
+  },
+  {
+   "path": "make_toc_graphic.py",
+   "sha256": "5ece33588497cb892fa717d5e98888072aa40f42bf1129aeb6345c653887ac56",
+   "bytes": 12410
+  },
+  {
+   "path": "kapp2017_IC50_matrix.csv",
+   "sha256": "bfc76ac0637aaba0ead2cfeb4c2c9648e5d4116d2de94c5e4ad7ecbc850894e7",
+   "bytes": 14144
+  },
+  {
+   "path": "ligands.csv",
+   "sha256": "6a83231873207f4802eb71a0606c761c9615f97c4234ac23d54228fced7c81f1",
+   "bytes": 11550
+  },
+  {
+   "path": "table1_pairwise_diagnostics.csv",
+   "sha256": "37bccb9ef0e5ae60b70d2f3129f5132be9761aa79b64e909e15450e985e14200",
+   "bytes": 1648
+  },
+  {
+   "path": "kapp2017_SI解讀_20261203.md",
+   "sha256": "4eed272b42804b5541480972f8a6e7c390ce6c5accfa910b652ada5481e1ba6e",
+   "bytes": 18705
+  },
+  {
+   "path": "LOCO_結果_20261204.txt",
+   "sha256": "6004458206314bad2d16604cece98f7229e00b969bb6a93d0431655a7c89dd91",
+   "bytes": 6383
+  },
+  {
+   "path": "interface_span_scan.py",
+   "sha256": "c3ddc6dc83ac53e65e1cd7847896fe30da54bdc687f299f2675d9e8fb3510f16",
+   "bytes": 12151
+  },
+  {
+   "path": "interface_span_scan.json",
+   "sha256": "9dadaefaed896dc931ac35f4d6590c83e076b14d34ab8f0eb08521d714efc41e",
+   "bytes": 23473
+  },
+  {
+   "path": "fig4_meta.py",
+   "sha256": "ccdc9305b73b0aa64a652d3dd4930834854fea885cc3dccfcf238b970ed95f1d",
+   "bytes": 6824
+  },
+  {
+   "path": "fig4_psichic_meta.json",
+   "sha256": "ff0c4d99a9fc0f57b5ecbd27aa5f0fc4782f2b469fa267f5a17b7b5aec9dc9e4",
+   "bytes": 1053
+  },
+  {
+   "path": "copy_distances.py",
+   "sha256": "ee4ca30b149507d2b78b7ca854e7e4d0bc4f1a174fb680add8ffb4493032434e",
+   "bytes": 4770
+  },
+  {
+   "path": "fig4_distances.json",
+   "sha256": "4007014bd0300548948395cefab3ecf84ec28f9b333d9868f95d51c55db51928",
+   "bytes": 1469
+  },
+  {
+   "path": "verify_4um9_contacts.py",
+   "sha256": "d947de562abecd2b0bf0a495dea1a7784d800806d9ad453d75ae0191c114ad73",
+   "bytes": 8711
+  },
+  {
+   "path": "verify_4um9_contacts.json",
+   "sha256": "457ef67fa7c5224582dcd9b0305b9b01d68afd2fb3cf837f01b1097e0ca36317",
+   "bytes": 1872
+  },
+  {
+   "path": "render_structure_panel.py",
+   "sha256": "8ccfad3676a92a317d5122621318f123f6524ec951edadd31279ab002c19b53e",
+   "bytes": 6254
+  },
+  {
+   "path": "fig4a_anchors.json",
+   "sha256": "8a30ef7c6711454fea0958439956cd3cab05a4d8d4fc13780327591c71331f1e",
+   "bytes": 335
+  },
+  {
+   "path": "make_figure4.py",
+   "sha256": "a04f8ce17d4f3f7d78c0fcd1e7af763081b72d8290a1e642815fbb1f5c56e447",
+   "bytes": 15048
+  },
+  {
+   "path": "4UM9.pdb",
+   "sha256": "fac080192b494728515270e96826b0aa3159a50c49d49a1bab0c60cc0e92ca3b",
+   "bytes": 2547531
+  },
+  {
+   "path": "fig1_blind_ceiling_distribution.pdf",
+   "sha256": "d5864c8d65bca5f44becb8eae50e2c27693d32169166ce3a88d6066780adc9b5",
+   "bytes": 17636
+  },
+  {
+   "path": "fig2_subset_selection_two_axes.pdf",
+   "sha256": "080751cc131ba85356fa94baa337ead3411c654062dd87374e9c0dc2be5cff8c",
+   "bytes": 26140
+  },
+  {
+   "path": "fig3_window_threshold.pdf",
+   "sha256": "98aecd214a6bf86bf08a512f05e79afa328729481e19cab5a5c1fcdebeef7a68",
+   "bytes": 34413
+  },
+  {
+   "path": "fig4_interface_vs_sequence.pdf",
+   "sha256": "c2a40f09bddc130ae5f1bcc9fe165ce70f3cf4e4a64ebf271759daf7872f4d4e",
+   "bytes": 194769
+  },
+  {
+   "path": "toc_graphic.tif",
+   "sha256": "b25b644ef2045e36f0bf0a981013f680388b37b5012c90a2e1f2bb62c9f45960",
+   "bytes": 64820
+  },
+  {
+   "path": "toc_graphic.eps",
+   "sha256": "e8b8276b9ba5b45d6285bb20deb535d9799ce737afd9ef91cae97c517cce418b",
+   "bytes": 30380
+  },
+  {
+   "path": "codex_review_prompt.md",
+   "sha256": "ef4bf5e7e6556473cafc9edb7d1b122e7900a2a00212f640d9281c5cbf48d518",
+   "bytes": 4527
+  },
+  {
+   "path": "codex_review_out.txt",
+   "sha256": "715ec94383ba762172dfaed0865e8e80db701de85e73f9c21b53b1e599caae3f",
+   "bytes": 11247
+  },
+  {
+   "path": "改稿紀錄_20261204_PSICHIC實證.md",
+   "sha256": "b18d56c0779a8b17e58ff5be67c7a8b3ac5645be2ce0701112b607168af521a3",
+   "bytes": 8989
+  }
+ ],
+ "n_entries": 37
+}

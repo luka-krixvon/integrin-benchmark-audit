@@ -122,8 +122,14 @@ drift from the text.
 | `figure_captions.md` | Figure captions. |
 | `MANIFEST_MANUSCRIPT_V1.json(.ots)` | See "Priority timestamp" below. |
 
-Comments and saved outputs in this repository are in Traditional Chinese; the
-manuscript, this README and all identifiers are in English.
+Every file the paper cites as Supporting Information is in English: the four CSV
+tables, the figure captions, and the two data files. In-code comments and four
+saved console logs - the LOCO permutation run, the Chen tiling cross-check, the
+window scan, and the residue-numbering verification - remain in Traditional
+Chinese; they are the author's working records, are not cited as Supporting
+Information, and nothing in the paper depends on reading them. The structured
+English equivalents of the first three are `si_cluster_permutation.csv`,
+`chen_tiling_crosscheck.py`'s own output, and `si_window_coverage_scan.csv`.
 
 The repository carries `manuscript_submission.md`, the submission copy that
 `prepare_submission.py` generates from the working draft with the author notes
