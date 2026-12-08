@@ -1,29 +1,29 @@
 {
-  "created_utc": "2026-12-08T01:08:57Z",
+  "created_utc": "2026-12-08T02:07:43Z",
   "schema": "integrin-benchmark-audit/submission/1",
   "study": "integrin-selectivity-benchmark-audit",
-  "supersedes": "MANIFEST_SUBMISSION.json (2026-12-04T01:55:10Z)",
-  "note": "Submission-ready manuscript and every script, input and figure that produces a number in it. Supersedes the 2026-12-04 submission manifest. This revision records the state after a source-only audit of the three closest recent works (Ye 2026, Chen 2026, Kim et al. 2026) in which every citation in the manuscript was checked against the published text: eleven passages were tightened, one external objection was checked against the source and rejected, and two unverifiable issue numbers were removed from the reference list. No computation changed in this round; the scripts, input tables and figures carry the same digests as before where they were not edited. MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft.",
+  "supersedes": "MANIFEST_SUBMISSION_20261208_pre-upgrade.json (2026-12-08T01:08:57Z)",
+  "note": "Submission-ready manuscript and every script, input and figure that produces a number in it. Supersedes the pre-upgrade submission manifest of 2026-12-08T01:08:57Z, whose stamped copy is kept alongside as MANIFEST_SUBMISSION_20261208_pre-upgrade.json and whose exact contents are preserved in FROZEN_20261208_pre-upgrade/. This revision records the state after an upgrade review run against the cross-paper review playbook (P1-P14). Eleven defects were confirmed by returning to the sources and fixed: a contradicted uniqueness claim about the assay conditions, an off-by-one in the construct-length criterion of Section 7.1 and the combination count of Section 3.4 that shared its cause, a cross-reference to the wrong section, two unsupported appeals to current practice, two mismatched denominators, a limitation promised in Section 5 but absent from Section 8, the residue numbering of Figure 4a, and an overstated description of what the interface scan script reproduces. Four further allegations were checked against the sources and rejected. Figure 4 was redrawn; the other three figures and every script that produces a number carry the digests they had before. MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft.",
   "entries": [
     {
       "path": "manuscript_submission.md",
-      "sha256": "c96986544f6fdd09a326dac3a019f08fcbc6f265678e26c99c0ad67ea0fc2f08",
-      "bytes": 101499
+      "sha256": "ac541c0aec9a3c16fc81226e54196d5713d74a0a699eb1a05ac43543cd64fecb",
+      "bytes": 103202
     },
     {
       "path": "manuscript_v1_20261204.md",
-      "sha256": "9eab45ab90c27eddaca7e0038541f9109c60497ed48b985d600f098cf830995a",
-      "bytes": 103099
+      "sha256": "40a30cc14cf5b19d835f268cc10b46b9de7ff258552fe6fbde4d3cac3c3407ae",
+      "bytes": 104802
     },
     {
       "path": "figure_captions.md",
-      "sha256": "d58e905e517a8b9609789b81392b085d498ac164651aa5f4c8d15847adf3c849",
-      "bytes": 2113
+      "sha256": "d67ae768e7938c36330d53003da5a7c98d814e9f550c6b0401ae29f0bec34108",
+      "bytes": 4508
     },
     {
       "path": "prepare_submission.py",
-      "sha256": "83ddb9a49a57f48627cdaf51b2ac3fbdca3978205bdcb3a0e1c3114dbe13c56c",
-      "bytes": 8932
+      "sha256": "e86c85f1676c5254b5a98c2ea3aebdc9f42692438c00e7f23a30b87e0938c809",
+      "bytes": 10312
     },
     {
       "path": "blind_baseline_diagnostics.py",
@@ -52,8 +52,8 @@
     },
     {
       "path": "make_figures.py",
-      "sha256": "d32870497869628d6e9ac7b63d8eceb4313269b310f44eefe0c8f8add2cb8e76",
-      "bytes": 26804
+      "sha256": "edb98401f6d551f16401a42798a5c60d935c83cb97e093bf72439e50f5538361",
+      "bytes": 27807
     },
     {
       "path": "make_toc_graphic.py",
@@ -87,8 +87,8 @@
     },
     {
       "path": "interface_span_scan.py",
-      "sha256": "c3ddc6dc83ac53e65e1cd7847896fe30da54bdc687f299f2675d9e8fb3510f16",
-      "bytes": 12151
+      "sha256": "daf49f2f4dd6a1dc8ebd7737b5f5482154ba0e1f7b21ff6639c55287c8752a7e",
+      "bytes": 12711
     },
     {
       "path": "interface_span_scan.json",
@@ -137,8 +137,8 @@
     },
     {
       "path": "make_figure4.py",
-      "sha256": "a04f8ce17d4f3f7d78c0fcd1e7af763081b72d8290a1e642815fbb1f5c56e447",
-      "bytes": 15048
+      "sha256": "a2a04c67075935c1ef46c7e90cac994ec49d1e08ee85f60dd9aa73e526f8d59f",
+      "bytes": 15292
     },
     {
       "path": "4UM9.pdb",
@@ -162,8 +162,8 @@
     },
     {
       "path": "fig4_interface_vs_sequence.pdf",
-      "sha256": "c2a40f09bddc130ae5f1bcc9fe165ce70f3cf4e4a64ebf271759daf7872f4d4e",
-      "bytes": 194769
+      "sha256": "a9243f53cb1cf9bdc0d01a54f92dfda9d7cd3e8963dd3b7b60688ecc0e6932f9",
+      "bytes": 195160
     },
     {
       "path": "toc_graphic.tif",
@@ -217,8 +217,8 @@
     },
     {
       "path": "make_manifest.py",
-      "sha256": "40d015760cd2fb85725b3276f841ec0e7ee08c7f8b26c06c9ac9e010cd191b1a",
-      "bytes": 5715
+      "sha256": "bc716b2d6913421de27e6ac65aa119310e9ee804bd65c8b30579fb48b4c3bdcb",
+      "bytes": 6398
     },
     {
       "path": "export_si.py",
@@ -254,7 +254,12 @@
       "path": "LOCO_結果_20261208.txt",
       "sha256": "748460891d8bba7ffdd9a440cb4f8d061a2e06479dd054dc0695b1e8c049cb86",
       "bytes": 6429
+    },
+    {
+      "path": "升級審查_20261208_PLAYBOOK.md",
+      "sha256": "78422667685c9c8368a2c95918616ad426369bf5e3d11af31c095d23c294dbc7",
+      "bytes": 28086
     }
   ],
-  "n_entries": 50
+  "n_entries": 51
 }
