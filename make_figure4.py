@@ -95,9 +95,12 @@ CAPTION = (
     "({salt} A) and its Asp completes the coordination sphere of the beta-6 MIDAS Mg(II) "
     "({midas} A), with only {ligca} A between the two ligand Ca atoms. "
     "The two chain-side anchors (spheres) are {anchorca} A apart, Ca to Ca (black dashes). "
-    "Asp119 is the first residue of the beta-chain DxSxS motif; it reaches the metal through "
-    "a bridging water at {aspmetal} A, whereas Ser121 and Glu219 coordinate it directly - "
-    "Ser123, the motif's second serine, does not, at {ser123} A - so taking Asp119 as the "
+    "Residues in this panel carry the deposited author numbering of 4UM9, which for the beta-6 "
+    "chain runs four ahead of mature numbering: the MIDAS aspartate usually cited as Asp119 is "
+    "Asp123 in the coordinates. "
+    "That aspartate is the first residue of the beta-chain DxSxS motif; it reaches the metal "
+    "through a bridging water at {aspmetal} A, whereas Ser125 and Glu223 coordinate it directly - "
+    "Ser127, the motif's second serine, does not, at {ser127} A - so taking that aspartate as the "
     "beta-side anchor is the choice most favourable to the model. "
     "All distances were computed from the deposited coordinates of this copy; the other copy "
     "(A/B/E) differs by up to 0.14 A. "
@@ -202,7 +205,7 @@ def main():
     # 兩個錨點誰在左由渲染決定（換副本會對調），標籤一律往外側推，不硬編碼方位
     s_av = -1 if xav < xb6 else 1
     tag(xav, yav, "αv Asp218", s_av * 0.105 * iw, -0.17 * ih, AV_DARK, 7.0, "bold")
-    tag(xb6, yb6, "β6 Asp119", -s_av * 0.105 * iw, -0.16 * ih, B6_DARK, 7.0, "bold")
+    tag(xb6, yb6, "β6 Asp123", -s_av * 0.105 * iw, -0.16 * ih, B6_DARK, 7.0, "bold")
     # 金屬標籤推向 β 側的下方，與下面的 Cα–Cα 數字分開
     tag(*A["mg"], "MIDAS Mg²⁺", -s_av * 0.055 * iw, 0.195 * ih, "#8E1246", 6.4)
     # 配體標籤推向遠離兩顆錨點球的那一側的上方，否則會落在 β 側錨點上
@@ -294,7 +297,7 @@ def main():
                   ligca=D["lig_arg_ca_to_lig_asp_ca"],
                   anchorca=D["anchor_ca_to_anchor_ca"],
                   aspmetal=D["midas_asp_to_metal"],
-                  ser123=D["ser_motif_to_metal"]["127"])
+                  ser127=D["ser_motif_to_metal"]["127"])
 
     print(f"αv {av_len} aa + β6 {b6_len} aa = {total} aa（PSICHIC split 的座標殘基）")
     print(f"接觸 {len(ticks)} 個，跨度 {span['lo']}–{span['hi']} = {span['width']} aa")
