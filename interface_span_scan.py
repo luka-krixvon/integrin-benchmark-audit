@@ -41,6 +41,11 @@ THREE2ONE = {
 # 每筆：PDB、PSICHIC 的 ID、整合素鏈（α, β）、配體指定。
 # 配體指定為 ("pep", [候選鏈…]) 或 ("het", COMP_ID)；多份複合體時自動取離該組最近的一份。
 # 配體身分取自 RCSB 的 polymer/nonpolymer entity 記錄，不猜。
+# 這九筆是「給定的」：從 19,128 列裡找出它們的那一步沒有實作在這裡。每筆都先用 PSICHIC 的 ID
+# 對回釋出的 split 確認存在，之後所有幾何量才從沉積座標重算。要獨立重新推導這份清單，
+# 可取 Target_Chain 欄含兩條相異鏈的列，再把兩段序列對回 UniProt 的整合素 α／β 次單元條目。
+# （2026-12-08 補註：稿件 §6.5 原本寫 "We scanned ... for concatenated integrin heterodimers"，
+#  那個措辭讀起來像搜尋步驟在本檔內，已一併改寫。）
 CASES = [
     ("4UM9", "id_4um9", ["C", "D"], ("pep", ["E", "F"])),
     ("6OM2", "id_6om2", ["A", "B"], ("pep", ["E", "F"])),
