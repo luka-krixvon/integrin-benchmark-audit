@@ -3,10 +3,17 @@ __pycache__/
 .DS_Store
 out*.txt
 
-# 內部工作文件 —— 不隨論文公開
+# Internal working records - not published with the paper. The patterns are
+# Chinese because the filenames are.
 *原文核對*
 *改稿紀錄*
 *重大發現*
 稿件_審閱版*.pdf
 manuscript_v1_*.md
 *.bak-*
+
+# The manuscript itself, in either form. The journal's prior-publication policy
+# permits a preprint only on a recognised preprint server, so no copy of the
+# paper belongs in this repository; prepare_submission.py writes the submission
+# copy next to the working draft, outside it.
+manuscript_submission.md
