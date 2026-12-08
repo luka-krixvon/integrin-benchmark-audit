@@ -126,7 +126,10 @@ def build(data):
             ax.scatter(xs, [y] * len(xs), s=sizes, facecolor=INK, edgecolor="none",
                        alpha=0.55, zorder=3, clip_on=False)
 
-            # the detectability floor: 5th percentile of this null
+            # 5th percentile of this null -- a spread summary, NOT the detection
+            # floor: so many draws tie at this value that an observed shift landing on
+            # it gives p = 0.0910 at >= 0.7, not 0.05.  Section 4 reports the floor
+            # separately as the least extreme null value with one-sided p <= 0.05.
             ax.plot([st["q05"]] * 2, [y - 0.28, y + 0.28], color=LABEL, lw=0.9,
                     zorder=4, solid_capstyle="butt")
 

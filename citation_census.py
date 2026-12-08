@@ -28,6 +28,8 @@ Usage
 import json
 import os
 import sys
+import unicodedata
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -145,6 +147,16 @@ def screen(rows):
     return sorted(hits, key=lambda r: -(r[0] or 0))
 
 
+def norm_title(t):
+    """Normalised title, for the second merge pass.  NFKC, strip markup and
+    punctuation, collapse whitespace -- enough to join a preprint to its journal
+    version when the two graphs give them different DOIs."""
+    t = unicodedata.normalize("NFKC", t or "").lower()
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"[^a-z0-9]+", " ", t)
+    return " ".join(t.split())
+
+
 def dedupe(rows):
     seen, out = set(), []
     for r in rows:
@@ -202,11 +214,43 @@ def main():
             print("          %s" % title[:96])
             print("          kw: %s" % ", ".join(matched[:7]))
 
+    # The per-source loop above dedupes within each graph and never pools them, so it
+    # cannot print the figure the paper quotes.  Pool here, on the same DOI-or-title key,
+    # and then merge again on the normalised title: the two graphs between them list
+    # preprints and their journal versions under different DOIs, which the DOI key cannot
+    # catch.  The paper quotes both numbers, so the script must print both.
+    pooled = dedupe([r for rows in sources.values() for r in rows])
+    merged, seen_titles, dupes = [], set(), []
+    for r in pooled:
+        t = norm_title(r[2])
+        if t and t in seen_titles:
+            dupes.append(r)
+            continue
+        if t:
+            seen_titles.add(t)
+        merged.append(r)
+    pooled_hits = screen(pooled)
+    no_abstract = [r for r in pooled if not r[3]]
+    print()
+    print("--- pooled across sources")
+    print("    %d records after deduplication on DOI" % len(pooled))
+    print("    %d distinct works after merging on normalised title (%d duplicates: "
+          "preprint/journal pairs, translated versions, chapter editions)"
+          % (len(merged), len(dupes)))
+    print("    %d of the %d records carry no indexed abstract (%.1f%%) and were screened"
+          % (len(no_abstract), len(pooled), 100.0 * len(no_abstract) / len(pooled)))
+    print("        on title alone; %d of those matched the keyword list"
+          % len(screen(no_abstract)))
+    print("    %d computational hits from %d keywords" % (len(pooled_hits), len(KEYWORDS)))
+
     print()
     print("Each hit above must be read individually.  As of the cached retrieval date,")
     print("none of them uses the 34x6 IC50 matrix as training or evaluation data for a")
     print("subtype-selectivity predictor; the computational hits cite it as an")
-    print("experimental reference for docking or simulation work on a single subtype.")
+    print("experimental reference for docking or simulation work on individual subtypes.")
+    print("The closest is 10.3390/ph18070940, which docks ten tetrastatin-derived peptides")
+    print("against both alpha-v/beta-3 and alpha-5/beta-1 and cites this matrix for the RGD")
+    print("reference value -- a two-subtype in silico comparison referenced to these data.")
 
 
 if __name__ == "__main__":

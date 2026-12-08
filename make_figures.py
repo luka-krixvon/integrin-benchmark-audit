@@ -238,7 +238,7 @@ def figure2(rows, n_min=10):
             fontsize=6.2, ha="left", va="top", color="#555555", style="italic")
 
     # 失敗區 2（左側）：混合度 = 0，即 blind C = 1.000，無論 n 多大都零鑑別力
-    ax.axvspan(-0.03, 0.006, color="#b2182b", alpha=0.07, zorder=1)
+    ax.axvspan(-0.03, 0.0, color="#b2182b", alpha=0.07, zorder=1)
     ax.axvline(0.0, color="#b2182b", lw=0.9, ls="--", zorder=2)
     ax.text(0.012, 28.2, "mixing = 0\n$\\Rightarrow$ blind C = 1.000\nno discrimination\nat any n",
             fontsize=6.0, ha="left", va="top", color="#b2182b", linespacing=1.3)
@@ -414,11 +414,17 @@ def figure3():
                 ha="right", va="top", linespacing=1.25,
                 arrowprops=dict(arrowstyle="-", lw=0.5, color="#888888"), zorder=7)
 
+    # Every template used to be scattered at i_mod, the alpha-v landmark index,
+    # although the loop already had its own pa in hand.  alpha-5/beta-1 has
+    # pa = 227, so its phase is 226 and its safe distance 473, not 217 and 482 --
+    # and this panel exists precisely to show that the safe distance depends on
+    # where in the sequence the contact sits.  Plot each at its own index.
     for name, _pdb, a, b, akey, bkey in TEMPLATES:
         pa, pb = ALPHA_ARG_CONTACT_1B[akey], BETA_MIDAS_1B[bkey]
         d = a - pa + pb
         vis = visible(a, b, pa, pb)
-        ax.scatter([i_mod], [d], marker="o" if vis else "X", s=28,
+        i_mod_t = (pa - 1) % INTERVAL
+        ax.scatter([i_mod_t], [d], marker="o" if vis else "X", s=28,
                    facecolor=OK if vis else BAD, edgecolor="white",
                    linewidth=0.6, zorder=6)
     ax.annotate("506, 492\nboth $<$ 700, both fail", xy=(i_mod, 499),
@@ -453,8 +459,8 @@ CAPTIONS = {
         "Figure 1. Ligand-blind C-index over all 6! = 720 orderings of the six "
         "subtypes, for the resolvable set (n = 161, left) and the resolvable + "
         "directional set (n = 414, right). Each ordering and its reverse sum to "
-        "C = 1, so each distribution is symmetric about 0.500 and its median is "
-        "exactly 0.500 (0/720 violations in both panels). The ceiling (solid red) "
+        "C = 1, so the 720 scores are symmetric about 0.500 and their median is "
+        "exactly 0.500 (0/720 violations in both panels). The bars are not quite symmetric in the right panel: four orderings attain C = 207/414 = 0.500 exactly, 0.500 is a bin edge, and bins are closed on the left, so all four are drawn to the right of it and the two central bars read 55 and 59. The ceiling (solid red) "
         "and its mirror (dotted red) are the best and worst values attainable by "
         "any rule that never looks at the ligand."
     ),
@@ -462,14 +468,14 @@ CAPTIONS = {
         "Figure 2. Every subtype pair placed on two axes that must be read "
         "together: the mixing index (1 - ligand-blind C) on the abscissa and the "
         "number of scorable ligand pairs on the ordinate. Marker shape encodes "
-        "assay comparability. A pair is usable only outside both shaded regions: "
+        "assay comparability. A pair is usable at n >= n_min and mixing > 0, and the two shaded regions mark where it is not: "
         "below n_min the mixing index is noise, and at mixing = 0 the subset has "
-        "no discriminative power for any method."
+        "no discriminative power for any method. The floor is non-strict, so the n_min line itself is eligible - the control sits exactly on it at n = 10 - and the left band is drawn with a small width for visibility, while the degeneracy condition is mixing = 0 exactly."
     ),
     "fig3_window_threshold": (
         "Figure 3. (a) Which residue pairs of a concatenated alpha-beta integrin "
-        "enter the model at all, for a 700-residue window advancing in 350-residue "
-        "steps; the RGD interface contact falls outside every window. (b) Five "
+        "ever have a contact probability computed for them, for a 700-residue window advancing in 350-residue "
+        "steps; the RGD interface cell (217, 723) is contained in no single window, although each of its two residues is, and every residue reaches the network either way. (b) Five "
         "construct lengths, each against its own threshold: the cutoff is "
         "700 minus the beta-chain MIDAS position, which ranges from 570 to 588 "
         "across the family, so the shaded band spans every threshold and the tick "
@@ -479,7 +485,7 @@ CAPTIONS = {
         "i mod 350 = 349 the safe distance collapses to 350. The alpha-chain "
         "contact sits inside the first 350 residues for every subtype, so the "
         "threshold is set by the beta chain alone and does not depend on the "
-        "alpha-chain assignment or on beta-chain length."
+        "alpha-chain assignment or on beta-chain length. Each template is plotted at its own landmark index: i = 217 for the four alpha-v templates, i = 226 for alpha-5/beta-1, whose safe distance is 473 rather than 482."
     ),
 }
 
