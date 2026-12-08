@@ -10,14 +10,22 @@ permutation test, and its seed is fixed in the source (`20261204`).
 
 The reference dataset for integrin subtype selectivity is the 34-ligand ×
 6-subtype IC50 matrix of Kapp et al. (2017). This repository audits that
-dataset, and the way it is customarily subsetted and fed to sequence models,
-against two bounds that require no model at all:
+dataset, and the way a pharmacologically motivated user would subset it and
+feed it to sequence models, against two bounds that require no model at all:
 
 - a **ligand-only** predictor, which reads the ligand and ignores the subtype;
 - a **ligand-blind** predictor, which ignores the ligand entirely and applies
   one fixed ranking of the six subtypes to every compound.
 
 Both are trivial. The point is what they reveal about the benchmark.
+
+**This audit is prospective.** Before writing any of it we took a census of
+everything citing the source matrix — 676 distinct works across two citation
+graphs — and read every computational hit. None uses the 34 × 6 matrix as
+training or evaluation data. So nothing here is a claim that the field has
+already made these mistakes; it is a claim about what a reasonable user would
+hit if they started tomorrow, which is why the findings are stated as
+properties of the dataset rather than as criticisms of anyone's practice.
 
 ## The three findings
 
@@ -28,9 +36,12 @@ therefore already most of the way to the top of the achievable range. The
 ligand-only predictor, by contrast, scores exactly 0.500 — that is an identity
 of the pairwise framing, not an empirical baseline.
 
-**2. The subset usually chosen as the benchmark core has zero discriminative
-power.** For the αvβ3/αvβ5 pair, all 23 resolvable comparisons point the same
-direction, so the ligand-blind ceiling is 1.000. Any two methods that both
+**2. The subset a pharmacologically motivated selection is most exposed to has
+zero discriminative power.** For the αvβ3/αvβ5 pair — the two
+vitronectin-binding subtypes, carrying the largest medicinal-chemistry
+literature of the six, and the pairing cilengitide was developed against — all
+23 resolvable comparisons point the same direction, so the ligand-blind ceiling
+is 1.000. Any two methods that both
 predict the majority direction are indistinguishable on this subset, however
 they differ elsewhere.
 
@@ -40,18 +51,34 @@ sequence and chunked by a sliding window, the RGD site falls outside every
 window unless the concatenated construct is short enough. The threshold is
 **not a single number**: it is 700 − p_β, where p_β is the position of the
 β chain's MIDAS aspartate inside the construct, and it runs from **570 (β1)
-to 588 (β8)** across the family. Two of the six subtypes sit just over their
-own threshold — αvβ8 by 10 residues against a threshold of 588, αvβ6 by 24
-against 581. Learning "keep it under 581" is therefore wrong for β8 in the
-safe direction and for β1 in the unsafe one. This is a property of the
-sequence bookkeeping, not of the biology, and neither PSICHIC nor DeepPurpose
-emits a warning when it happens.
+to 588 (β8)** across the family. Three of the four pairings tabulated in the
+paper exceed their own threshold, two of them by only 10 and 24 residues —
+αvβ8 by 10 against a threshold of 588, αvβ6 by 24 against 581. Learning
+"keep it under 581" is therefore wrong for β8 in the safe direction and for
+β1 in the unsafe one. This is a property of the sequence bookkeeping, not of
+the biology, and neither PSICHIC nor DeepPurpose emits a warning when it
+happens.
+
+That tabulation asks what a user would get building each construct from the
+deposited entity sequence, so it inherits that convention. The statement that
+inherits none of it is measured on the released training data as distributed:
+one complex's ligand interface spans **769 concatenated positions**, wider
+than the 700-residue window itself, so no window at any phase contains it and
+the contact-map cell of any residue pair sharing no window is never written.
+That figure reads 793 if the construct is built from entity sequences instead,
+does not move when the ligand's capping groups are counted, and does not
+depend on which residue is taken as the chain-side anchor.
 
 A leave-one-cluster-out analysis (Butina clustering on Tanimoto similarity,
 2000 permutations) is included. Its result is reported as a **detection floor**,
 not as a p-value: at the main threshold, 83.7% of random regroupings also give
 Δ = 0, so the observed Δ = 0 is uninformative on its own. The honest statement
 is "no detectable effect at this sample size", not "no effect".
+`si_cluster_permutation_nulls.csv` carries every one of those 20 000 draws as a
+value-and-count histogram, and `make_figure_s1.py` draws all ten distributions
+so the shape of each null — its spike at zero, its 5th percentile, where the
+observed shift falls — can be read directly rather than inferred from five
+summary statistics.
 
 ## Reproducing the results
 
@@ -72,6 +99,14 @@ python3.11 window_threshold_scan.py          # Result 3, ~5 s
 ```bash
 python3.11 make_figures.py                   # Figures 1-3, ~10 s
 ```
+
+```bash
+python3.11 make_figure_s1.py                 # Figure S1, <1 s
+```
+
+`make_figure_s1.py` reads `si_cluster_permutation_nulls.csv` rather than
+rerunning the permutation test, so it needs Environment A only. Run
+`leave_one_cluster_out.py` first if that file is absent.
 
 **Environment B** — python 3.11, `rdkit==2026.9.3`, `numpy==2.4.6`,
 `pillow==13.0.0`:
@@ -119,7 +154,9 @@ drift from the text.
 | `make_figures.py`, `make_toc_graphic.py` | Figures. Every number is recomputed, none is typed in. |
 | `LOCO_結果_20261204.txt` | Saved output of the permutation test, including the automatic warnings it emits when a p-value is not interpretable. |
 | `CHEN交叉驗證_結果_20261204.txt` | Saved output of the cross-check above. |
-| `figure_captions.md` | Figure captions. |
+| `figure_captions.md` | Figure captions for the four main-text figures. |
+| `si_cluster_permutation_nulls.csv` | Every permutation draw behind the test above, as a lossless value-and-count histogram. The one-sided p, the 5th percentile and the mass at zero are all recoverable from it. |
+| `make_figure_s1.py`, `figS1_caption.md` | Figure S1 and its caption. The script re-derives each row's statistics from the histogram and prints them, so the figure can be checked against `si_cluster_permutation.csv` without rerunning anything. |
 | `MANIFEST_MANUSCRIPT_V1.json(.ots)` | See "Priority timestamp" below. |
 
 Every file the paper cites as Supporting Information is in English: the four CSV
