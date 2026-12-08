@@ -1,0 +1,112 @@
+{
+  "av_salt_bridge": {
+    "av_auth": 218,
+    "av_res": "ASP",
+    "lig_arg_auth": 241,
+    "distance_A": 2.7
+  },
+  "midas_first_shell": [
+    {
+      "d_A": 2.06,
+      "chain": "D",
+      "res": "HOH",
+      "auth": 2103,
+      "atom": "O"
+    },
+    {
+      "d_A": 2.06,
+      "chain": "D",
+      "res": "HOH",
+      "auth": 2107,
+      "atom": "O"
+    },
+    {
+      "d_A": 2.07,
+      "chain": "D",
+      "res": "HOH",
+      "auth": 2111,
+      "atom": "O"
+    },
+    {
+      "d_A": 2.09,
+      "chain": "D",
+      "res": "SER",
+      "auth": 125,
+      "atom": "OG"
+    },
+    {
+      "d_A": 2.13,
+      "chain": "D",
+      "res": "GLU",
+      "auth": 223,
+      "atom": "OE2"
+    },
+    {
+      "d_A": 2.13,
+      "chain": "F",
+      "res": "ASP",
+      "auth": 243,
+      "atom": "OD1"
+    },
+    {
+      "d_A": 2.41,
+      "chain": "D",
+      "res": "SER",
+      "auth": 125,
+      "atom": "CB"
+    }
+  ],
+  "midas_direct_protein": [
+    {
+      "res": "SER",
+      "auth": 125,
+      "d_A": 2.09
+    },
+    {
+      "res": "GLU",
+      "auth": 223,
+      "d_A": 2.13
+    }
+  ],
+  "numbering": {
+    "av": {
+      "auth": 218,
+      "fingerprint": "RTAQAIFDDSYLGYS",
+      "uniprot": "P06756",
+      "signal_end": 30,
+      "precursor": 248,
+      "mature": 218,
+      "auth_equals": "mature"
+    },
+    "b6": {
+      "auth": 123,
+      "fingerprint": "VDLYYLMDLSASMDD",
+      "uniprot": "P18564",
+      "signal_end": 21,
+      "precursor": 140,
+      "mature": 119,
+      "auth_equals": "neither"
+    }
+  },
+  "concatenated": {
+    "av_entity_len": 604,
+    "b6_entity_len": 483,
+    "total": 1087,
+    "anchor_pos_1based": [
+      218,
+      727
+    ],
+    "gap": 509,
+    "ca_ca_A": 20.22,
+    "windows_av": [
+      0
+    ],
+    "windows_b6": [
+      1,
+      2
+    ],
+    "shared_window": [],
+    "threshold": 577,
+    "av_len_exceeds_threshold": true
+  }
+}

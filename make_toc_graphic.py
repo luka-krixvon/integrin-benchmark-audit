@@ -126,7 +126,7 @@ def build():
              linestyle=(0, (2, 1.4)), zorder=3)
     axL.text(c_res, 0.72, "%.3f" % c_res, ha="center", va="bottom",
              fontsize=8.5, color=RED, fontweight="bold")
-    axL.text(c_res, 1.02, "receptor-blind ceiling", ha="center", va="bottom",
+    axL.text(c_res, 1.02, "ligand-blind ceiling", ha="center", va="bottom",
              fontsize=6.2, color=RED)
 
     axL.text(0.745, 1.42, "The benchmark's ceiling", ha="center", va="bottom",

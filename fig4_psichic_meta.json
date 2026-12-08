@@ -1,0 +1,90 @@
+{
+ "source": "PSICHIC PDBBind-2020 split (resolved residues), not RCSB entity",
+ "pdb": "4UM9",
+ "id": "id_4um9",
+ "split": "train",
+ "a_chain": "C",
+ "b_chain": "D",
+ "a_len": 589,
+ "b_len": 455,
+ "total": 1044,
+ "ligand": "chain F",
+ "windows_0based": [
+  [
+   0,
+   700
+  ],
+  [
+   350,
+   1044
+  ]
+ ],
+ "window_width": 700,
+ "window_step": 350,
+ "anchor_a": {
+  "auth": 218,
+  "concat1": 215,
+  "windows": [
+   0
+  ]
+ },
+ "anchor_b": {
+  "auth": 123,
+  "concat1": 700,
+  "windows": [
+   0,
+   1
+  ]
+ },
+ "anchors_share_window": [
+  0
+ ],
+ "contacts1_a": [
+  147,
+  174,
+  175,
+  177,
+  212,
+  215
+ ],
+ "contacts1_b": [
+  702,
+  703,
+  704,
+  707,
+  756,
+  757,
+  759,
+  760,
+  762,
+  764,
+  794,
+  795,
+  796,
+  797,
+  798,
+  800,
+  915
+ ],
+ "n_contacts": 23,
+ "span1": {
+  "lo": 147,
+  "hi": 915,
+  "width": 769
+ },
+ "span_fits_any_window": [],
+ "threshold_compare": {
+  "entity": {
+   "a_len": 604,
+   "p_b": 123,
+   "threshold": 577,
+   "exceeds": 27
+  },
+  "split": {
+   "a_len": 589,
+   "p_b": 111,
+   "threshold": 589,
+   "exceeds": 0
+  }
+ }
+}

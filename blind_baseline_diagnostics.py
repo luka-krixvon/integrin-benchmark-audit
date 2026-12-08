@@ -57,25 +57,42 @@ PRETTY = {
 
 # Kapp 2017 SI 第 363–404 行的 assay 條件（2026-12-03 自 SI 抄錄）
 ASSAY = {
-    "avb3":   {"coat": "vitronectin", "coat_ug_ml": 1.0},
-    "avb5":   {"coat": "vitronectin", "coat_ug_ml": 5.0},
-    "avb6":   {"coat": "LAP",         "coat_ug_ml": 0.4},
-    "avb8":   {"coat": "LAP",         "coat_ug_ml": 0.4},
-    "a5b1":   {"coat": "fibronectin", "coat_ug_ml": None},
-    "aIIbb3": {"coat": "fibrinogen",  "coat_ug_ml": None},
+    # std / std_ref 於 2026-12-04 補入。原本只記塗覆蛋白與濃度，
+    # 於是 avb6/avb8 被判為「完全相同」—— 但 SI 第 334-336 行宣告的
+    # 內標準參考值是 33 nM 對 100 nM，兩者並不相同。SI 同段明寫
+    # "All determined IC50 were referenced to the activity of the internal
+    # standard"，故參考值屬於會影響數值尺度的 assay 條件，必須納入比較。
+    "avb3":   {"coat": "vitronectin", "coat_ug_ml": 1.0,
+               "std": "cilengitide", "std_ref_nM": 0.54},
+    "avb5":   {"coat": "vitronectin", "coat_ug_ml": 5.0,
+               "std": "cilengitide", "std_ref_nM": 8.0},
+    "avb6":   {"coat": "LAP",         "coat_ug_ml": 0.4,
+               "std": "RTDLDSLRT",   "std_ref_nM": 33.0},
+    "avb8":   {"coat": "LAP",         "coat_ug_ml": 0.4,
+               "std": "RTDLDSLRT",   "std_ref_nM": 100.0},
+    "a5b1":   {"coat": "fibronectin", "coat_ug_ml": None,
+               "std": "cilengitide", "std_ref_nM": 15.4},
+    "aIIbb3": {"coat": "fibrinogen",  "coat_ug_ml": None,
+               "std": "tirofiban",   "std_ref_nM": 1.2},
 }
 
 
 def assay_delta(a, b):
     ca, cb = ASSAY[a], ASSAY[b]
     if ca["coat"] != cb["coat"]:
-        return "塗覆蛋白不同"
+        return "coating protein differs"
     ua, ub = ca["coat_ug_ml"], cb["coat_ug_ml"]
     if ua is None or ub is None:
-        return "同蛋白・濃度未記"
-    if ua == ub:
-        return "完全相同"
-    return "同蛋白・濃度差 %.3g×" % (max(ua, ub) / min(ua, ub))
+        return "same coating protein; concentration not recorded"
+    if ua != ub:
+        return "same coating protein; concentration differs %.3gx" % (max(ua, ub) / min(ua, ub))
+    # 塗覆蛋白與濃度皆同 —— 還要比第三、第四項（內標準化合物與其參考值）
+    if ca["std"] != cb["std"]:
+        return "same coating protein and concentration; different internal standard"
+    ra, rb = ca["std_ref_nM"], cb["std_ref_nM"]
+    if ra != rb:
+        return "same protein, concentration and standard; standard reference value differs %.3gx" % (max(ra, rb) / min(ra, rb))
+    return "identical"
 
 
 def load():
@@ -233,7 +250,7 @@ def build_table(res, dr):
             elif pr < 0.5:
                 direction = PRETTY[b]
             else:
-                direction = "無多數方向"      # ← v2 修正
+                direction = "no majority direction"      # ← v2 修正
         else:
             c_r, direction = float("nan"), "—"
         rows.append({

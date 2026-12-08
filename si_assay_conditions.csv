@@ -1,0 +1,7 @@
+subtype_key,subtype,coating_protein,coating_concentration_ug_per_ml,internal_standard,internal_standard_reference_IC50_nM
+avb3,alpha-v beta-3,vitronectin,1,cilengitide,0.54
+avb5,alpha-v beta-5,vitronectin,5,cilengitide,8
+avb6,alpha-v beta-6,LAP,0.4,RTDLDSLRT,33
+avb8,alpha-v beta-8,LAP,0.4,RTDLDSLRT,100
+a5b1,alpha-5 beta-1,fibronectin,,cilengitide,15.4
+aIIbb3,alpha-IIb beta-3,fibrinogen,,tirofiban,1.2

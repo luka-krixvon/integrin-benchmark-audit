@@ -37,10 +37,15 @@ they differ elsewhere.
 **3. Whether the binding site reaches the model is decided by construct
 length.** When a heterodimeric receptor is concatenated α-then-β into a single
 sequence and chunked by a sliding window, the RGD site falls outside every
-window unless the α chain is long enough. The threshold is exactly **581
-residues**, and two of the six subtypes miss it by 17 and 24 residues. This is
-a property of the sequence bookkeeping, not of the biology, and neither
-PSICHIC nor DeepPurpose emits a warning when it happens.
+window unless the concatenated construct is short enough. The threshold is
+**not a single number**: it is 700 − p_β, where p_β is the position of the
+β chain's MIDAS aspartate inside the construct, and it runs from **570 (β1)
+to 588 (β8)** across the family. Two of the six subtypes sit just over their
+own threshold — αvβ8 by 10 residues against a threshold of 588, αvβ6 by 24
+against 581. Learning "keep it under 581" is therefore wrong for β8 in the
+safe direction and for β1 in the unsafe one. This is a property of the
+sequence bookkeeping, not of the biology, and neither PSICHIC nor DeepPurpose
+emits a warning when it happens.
 
 A leave-one-cluster-out analysis (Butina clustering on Tanimoto similarity,
 2000 permutations) is included. Its result is reported as a **detection floor**,
@@ -120,15 +125,17 @@ drift from the text.
 Comments and saved outputs in this repository are in Traditional Chinese; the
 manuscript, this README and all identifiers are in English.
 
-The manuscript itself is **not** in this repository. It is listed in the
-manifest by hash only, so that its existence on the stamped date can be proven
-without disclosing it before submission.
+The repository carries `manuscript_submission.md`, the submission copy that
+`prepare_submission.py` generates from the working draft with the author notes
+stripped. The working draft itself stays out of the repository; the manifest
+lists it by hash, so its existence on the stamped date can be proven without
+publishing it.
 
 ## Data provenance and licensing
 
 `kapp2017_IC50_matrix.csv` is transcribed by hand from Tables 1 and 2 of:
 
-> Kapp, S. J. et al. A Comprehensive Evaluation of the Activity and Selectivity
+> Kapp, T. G. et al. A Comprehensive Evaluation of the Activity and Selectivity
 > Profile of Ligands for RGD-binding Integrins. *Sci. Rep.* **7**, 39805 (2017).
 > DOI [10.1038/srep39805](https://doi.org/10.1038/srep39805)
 

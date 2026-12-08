@@ -251,6 +251,9 @@ def main():
     ligands = sorted(data)
     both = resolvable + directional
     SETS = (("嚴格可定向", resolvable), ("含設限可定向", both))
+    SET_EN = {"嚴格可定向": "resolvable only",
+              "含設限可定向": "resolvable + directional"}
+    si_rows = []   # 2026-12-08: an English, structured copy of the scan for the SI
 
     print("=" * 78)
     print("Leave-one-cluster-out 配體盲基線 + 分群置換檢定（2026-12-04）")
@@ -314,6 +317,13 @@ def main():
                   % (1 - cut, d["n_clusters_total"], c, c - c_loo,
                      pt["p_one_sided"], pt["null_med"], pt["null_q05"],
                      100 * pt["null_frac_zero"]))
+            si_rows.append([
+                SET_EN[label], "%.1f" % (1 - cut), d["n_clusters_total"],
+                "%.4f" % c, "%+.4f" % (c - c_loo), "%.4f" % pt["p_one_sided"],
+                "%+.4f" % pt["null_med"], "%+.4f" % pt["null_q05"],
+                "%.1f" % (100 * pt["null_frac_zero"]),
+                "yes" if pt["null_frac_zero"] > 0.5 else "no",
+            ])
         if clumped:
             print("\n  ⚠️ 門檻 %s 的 null 有過半落在 Δ=0（離散結塊），**p 值不可直接解讀**："
                   % "/".join("≥%.1f" % t for t, _ in clumped))
@@ -353,6 +363,30 @@ def main():
     print("  2. Δ = 0 不等於『沒有近重複污染』。要看的是 Δ 相對 null 的位置，")
     print("     而 null 本身就有相當比例落在 0。單報 Δ 會誤導。")
     print("=" * 78)
+
+    _write_si_csv(si_rows, len(ligands), len(resolvable), len(both))
+
+
+def _write_si_csv(rows, n_lig, n_res, n_both):
+    """English, structured copy of the threshold scan, for the Supporting Information.
+
+    The console report above stays in Traditional Chinese for the author's own use;
+    a reviewer cannot read it, so the same numbers are written here in English. The
+    values are not recomputed - they are the ones printed above."""
+    out = os.path.join(HERE, "si_cluster_permutation.csv")
+    with open(out, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["# Leave-one-cluster-out ligand-blind baseline, cluster permutation test"])
+        w.writerow(["# ligands=%d; resolvable pairs=%d; resolvable+directional=%d; "
+                    "permutations=%d; seed=%d" % (n_lig, n_res, n_both, N_PERM, SEED)])
+        w.writerow(["# null_frac_zero above 50% means the null itself is clumped at delta=0,"])
+        w.writerow(["# so the one-sided p is not directly interpretable; read null_q05 as the"])
+        w.writerow(["# smallest effect this test could have detected."])
+        w.writerow(["scoring_set", "tanimoto_threshold", "n_clusters", "loco_c",
+                    "delta_vs_leave_one_ligand", "p_one_sided", "null_median",
+                    "null_5th_percentile", "null_frac_zero_pct", "null_clumped_at_zero"])
+        w.writerows(rows)
+    print("\n  wrote %s (%d rows)" % (os.path.basename(out), len(rows)))
 
 
 if __name__ == "__main__":

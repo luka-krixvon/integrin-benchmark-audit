@@ -1,16 +1,16 @@
 # Two environments are required; they are deliberately NOT merged, because the
 # RDKit build and the matplotlib build used here live in different interpreters
-# on the authors' machine. See README.md, "Reproducing the results".
+# on the author's machine. See README.md, "Reproducing the results".
 #
 # ---- Environment A: analysis + figures (python 3.11.15) -------------------
 numpy==2.2.6
 matplotlib==3.10.9
 #
 # ---- Environment B: cheminformatics only (python 3.11.15) -----------------
-# Needed by scripts/phase0_rdkit_gate.py and scripts/near_duplicate_check.py
+# Needed by phase0_rdkit_gate.py and near_duplicate_check.py
 # rdkit==2026.9.3
 # numpy==2.4.6
 # pillow==13.0.0
 #
-# No other third-party package is imported anywhere in scripts/. Everything
+# No other third-party package is imported anywhere in this repository. Everything
 # else (csv, json, math, itertools, statistics, hashlib, ...) is stdlib.

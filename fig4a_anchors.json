@@ -1,0 +1,26 @@
+{
+  "anchors": {
+    "av_anchor": [
+      522.2,
+      314.5
+    ],
+    "b6_anchor": [
+      933.4,
+      303.8
+    ],
+    "mg": [
+      807.7,
+      248.1
+    ],
+    "rgd": [
+      641.5,
+      182.7
+    ]
+  },
+  "width": 1545,
+  "height": 618,
+  "source": "4UM9",
+  "copy": "C/D/F",
+  "av_anchor_auth": 218,
+  "b6_anchor_auth": 123
+}

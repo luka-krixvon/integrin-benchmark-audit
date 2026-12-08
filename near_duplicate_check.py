@@ -25,6 +25,7 @@ from collections import defaultdict
 from rdkit import Chem, RDLogger
 from rdkit.Chem import rdFingerprintGenerator
 from rdkit.Chem.Scaffolds import MurckoScaffold
+from rdkit.Chem import rdMolDescriptors
 from rdkit.ML.Cluster import Butina
 from rdkit import DataStructs
 
@@ -91,25 +92,71 @@ def main():
             print("    %.3f  %s  /  %s" % (t, a, b))
 
     # ---- 2. Murcko scaffold ----
-    groups = defaultdict(list)
-    for m, n in zip(mols, names):
+    # ⚠️ 2026-12-04 修正。本段原本寫成
+    #       try: s = MurckoScaffold.MurckoScaffoldSmiles(mol=m)
+    #       except Exception: s = ""
+    #    於是 RDKit 拋的例外被**靜默吞掉**，21 個配體全部落進 "(no ring system)"，
+    #    程式便印出「全部同一群，因為都沒有環系統」。那個結論是錯的：
+    #    Echistatin 的環數是 7，21 個裡有 17 個含環。
+    #    一手查證：RDKit 2026.09.3 的 Chem.MurckoDecompose 在本環境對**任何**
+    #    輸入都拋 RuntimeError: bad any cast —— 連環己基苯乙酸這種簡單雙環
+    #    非胜肽分子也一樣。故那是本 build 的故障，不是資料的性質。
+    #    現在：先明確偵測該 API 的狀態，故障時改用自行實作，且絕不吞例外。
+    probe = Chem.MolFromSmiles("C1CCCCC1c1ccccc1CC(=O)O")   # 兩個環，非胜肽
+    try:
+        MurckoScaffold.GetScaffoldForMol(probe)
+        api_broken = None
+    except Exception as exc:                                 # noqa: BLE001
+        api_broken = "%s: %s" % (type(exc).__name__, exc)
+
+    print("\n【RDKit MurckoScaffold 狀態自檢】對照分子 = 環己基苯乙酸")
+    if api_broken is None:
+        print("  API 正常 —— 使用 RDKit 官方實作。")
+    else:
+        print("  確認故障：%s" % api_broken)
+        print("  → 連簡單雙環分子都失敗，故改用自行實作的 Bemis-Murcko framework。")
+
+    def _framework(mol):
+        """迭代剝除末端非環原子。簡化版：不保留 exocyclic 雙鍵原子，
+        對『兩個分子是否共用同一環骨架』這個判斷不影響。"""
+        w = Chem.RWMol(mol)
+        while True:
+            drop = [a.GetIdx() for a in w.GetAtoms()
+                    if a.GetDegree() <= 1 and not a.IsInRing()]
+            if not drop:
+                break
+            for i in sorted(drop, reverse=True):
+                w.RemoveAtom(i)
+        if w.GetNumAtoms() == 0:
+            return ""
         try:
-            s = MurckoScaffold.MurckoScaffoldSmiles(mol=m)
+            Chem.SanitizeMol(w)
+            return Chem.MolToSmiles(w)
         except Exception:                                    # noqa: BLE001
-            s = ""
-        groups[s or "(no ring system)"].append(n)
-    print("\nMurcko scaffold 分群：%d 群 / %d 個可解析配體" % (len(groups), len(mols)))
-    for s, members in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+            return Chem.MolToSmiles(w, canonical=False)
+
+    groups = defaultdict(list)
+    n_ring = 0
+    for m, n in zip(mols, names):
+        if rdMolDescriptors.CalcNumRings(m) > 0:
+            n_ring += 1
+        fw = (_framework(m) if api_broken
+              else MurckoScaffold.MurckoScaffoldSmiles(mol=m))
+        groups[fw or "(acyclic)"].append(n)
+
+    print("\nMurcko framework 分群：%d 群 / %d 個可解析配體（含環 %d、無環 %d）"
+          % (len(groups), len(mols), n_ring, len(mols) - n_ring))
+    for fw, members in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         if len(members) > 1:
             print("  %2d 個：%s" % (len(members), ", ".join(members)))
-            print("        scaffold = %s" % (s[:90] + ("…" if len(s) > 90 else "")))
+            print("        framework = %s" % (fw[:90] + ("…" if len(fw) > 90 else "")))
     singles = [m[0] for m in groups.values() if len(m) == 1]
     print("  單獨成群：%d 個" % len(singles))
+    print("  → leave-one-scaffold-out 的 fold 數 = %d（有結構者）；"
+          "加上無機讀結構者各自單群後見 leave_one_scaffold_out.py" % len(groups))
     if len(groups) == 1:
-        print("  ⚠️ **Murcko scaffold 在本資料集零鑑別力** —— 21 個全部落在同一「群」，"
-              "因為它們都沒有環系統（線性與環狀胜肽）。")
-        print("     所以 leave-one-scaffold-out 等於 leave-all-out，不可行；"
-              "必須改用相似度聚類（下方）。")
+        print("  ⚠️ 全部落在同一群 —— 在宣稱這是資料性質之前，"
+              "先確認上方的 API 自檢沒有故障。")
 
     # ---- 2b. Butina 相似度聚類（Murcko 失效時的替代）----
     print("\nButina 聚類（Tanimoto 距離）—— leave-one-cluster-out 的分群依據：")

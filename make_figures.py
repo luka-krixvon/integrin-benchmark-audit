@@ -450,13 +450,13 @@ def figure3():
 # 這些文字以前被 fig.text() 烤進圖裡 —— 那既違反 caption 規定，又把圖 3 撐破欄寬。
 CAPTIONS = {
     "fig1_blind_ceiling_distribution": (
-        "Figure 1. Receptor-blind C-index over all 6! = 720 orderings of the six "
+        "Figure 1. Ligand-blind C-index over all 6! = 720 orderings of the six "
         "subtypes, for the resolvable set (n = 161, left) and the resolvable + "
         "directional set (n = 414, right). Each ordering and its reverse sum to "
         "C = 1, so each distribution is symmetric about 0.500 and its median is "
         "exactly 0.500 (0/720 violations in both panels). The ceiling (solid red) "
         "and its mirror (dotted red) are the best and worst values attainable by "
-        "any rule that never looks at the receptor."
+        "any rule that never looks at the ligand."
     ),
     "fig2_subset_selection_two_axes": (
         "Figure 2. Every subtype pair placed on two axes that must be read "

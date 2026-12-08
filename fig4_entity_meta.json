@@ -1,0 +1,9 @@
+{
+  "av_entity_len": 604,
+  "b6_entity_len": 483,
+  "av_anchor_pos": 218,
+  "b6_anchor_pos": 123,
+  "note": "4UM9 auth 編號 == entity 序列 1-based 位置，兩鏈皆經序列指紋核實",
+  "av_anchor_mature": 218,
+  "b6_anchor_mature": 119
+}
