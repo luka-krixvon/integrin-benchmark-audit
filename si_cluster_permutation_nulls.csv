@@ -1,0 +1,86 @@
+# Permutation null distributions behind si_cluster_permutation.csv
+# ligands=34; permutations=2000 per row of that file; seed=20261204
+# One line per distinct null value. n_draws sums to 2000 within each
+"# (scoring_set, tanimoto_threshold) group. The null is discrete, so"
+"# this histogram is lossless: p_one_sided, the 5th percentile and the"
+"# mass at zero are all recoverable from it, and the writer asserts so."
+"# observed_delta repeats the leave-one-cluster-out delta being tested,"
+# so the one-sided p is sum(n_draws where null_delta <= observed_delta)
+"# plus one, over 2001."
+scoring_set,tanimoto_threshold,n_clusters,observed_delta,null_delta,n_draws
+resolvable only,0.5,20,-0.009317,-0.031056,16
+resolvable only,0.5,20,-0.009317,-0.024845,103
+resolvable only,0.5,20,-0.009317,-0.018634,44
+resolvable only,0.5,20,-0.009317,-0.016563,21
+resolvable only,0.5,20,-0.009317,-0.012422,2
+resolvable only,0.5,20,-0.009317,-0.009317,197
+resolvable only,0.5,20,-0.009317,-0.004141,71
+resolvable only,0.5,20,-0.009317,-0.003106,34
+resolvable only,0.5,20,-0.009317,+0.000000,1233
+resolvable only,0.5,20,-0.009317,+0.003106,11
+resolvable only,0.5,20,-0.009317,+0.012422,268
+resolvable only,0.6,24,-0.009317,-0.031056,4
+resolvable only,0.6,24,-0.009317,-0.024845,41
+resolvable only,0.6,24,-0.009317,-0.018634,28
+resolvable only,0.6,24,-0.009317,-0.016563,4
+resolvable only,0.6,24,-0.009317,-0.009317,187
+resolvable only,0.6,24,-0.009317,-0.004141,64
+resolvable only,0.6,24,-0.009317,-0.003106,17
+resolvable only,0.6,24,-0.009317,+0.000000,1482
+resolvable only,0.6,24,-0.009317,+0.003106,4
+resolvable only,0.6,24,-0.009317,+0.012422,169
+resolvable only,0.7,25,+0.000000,-0.024845,13
+resolvable only,0.7,25,+0.000000,-0.018634,12
+resolvable only,0.7,25,+0.000000,-0.016563,1
+resolvable only,0.7,25,+0.000000,-0.013458,2
+resolvable only,0.7,25,+0.000000,-0.009317,153
+resolvable only,0.7,25,+0.000000,-0.004141,34
+resolvable only,0.7,25,+0.000000,-0.003106,6
+resolvable only,0.7,25,+0.000000,+0.000000,1673
+resolvable only,0.7,25,+0.000000,+0.003106,5
+resolvable only,0.7,25,+0.000000,+0.012422,101
+resolvable only,0.8,28,+0.000000,-0.009317,53
+resolvable only,0.8,28,+0.000000,-0.004141,9
+resolvable only,0.8,28,+0.000000,+0.000000,1876
+resolvable only,0.8,28,+0.000000,+0.012422,62
+resolvable only,0.9,34,+0.000000,+0.000000,2000
+resolvable + directional,0.5,20,-0.019324,-0.024155,8
+resolvable + directional,0.5,20,-0.019324,-0.021739,6
+resolvable + directional,0.5,20,-0.019324,-0.019324,11
+resolvable + directional,0.5,20,-0.019324,-0.018116,9
+resolvable + directional,0.5,20,-0.019324,-0.016908,33
+resolvable + directional,0.5,20,-0.019324,-0.015700,25
+resolvable + directional,0.5,20,-0.019324,-0.014493,122
+resolvable + directional,0.5,20,-0.019324,-0.013285,55
+resolvable + directional,0.5,20,-0.019324,-0.012077,251
+resolvable + directional,0.5,20,-0.019324,-0.009662,447
+resolvable + directional,0.5,20,-0.019324,-0.007246,56
+resolvable + directional,0.5,20,-0.019324,-0.003623,542
+resolvable + directional,0.5,20,-0.019324,+0.000000,435
+resolvable + directional,0.6,24,-0.016908,-0.024155,1
+resolvable + directional,0.6,24,-0.016908,-0.021739,7
+resolvable + directional,0.6,24,-0.016908,-0.019324,8
+resolvable + directional,0.6,24,-0.016908,-0.018116,1
+resolvable + directional,0.6,24,-0.016908,-0.016908,12
+resolvable + directional,0.6,24,-0.016908,-0.015700,14
+resolvable + directional,0.6,24,-0.016908,-0.014493,43
+resolvable + directional,0.6,24,-0.016908,-0.013285,35
+resolvable + directional,0.6,24,-0.016908,-0.012077,189
+resolvable + directional,0.6,24,-0.016908,-0.009662,317
+resolvable + directional,0.6,24,-0.016908,-0.007246,62
+resolvable + directional,0.6,24,-0.016908,-0.003623,548
+resolvable + directional,0.6,24,-0.016908,+0.000000,763
+resolvable + directional,0.7,25,-0.013285,-0.021739,2
+resolvable + directional,0.7,25,-0.013285,-0.019324,4
+resolvable + directional,0.7,25,-0.013285,-0.016908,1
+resolvable + directional,0.7,25,-0.013285,-0.015700,7
+resolvable + directional,0.7,25,-0.013285,-0.013285,52
+resolvable + directional,0.7,25,-0.013285,-0.012077,59
+resolvable + directional,0.7,25,-0.013285,-0.009662,232
+resolvable + directional,0.7,25,-0.013285,-0.007246,98
+resolvable + directional,0.7,25,-0.013285,-0.003623,659
+resolvable + directional,0.7,25,-0.013285,+0.000000,886
+resolvable + directional,0.8,28,-0.003623,-0.007246,34
+resolvable + directional,0.8,28,-0.003623,-0.003623,575
+resolvable + directional,0.8,28,-0.003623,+0.000000,1391
+resolvable + directional,0.9,34,+0.000000,+0.000000,2000

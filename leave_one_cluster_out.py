@@ -234,6 +234,7 @@ def permutation_test(pairs, diag, c_obs, c_loo, n_perm=N_PERM, seed=SEED,
     nulls.sort()
     n_le = sum(1 for d in nulls if d <= d_obs + 1e-12)
     return {
+        "nulls": nulls,              # 2026-12-08: 逐筆保留，供 SI 直方圖與作圖使用
         "d_obs": d_obs, "p_one_sided": (1 + n_le) / float(1 + n_perm),
         "null_min": nulls[0], "null_max": nulls[-1],
         "null_med": nulls[len(nulls) // 2],
@@ -254,6 +255,7 @@ def main():
     SET_EN = {"嚴格可定向": "resolvable only",
               "含設限可定向": "resolvable + directional"}
     si_rows = []   # 2026-12-08: an English, structured copy of the scan for the SI
+    null_draws = []  # 2026-12-08: (set, threshold, n_clusters, d_obs, permutation_test result)
 
     print("=" * 78)
     print("Leave-one-cluster-out 配體盲基線 + 分群置換檢定（2026-12-04）")
@@ -324,6 +326,8 @@ def main():
                 "%.1f" % (100 * pt["null_frac_zero"]),
                 "yes" if pt["null_frac_zero"] > 0.5 else "no",
             ])
+            null_draws.append((SET_EN[label], 1 - cut, d["n_clusters_total"],
+                               c - c_loo, pt))
         if clumped:
             print("\n  ⚠️ 門檻 %s 的 null 有過半落在 Δ=0（離散結塊），**p 值不可直接解讀**："
                   % "/".join("≥%.1f" % t for t, _ in clumped))
@@ -365,6 +369,7 @@ def main():
     print("=" * 78)
 
     _write_si_csv(si_rows, len(ligands), len(resolvable), len(both))
+    _write_null_draws(null_draws, len(ligands))
 
 
 def _write_si_csv(rows, n_lig, n_res, n_both):
@@ -387,6 +392,89 @@ def _write_si_csv(rows, n_lig, n_res, n_both):
                     "null_5th_percentile", "null_frac_zero_pct", "null_clumped_at_zero"])
         w.writerows(rows)
     print("\n  wrote %s (%d rows)" % (os.path.basename(out), len(rows)))
+
+
+def _write_null_draws(draws, n_lig):
+    """Every permutation draw behind the table above, as a value-and-count histogram.
+
+    2026-12-08. Section 4 of the manuscript argues that the one-sided p is not a stable
+    summary of this effect and that the null's own spread is. That argument rests on the
+    SHAPE of the null - how much of its mass sits at exactly zero, and how far the 5th
+    percentile reaches - which the five summary statistics of si_cluster_permutation.csv
+    convey only indirectly. This file carries the whole distribution so a reader can
+    redraw it, recompute the p-value, or check the shape claim without rerunning anything.
+
+    The null delta is discrete: the leave-one-cluster-out C-index averages hits over the
+    orderings tied for optimal on each training fold, and only a modest number of distinct
+    totals arise, so the draws collapse to a few dozen values. A histogram is therefore
+    lossless, and it also makes the clumping visible directly.
+
+    Draws are grouped at the same six decimal places this file prints, and the observed
+    delta is rounded to match. That is deliberate on both counts. The fold totals are summed
+    in whichever order the permutation produced, so two draws that are the same number
+    mathematically can differ in the last bit or two of the double - around 1e-16. Grouping
+    on the raw float splits such a value into two rows that print identically, which reads
+    as an error in the file. Rounding only the draws and not the threshold they are compared
+    against would move a draw across it and change the p-value. Rounding both, at the
+    precision the file carries, means a reader recomputing the one-sided p from these two
+    columns gets exactly the value in si_cluster_permutation.csv. The nearest genuinely
+    distinct values in these distributions are about 1e-3 apart, three orders of magnitude
+    above the rounding, so nothing real is merged.
+
+    The function asserts losslessness against the statistics the permutation test reported,
+    and refuses to write otherwise."""
+    from collections import Counter
+    PLACES = 6
+    out = os.path.join(HERE, "si_cluster_permutation_nulls.csv")
+    rows, checked = [], 0
+    for set_en, thr, n_clusters, d_obs, pt in draws:
+        nulls = pt["nulls"]
+        d_obs = round(d_obs, PLACES)
+        hist = sorted(Counter(round(v, PLACES) for v in nulls).items())
+        if len(hist) > 1:
+            gaps = [b - a for (a, _), (b, _) in zip(hist, hist[1:])]
+            assert min(gaps) > 100 * 10 ** -PLACES, (
+                "two null values are %.3g apart, close enough that rounding to %d places "
+                "may have merged distinct outcomes" % (min(gaps), PLACES))
+
+        # losslessness: rebuild every reported statistic from the histogram alone
+        flat = []
+        for v, k in hist:
+            flat.extend([v] * k)
+        assert len(flat) == len(nulls), "histogram lost draws"
+        assert all(abs(a - b) < 10 ** -PLACES for a, b in zip(flat, nulls)), \
+            "histogram reordered draws"
+        n_le = sum(k for v, k in hist if v <= d_obs + 1e-12)
+        p_re = (1 + n_le) / float(1 + len(nulls))
+        assert abs(p_re - pt["p_one_sided"]) < 1e-12, "p-value not recoverable"
+        fz_re = sum(k for v, k in hist if abs(v) < 1e-12) / float(len(nulls))
+        assert abs(fz_re - pt["null_frac_zero"]) < 1e-12, "zero mass not recoverable"
+        assert abs(flat[int(0.05 * len(flat))] - pt["null_q05"]) < 10 ** -PLACES, \
+            "q05 not recoverable"
+        checked += 1
+
+        for v, k in hist:
+            rows.append([set_en, "%.1f" % thr, n_clusters,
+                         "%+.*f" % (PLACES, d_obs), "%+.*f" % (PLACES, v), k])
+
+    with open(out, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["# Permutation null distributions behind si_cluster_permutation.csv"])
+        w.writerow(["# ligands=%d; permutations=%d per row of that file; seed=%d"
+                    % (n_lig, N_PERM, SEED)])
+        w.writerow(["# One line per distinct null value. n_draws sums to %d within each"
+                    % N_PERM])
+        w.writerow(["# (scoring_set, tanimoto_threshold) group. The null is discrete, so"])
+        w.writerow(["# this histogram is lossless: p_one_sided, the 5th percentile and the"])
+        w.writerow(["# mass at zero are all recoverable from it, and the writer asserts so."])
+        w.writerow(["# observed_delta repeats the leave-one-cluster-out delta being tested,"])
+        w.writerow(["# so the one-sided p is sum(n_draws where null_delta <= observed_delta)"])
+        w.writerow(["# plus one, over %d." % (N_PERM + 1)])
+        w.writerow(["scoring_set", "tanimoto_threshold", "n_clusters",
+                    "observed_delta", "null_delta", "n_draws"])
+        w.writerows(rows)
+    print("  wrote %s (%d distinct values over %d distributions, all lossless)"
+          % (os.path.basename(out), len(rows), checked))
 
 
 if __name__ == "__main__":
