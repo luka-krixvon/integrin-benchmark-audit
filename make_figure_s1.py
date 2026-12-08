@@ -55,8 +55,12 @@ SET_TITLE = {
 }
 
 # Area of a marker is proportional to the number of draws it stands for, which is
-# the honest mapping for a count: a value drawn 1673 times should look 1673 times
-# the one drawn once. The floor keeps a single draw visible at all.
+# the honest mapping for a count: a value drawn 2000 times should look 2000 times
+# the one drawn once. The floor keeps a single draw visible at all, and in doing so
+# caps the realised ratio at 110/2 = 55. The largest marker on this figure is the
+# 2000-draw spike of the two Tanimoto >= 0.9 rows, where the whole null sits at
+# zero -- not the 1673 of the resolvable >= 0.7 row, which is only that row's
+# maximum. The caption states the realised ratio, so the two must agree.
 AREA_PER_DRAW = 0.055
 AREA_MIN = 2.0
 
