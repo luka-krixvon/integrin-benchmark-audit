@@ -122,7 +122,7 @@ def build():
     axL.text(0.5, 0.15, "ligand-only\n(identity)", ha="center", va="top",
              fontsize=6.0, color=GREY, linespacing=1.15)
     axL.text(1.0, 0.30, "1.000", ha="center", va="top", fontsize=6.4, color=INK)
-    axL.text(1.0, 0.15, "core\nsubset", ha="center", va="top",
+    axL.text(1.0, 0.15, "αvβ3 / αvβ5\nsubset", ha="center", va="top",
              fontsize=6.0, color=GREY, linespacing=1.15)
 
     # 天花板：數字在色塊正上方，說明再往上，兩者不重疊
@@ -178,7 +178,7 @@ def build():
                  fontsize=6.0, color=RED,
                  arrowprops=dict(arrowstyle="-", lw=0.5, color=RED), zorder=5)
 
-    axR.text(L / 2, 1.02, r"cliff at $\alpha$ = %d aa" % thr, ha="center",
+    axR.text(L / 2, 1.02, r"cliff at $\alpha$ = 700 − $p_\beta$ (570–588 aa)", ha="center",
              va="bottom", fontsize=8.5, color=RED, fontweight="bold")
 
     axR.text(L / 2, 1.42, "The input's blind spot", ha="center", va="bottom",

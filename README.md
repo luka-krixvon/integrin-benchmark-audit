@@ -1,10 +1,15 @@
-# Ligand-blind ceilings and invisible binding sites in integrin selectivity benchmarks
+# Ligand-blind ceilings and input-layer blind spots in integrin selectivity benchmarks
 
 Code, input tables and figures for the manuscript of the same title.
 
-Everything here is deterministic and runs on a laptop in under a minute. No GPU,
-no model weights, no network access. The only stochastic component is a
-permutation test, and its seed is fixed in the source (`20261204`).
+Everything here is deterministic and runs on a laptop in under a minute. No GPU
+and no model weights. The only stochastic component is a permutation test, and its
+seed is fixed in the source (`20261204`).
+
+Three scripts reach the network: `citation_census.py` queries OpenAlex and Semantic
+Scholar (use `--offline` to re-run against the cached retrieval the paper reports),
+and `interface_span_scan.py` and `verify_4um9_contacts.py` fetch structures and
+UniProt records. Everything else runs from the files in this repository.
 
 ## What this is
 
@@ -39,8 +44,8 @@ of the pairwise framing, not an empirical baseline.
 
 **2. The subset a pharmacologically motivated selection is most exposed to has
 zero discriminative power.** For the αvβ3/αvβ5 pair — the two
-vitronectin-binding subtypes, carrying the largest medicinal-chemistry
-literature of the six, and the pairing cilengitide was developed against — all
+vitronectin-binding subtypes, and the pairing cilengitide was developed
+against — all
 23 resolvable comparisons point the same direction, so the ligand-blind ceiling
 is 1.000. Any two methods that both
 predict the majority direction are indistinguishable on this subset, however
@@ -83,9 +88,11 @@ summary statistics.
 
 ## Reproducing the results
 
-Two interpreters are needed. They are not merged here because the RDKit build
-and the matplotlib build live in separate environments on the author's machine;
-merging them is left to the reader rather than claimed untested.
+Three interpreters are needed. They are not merged here because the RDKit, the
+matplotlib and the PyMOL builds live in separate environments on the author's
+machine; merging them is left to the reader rather than claimed untested. An
+earlier version of this paragraph said two, which left `render_structure_panel.py`
+with no documented environment at all.
 
 **Environment A** — python 3.11, `numpy==2.2.6`, `matplotlib==3.10.9`:
 
@@ -103,6 +110,10 @@ python3.11 make_figures.py                   # Figures 1-3, ~10 s
 
 ```bash
 python3.11 make_figure_s1.py                 # Figure S1, <1 s
+```
+
+```bash
+python3.11 make_toc_graphic.py               # TOC graphic, needs pillow too
 ```
 
 `make_figure_s1.py` reads `si_cluster_permutation_nulls.csv` rather than
@@ -124,9 +135,10 @@ python near_duplicate_check.py               # Tanimoto audit, ~5 s
 python phase0_rdkit_gate.py                  # formula/stereo reconciliation
 ```
 
-```bash
-python make_toc_graphic.py                   # TOC graphic, needs pillow
-```
+<!-- make_toc_graphic.py was listed here, under Environment B, until 2026-12-09.
+     It imports matplotlib unconditionally and Environment B has none, so the
+     documented command exited 1 for anyone who followed it. It is now in
+     Environment A, which has both matplotlib and pillow. -->
 
 Every script resolves its inputs relative to its own location, so run them from
 this directory and keep the layout flat.
@@ -186,14 +198,30 @@ Regenerated figure files differ from the released ones only in their embedded
 creation timestamps. With `/CreationDate` and `/ModDate` stripped from the PDFs
 and `%%CreationDate` from the EPS, they are byte-identical.
 
+**Environment C** — python 3.11, `pymol-open-source==3.2.0a0`, `pillow==13.0.0`:
+
+```bash
+python3.11 render_structure_panel.py         # fig4a_struct.png, needs 4UM9.pdb
+```
+
+This panel is committed as `fig4a_struct.png` because `make_figure4.py` reads it as
+an input. A reader without PyMOL, or without the coordinates, can still rebuild
+Figure 4 from the committed panel.
+
 Every file the paper cites as Supporting Information is in English: the four CSV
-tables, the figure captions, and the two data files. In-code comments and four
-saved console logs - the LOCO permutation run, the Chen tiling cross-check, the
-window scan, and the residue-numbering verification - remain in Traditional
-Chinese; they are the author's working records, are not cited as Supporting
-Information, and nothing in the paper depends on reading them. The structured
-English equivalents of the first three are `si_cluster_permutation.csv`,
-`chen_tiling_crosscheck.py`'s own output, and `si_window_coverage_scan.csv`.
+tables, the figure captions, and the two data files.
+
+Traditional Chinese remains in three places, and an earlier version of this
+paragraph understated the third. (1) In-code comments throughout. (2) Four saved
+console logs - the LOCO permutation run, the Chen tiling cross-check, the window
+scan, and the residue-numbering verification. (3) **The console output of thirteen
+of the twenty-one scripts**, which is what a reader who runs them actually sees;
+`chen_tiling_crosscheck.py` is one of them, so its own output is not an English
+equivalent of anything. None of this is cited as Supporting Information and nothing
+in the paper depends on reading it, but (3) is a real obstacle to anyone checking
+the work by running it, and translating it is outstanding. The structured English
+equivalents of the first two logs are `si_cluster_permutation.csv` and
+`si_window_coverage_scan.csv`.
 
 Neither the working draft of the manuscript nor the submission copy derived
 from it is in this repository. The journal's prior-publication policy permits a

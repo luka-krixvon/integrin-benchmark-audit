@@ -138,7 +138,12 @@ def check_guarantee():
 
     # 封閉形式等價性：逐格比對，涵蓋分窗與不分窗兩個分支
     bad, cells = [], 0
-    for N in (1, 349, 350, 351, 699, 700, 701, 1019, 1050, 1051, 1086, 1401, 1649):
+    # 2026-12-09: 855 and 897 added. The manuscript says this scan "includes the
+    # four concatenations of 6.4", and it did not: the alpha-5/beta-1 / 4WK0
+    # concatenation is 897 residues and the minimal construct 855, neither of which
+    # was in the list. The claim held for three of the four.
+    for N in (1, 349, 350, 351, 699, 700, 701, 855, 897, 1019, 1050, 1051,
+              1086, 1401, 1649):
         for i in range(N):
             for j in range(i, N):
                 cells += 1
@@ -221,7 +226,11 @@ def scan_threshold():
     else:
         print("  掃 β = 1..499 × α = (700−p_β+1)..700：例外 0 組。")
         print("  原因（兩種情形都排除掉了）：")
-        print("    β ≥ p_β+1：α 超過臨界 ⟹ 總長 > %d ⟹ 必定分窗；" % WINDOW)
+        # 2026-12-09: was "β ≥ p_β+1", hard-coded, while the other branch prints
+        # "β < p_β". That left β = p_β in neither case, one line after claiming both
+        # were excluded. Case 1 does cover it: α ≥ 700−p_β+1 and β = p_β give
+        # α+β ≥ 701 > 700, so the sequence is windowed.
+        print("    β ≥ %d：α 超過臨界 ⟹ 總長 > %d ⟹ 必定分窗；" % (BETA_POS_1B, WINDOW))
         print("             而 i = %d < %d ⟹ 唯一可用視窗是 [0, %d) ⟹ 需 j < %d，"
               % (ALPHA_POS_1B - 1, INTERVAL, WINDOW, WINDOW))
         print("             與 j = α + %d ≥ 700 矛盾。" % (BETA_POS_1B - 1))

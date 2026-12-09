@@ -12,5 +12,11 @@ matplotlib==3.10.9
 # numpy==2.4.6
 # pillow==13.0.0
 #
+# pymol-open-source==3.2.0a0
+#   render_structure_panel.py only. It draws the structural panel that
+#   make_figure4.py reads back as fig4a_struct.png, which is committed, so this
+#   package is needed only to redraw that panel from coordinates.
+#
 # No other third-party package is imported anywhere in this repository. Everything
-# else (csv, json, math, itertools, statistics, hashlib, ...) is stdlib.
+# else (csv, json, math, itertools, statistics, hashlib, ...) is stdlib. An earlier
+# version of this file made that claim while omitting PyMOL.

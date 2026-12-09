@@ -107,7 +107,7 @@ CAPTION = (
     "All distances were computed from the deposited coordinates of this copy. In the other copy "
     "(A/B/E) the salt bridge, the metal-ligand contact and the two Ca-Ca distances "
     "differ by at most 0.14 A, but the two beta-chain distances that are not direct coordination differ "
-    "more - the directly coordinating Ser125 and Glu223 differ by 0.003 and 0.059 A, inside "
+    "more - the directly coordinating Ser125 and Glu223 differ by 0.003 and 0.058 A, inside "
     "the same bound: the MIDAS aspartate sits 4.16 A "
     "from the metal there rather than {aspmetal} A, and Ser127 3.58 A rather than {ser127} A. "
     "The qualitative picture - bridging water at the aspartate, direct coordination by "

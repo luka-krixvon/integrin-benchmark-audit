@@ -17,11 +17,14 @@ import json
 import os
 import sys
 
-PDB = os.environ.get("FIG4_PDB", "4UM9.pdb")
+# 2026-12-09: every path below was relative to the current working directory, so
+# running this from anywhere but its own directory read and wrote the wrong files.
+HERE = os.path.dirname(os.path.abspath(__file__))
+PDB = os.environ.get("FIG4_PDB", os.path.join(HERE, "4UM9.pdb"))
 W, H = 2400, 1300
 TARGET_RATIO = 2.50          # panel (a) 最終寬高比
-OUT_PNG = "fig4a_struct.png"
-OUT_JSON = "fig4a_anchors.json"
+OUT_PNG = os.path.join(HERE, "fig4a_struct.png")
+OUT_JSON = os.path.join(HERE, "fig4a_anchors.json")
 
 # 4UM9 的 auth 編號 == entity 序列的 1-based 位置（兩條鏈皆經序列指紋核實）
 AV_ANCHOR_AUTH = 218         # αv Asp218，與配體 Arg 形成鹽橋
@@ -128,7 +131,7 @@ def main():
     cmd.turn("y", 180)
     cmd.zoom("(avD or b6D or rgd or mgi) expand 20", 1)
     view = cmd.get_view()
-    cmd.png("_full.png", width=W, height=H, dpi=300, ray=1)
+    cmd.png(os.path.join(HERE, "_full.png"), width=W, height=H, dpi=300, ray=1)
 
     # 同一 view 下逐一渲染遮罩，取像素質心作為畫面座標
     cmd.set("ray_trace_mode", 0)
@@ -142,10 +145,10 @@ def main():
         cmd.show(rep, sel)
         cmd.color("black", sel)
         cmd.set_view(view)
-        cmd.png(f"_mask_{name}.png", width=W, height=H, dpi=300, ray=1)
-        marks[name] = f"_mask_{name}.png"
+        cmd.png(os.path.join(HERE, f"_mask_{name}.png"), width=W, height=H, dpi=300, ray=1)
+        marks[name] = os.path.join(HERE, f"_mask_{name}.png")
 
-    full = Image.open("_full.png").convert("RGB")
+    full = Image.open(os.path.join(HERE, "_full.png")).convert("RGB")
     bg = Image.new("RGB", full.size, (255, 255, 255))
     bbox = ImageChops.difference(full, bg).convert("L").point(lambda p: 255 if p > 8 else 0).getbbox()
     x0, y0, x1, y1 = bbox
@@ -181,7 +184,7 @@ def main():
                "b6_anchor_auth": B6_ANCHOR_AUTH},
               open(OUT_JSON, "w"), indent=2)
 
-    for f in ["_full.png"] + list(marks.values()):
+    for f in [os.path.join(HERE, "_full.png")] + list(marks.values()):
         os.remove(f)
     print(f"{OUT_PNG}  {out.size}  ratio={out.size[0]/out.size[1]:.2f}")
     for k, v in shifted.items():

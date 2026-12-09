@@ -33,7 +33,7 @@ THREE2ONE = {
     "TYR": "Y", "VAL": "V",
 }
 # 用 C/D/F，與釋出資料 id_4um9 的 Target_Chain（C/D，配體 F）及 Figure 4 panel (a) 一致。
-# 先前用 A/B/E，與圖的另一半混用了不同晶體副本；兩份數字相差最多 0.14 Å。
+# 先前用 A/B/E，與圖的另一半混用了不同晶體副本；四個標註距離相差最多 0.14 Å，但兩個非直接配位的 β 鏈距離（MIDAS Asp123、Ser127 到金屬）分別差 0.61 和 0.20 Å。
 AV_CHAIN, B6_CHAIN, LIG_CHAIN = "C", "D", "F"
 AV_AC, B6_AC = "P06756", "P18564"
 WINDOW, STEP = 700, 350

@@ -138,16 +138,33 @@ def figure1(res, both):
         ("a", "Resolvable pairs only", res, 161),
         ("b", "Resolvable + directional", both, 414),
     ]
+    # 2026-12-09: sharey=True means both panels share one y axis, so reading
+    # ax.get_ylim() inside this loop gave, on the second iteration, the limit the
+    # FIRST iteration had just set -- not panel b's own data. Panel b was scaled to
+    # 1.42x panel a's already-padded top, and panel a's three annotations were placed
+    # against a ceiling the shared axis then overwrote. Compute one padded top from
+    # both panels' data before the loop, and use it for both.
+    # numpy is not imported here, so the bin heights come from a throwaway figure
+    # rather than np.histogram: same bins (26), same data, no new dependency.
+    _probe_fig, _probe_ax = plt.subplots()
+    _heights = []
+    for _tag, _ti, _pairs, _n in panels:
+        _c, _pm, _allc = ceiling(_pairs)
+        _cnt, _, _ = _probe_ax.hist(_allc, bins=26)
+        _heights.append(max(_cnt))
+        _probe_ax.clear()
+    plt.close(_probe_fig)
+    TOP = max(_heights) * 1.42
+
     for ax, (tag, title, pairs, n) in zip(axes, panels):
         c, perms, allc = ceiling(pairs)
         # linewidth 0.5 是 ACS 下限（`Lines should be no thinner than 0.5 point.`）；
         # 原本 0.4 不合格。
         ax.hist(allc, bins=26, color=BAR, edgecolor="white", linewidth=0.5)
 
-        # 頂部留白給標註，長條不被壓到
-        ymax_data = ax.get_ylim()[1]
-        ax.set_ylim(0, ymax_data * 1.42)
-        top = ymax_data * 1.42
+        # 頂部留白給標註，長條不被壓到（TOP 由兩個 panel 的資料共同決定，見上）
+        ax.set_ylim(0, TOP)
+        top = TOP
 
         ax.axvline(0.5, color=NEUTRAL, lw=1.1, ls="-", zorder=3,
                    ymax=0.72)
