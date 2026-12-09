@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-09T12:23:54Z",
+  "created_utc": "2026-12-09T12:41:30Z",
   "schema": "integrin-benchmark-audit/submission/1",
   "study": "integrin-selectivity-benchmark-audit",
   "supersedes": "the manifest of sha256 39004f35... written ~2026-12-08T21:53Z, whose proof is kept as MANIFEST_SUBMISSION_20261209_codex-pass.json.ots; that JSON was overwritten before being archived and cannot be regenerated, because the format stamps its own created_utc - see the .MISSING note beside the proof. The intact stamped predecessor is MANIFEST_SUBMISSION_20261209_pre-codex.json (sha256 c6d5f954..., 2026-12-08T20:59:10Z).",
@@ -8,13 +8,13 @@
   "entries": [
     {
       "path": "manuscript_submission.md",
-      "sha256": "c2cedbe83b71d286e8d1b37dd3be27976c755f194ae06859f6c68e22c0a609b1",
-      "bytes": 146107
+      "sha256": "b44c75d37597d1402bce7f04209214ef8965bcffa8016e9dac669bbf9ee1d702",
+      "bytes": 150589
     },
     {
       "path": "manuscript_v1_20261204.md",
-      "sha256": "c1978efd0e19c0ae64599db580ae226cd73b88eaea1660afc0f2c35ffaad1fb3",
-      "bytes": 147709
+      "sha256": "aff4585aaabe3da823b917594f1d0c8414b9cfc2abf44fea01f50e326822dbc7",
+      "bytes": 152191
     },
     {
       "path": "figure_captions.md",
@@ -218,8 +218,8 @@
     },
     {
       "path": "make_manifest.py",
-      "sha256": "86f7d73c2e43f778b82eb8670a5345a1b28127401f2d5c1a5cad50c535d52896",
-      "bytes": 16901
+      "sha256": "ccb7320e5105e7db91f93e740f17be11a6dd6a32f42138bdedefc69151bce737",
+      "bytes": 18276
     },
     {
       "path": "export_si.py",

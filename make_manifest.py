@@ -277,6 +277,33 @@ def main():
         "entries": entries,
         "n_entries": len(entries),
     }
+    # Writing OUT in place used to orphan the .ots stamped over the previous
+    # bytes: the proof survived, the file it attested to did not. A manifest
+    # carrying no stamp can be overwritten freely -- nothing attests to it.
+    # One carrying a stamp must leave with it.
+    if os.path.exists(OUT) and os.path.exists(OUT + ".ots"):
+        old_sha = digest(OUT)
+        twin = next(
+            (os.path.join(HERE, f) for f in sorted(os.listdir(HERE))
+             if f.startswith("MANIFEST_SUBMISSION") and f.endswith(".json")
+             and f != os.path.basename(OUT)
+             and digest(os.path.join(HERE, f)) == old_sha),
+            None,
+        )
+        if twin is None:
+            keep = os.path.join(HERE, "MANIFEST_SUBMISSION_superseded_%s.json" % old_sha[:12])
+            os.rename(OUT, keep)
+            os.rename(OUT + ".ots", keep + ".ots")
+            print("kept the outgoing manifest as %s, with its stamp" % os.path.basename(keep))
+        elif not os.path.exists(twin + ".ots"):
+            os.rename(OUT + ".ots", twin + ".ots")
+            print("moved the outgoing stamp onto %s, which holds the same bytes"
+                  % os.path.basename(twin))
+        else:
+            os.remove(OUT + ".ots")
+            print("dropped the outgoing stamp: %s already carries one over the same bytes"
+                  % os.path.basename(twin))
+
     with io.open(OUT, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
