@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-09T05:25:31Z",
+  "created_utc": "2026-12-09T12:23:54Z",
   "schema": "integrin-benchmark-audit/submission/1",
   "study": "integrin-selectivity-benchmark-audit",
   "supersedes": "the manifest of sha256 39004f35... written ~2026-12-08T21:53Z, whose proof is kept as MANIFEST_SUBMISSION_20261209_codex-pass.json.ots; that JSON was overwritten before being archived and cannot be regenerated, because the format stamps its own created_utc - see the .MISSING note beside the proof. The intact stamped predecessor is MANIFEST_SUBMISSION_20261209_pre-codex.json (sha256 c6d5f954..., 2026-12-08T20:59:10Z).",
@@ -8,13 +8,13 @@
   "entries": [
     {
       "path": "manuscript_submission.md",
-      "sha256": "d8a1316bb1e36d4b816b72ac563b5ab864cc860cac10584c970b5819b41dad71",
-      "bytes": 128932
+      "sha256": "c2cedbe83b71d286e8d1b37dd3be27976c755f194ae06859f6c68e22c0a609b1",
+      "bytes": 146107
     },
     {
       "path": "manuscript_v1_20261204.md",
-      "sha256": "20fbb530cae636941a484a0d967a245edb51b8fedca297d146a6314d30c15134",
-      "bytes": 130532
+      "sha256": "c1978efd0e19c0ae64599db580ae226cd73b88eaea1660afc0f2c35ffaad1fb3",
+      "bytes": 147709
     },
     {
       "path": "figure_captions.md",
@@ -23,8 +23,8 @@
     },
     {
       "path": "prepare_submission.py",
-      "sha256": "8473ce0135128827f5b2b0b75982dc2e0667619fe700e2f8a8605a395d3f1d10",
-      "bytes": 11237
+      "sha256": "7e73a9836c685e00146aed6d843518341146009c901d835172668a7b1e307397",
+      "bytes": 12241
     },
     {
       "path": "blind_baseline_diagnostics.py",
@@ -33,8 +33,8 @@
     },
     {
       "path": "leave_one_cluster_out.py",
-      "sha256": "e51e8b0a98b0a0850b8981f0775fdbc037387f718caa24de2d234435bbb264f6",
-      "bytes": 25160
+      "sha256": "afb1d62dd34348f4a9207163c3d49d6deb32bf8384dea67f5bea8c85d413d17d",
+      "bytes": 26172
     },
     {
       "path": "near_duplicate_check.py",
@@ -58,8 +58,8 @@
     },
     {
       "path": "make_toc_graphic.py",
-      "sha256": "d38d5ee3931f21c8e807ce268ca3cbe9778bf675edc1b17b175b4f858766147b",
-      "bytes": 12847
+      "sha256": "4ea90278a242043dd0004dfa436ba5854006c51f09f08f72ec7af9c2fdee3b40",
+      "bytes": 13196
     },
     {
       "path": "kapp2017_IC50_matrix.csv",
@@ -83,8 +83,8 @@
     },
     {
       "path": "LOCO_結果_20261204.txt",
-      "sha256": "47b1e0bb69e2dc4a622b23f4b5d6afc008985078beab57909ce13ce379ed3fd1",
-      "bytes": 6675
+      "sha256": "9b2714a58b651fdb10c1bb9865a89ad62b917c4c7e549744bff1ec4c05ebca57",
+      "bytes": 6877
     },
     {
       "path": "interface_span_scan.py",
@@ -168,13 +168,13 @@
     },
     {
       "path": "toc_graphic.tif",
-      "sha256": "6ea16355fef4e2bc3678b4ad6b6c687a9631c5aff17afa347fc453cdffc0c063",
-      "bytes": 69182
+      "sha256": "5c82d6175ad203a5c8581452c016ee57f4da2e1bca1fa763ab8e1ac945c08fc0",
+      "bytes": 69648
     },
     {
       "path": "toc_graphic.eps",
-      "sha256": "625bc509e4d92e73baaf260292b911994cc8c154f244158af63f9ef95427cdbc",
-      "bytes": 35410
+      "sha256": "31dafc0d5d8d001c1fa40021aefa5bf6af18be432bb2338586c305c38506e9c6",
+      "bytes": 34620
     },
     {
       "path": "codex_review_prompt.md",
@@ -238,8 +238,8 @@
     },
     {
       "path": "si_cluster_permutation.csv",
-      "sha256": "8ce974f74c9ecd206e0abe9a7e10b1b45e1e3126857b3632a66df2536c65246e",
-      "bytes": 1629
+      "sha256": "136c36bad663cb324f78ac94c1b39a274b22c8ec830a8d07720cdf47e79283b3",
+      "bytes": 1639
     },
     {
       "path": "translate_ligand_notes.py",
@@ -283,8 +283,8 @@
     },
     {
       "path": "figS1_caption.md",
-      "sha256": "3c2b4b874c02122d75dc75b2ac8c3691680e4f8ee5ec8407acb26c2bb8b3fa08",
-      "bytes": 2950
+      "sha256": "2a4c37bdf811a243e3597e02d3b4c50a8825cbb557f79b9f484791b6e2e2380b",
+      "bytes": 3174
     },
     {
       "path": "改稿紀錄_20261208_三項升級.md",
