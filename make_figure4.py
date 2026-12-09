@@ -106,8 +106,9 @@ CAPTION = (
     "beta-side anchor is the choice most favourable to the model. "
     "All distances were computed from the deposited coordinates of this copy. In the other copy "
     "(A/B/E) the salt bridge, the metal-ligand contact and the two Ca-Ca distances "
-    "differ by at most 0.14 A, but the beta-chain metal-coordination distances differ "
-    "more: the MIDAS aspartate sits 4.16 A "
+    "differ by at most 0.14 A, but the two beta-chain distances that are not direct coordination differ "
+    "more - the directly coordinating Ser125 and Glu223 differ by 0.003 and 0.059 A, inside "
+    "the same bound: the MIDAS aspartate sits 4.16 A "
     "from the metal there rather than {aspmetal} A, and Ser127 3.58 A rather than {ser127} A. "
     "The qualitative picture - bridging water at the aspartate, direct coordination by "
     "Ser125 and Glu223 - holds in both. "
@@ -121,7 +122,8 @@ CAPTION = (
     "construct the two windows shown. {span} > {win}, so no window at any phase contains "
     "the whole interface, and the contact-map cell of any residue pair that shares no "
     "window is never written. The two anchors of panel (a) (circles) both fall in "
-    "window 0, the beta-6 one at index 699 - the last position that window contains, with "
+    "window 0, the beta-6 one at 0-based index 699, which the panel labels 700 in the "
+    "1-based numbering of its axis - the last position that window contains, with "
     "nothing to spare - which is why the number of affected "
     "instances depends on whether one takes two landmark residues, each chain's nearest "
     "contact, or the whole interface (Section 6.5)."
@@ -289,7 +291,7 @@ def main():
              ha="center", va="top", fontsize=7.0, color=BAD, fontweight="bold")
     axb.text(total / 2, base - 0.175,
              f"the two anchors of (a), at {i_av} and {i_b6}, do share window 0 — "
-             "by one residue",
+             "with nothing to spare",
              ha="center", va="top", fontsize=6.3, color=LABEL)
 
     axb.text(-0.055 * total, sy + 0.13, "b", fontsize=10, fontweight="bold",

@@ -32,8 +32,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from blind_baseline_diagnostics import load, build_pairs, ceiling  # noqa: E402
+# 2026-12-09: ALPHA_ASP was dropped from this import. The constant was renamed to
+# ALPHA_POS_1B in window_threshold_scan.py at some point and this module was never
+# updated, so `make_toc_graphic.py` raised ImportError on every run from that commit
+# onward -- the released TOC graphic predates the rename. Nothing here ever used the
+# value, so the fix is to stop importing it rather than to rename the reference.
 from window_threshold_scan import (  # noqa: E402
-    windows, interface_indices, WINDOW, ALPHA_ASP,
+    windows, interface_indices, WINDOW,
 )
 
 W_IN, H_IN = 3.25, 1.75          # 官方上限，剛好用滿

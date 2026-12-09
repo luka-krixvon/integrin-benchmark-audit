@@ -244,6 +244,31 @@ def main():
         "study": "integrin-selectivity-benchmark-audit",
         "supersedes": "the manifest of sha256 39004f35... written ~2026-12-08T21:53Z, whose proof is kept as MANIFEST_SUBMISSION_20261209_codex-pass.json.ots; that JSON was overwritten before being archived and cannot be regenerated, because the format stamps its own created_utc - see the .MISSING note beside the proof. The intact stamped predecessor is MANIFEST_SUBMISSION_20261209_pre-codex.json (sha256 c6d5f954..., 2026-12-08T20:59:10Z).",
         "note": NOTE,
+        "pass_20261209_workflow": (
+            "Fourth pass of 2026-12-09. A 10-agent workflow recomputed the numbering "
+            "conventions and concatenated lengths with two independent implementations each "
+            "(all agreeing with the third pass, including the decomposition of the 8-residue "
+            "offset into 12 unresolved positions minus a 4-residue numbering shift), and six "
+            "scanners compared 66 quantities that the submission states twice. Seventeen "
+            "disagreements were real and are fixed here; one was not. Two of the seventeen were "
+            "half-finished corrections of my own: the Figure 2 legend was still built from a "
+            "second hand-written list of the old Chinese keys, so the released figure carried no "
+            "legend at all, and the Figure 4(b) in-panel label still read 'by one residue' after "
+            "the caption had been corrected. Substantive fixes: Section 3.5 credited RDKit for "
+            "Bemis-Murcko frameworks that Section 2.4 documents RDKit as unable to compute in "
+            "this build; recommendation 3(i) of Section 7.1 hard-coded a single threshold of 581 "
+            "while Section 6.3 states the threshold is beta-chain-specific; Section 5 asserted "
+            "that monotone per-subtype rescaling preserves direction, which Section 8 denies and "
+            "which a recomputation refutes (52 of 161 comparisons reverse); and the receptors of "
+            "reference 4 were described as class A GPCRs, which the cited paper does not say. "
+            "Separately, make_toc_graphic.py had been broken by a constant rename and could not "
+            "run at all from the commit that renamed it; the released TOC graphic predates that "
+            "rename. It runs again here, and its output differs from the released file in 0.36 % "
+            "of pixels -- font rendering of one label, verified by 5x magnification -- which is "
+            "recorded because it shows the byte-for-byte reproducibility check does not apply to "
+            "that script. The previous manifest is archived with its proof as "
+            "MANIFEST_SUBMISSION_20261209_workflow-pass.json."
+        ),
         "entries": entries,
         "n_entries": len(entries),
     }

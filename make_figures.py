@@ -184,19 +184,37 @@ def figure2(rows, n_min=10):
     # 2026-12-04：補入「三項同・內標準參考值差」。先前 ASSAY 只記塗覆蛋白
     # 與濃度，avb6/avb8 被標成「完全相同」；SI 宣告的內標準參考值其實是
     # 33 nM 對 100 nM。dict 的順序即 startswith 的比對順序,不可任意調動。
+    # 2026-12-09: these keys MUST match what blind_baseline_diagnostics.assay_delta()
+    # actually returns. They were Chinese while assay_delta had been switched to
+    # English, so startswith() never matched and all fifteen pairs fell through to
+    # the default category -- including the avb6/avb8 control, which the figure then
+    # labelled "different coating protein" while Section 5 called it the one pair
+    # that matches on three of the four conditions. key_of() now raises instead of
+    # defaulting, so the same drift cannot be silent a second time.
     style = {
-        "完全相同":      ("o", "#2166ac", "All four conditions identical"),
-        "三項同・內標準": ("D", "#2166ac", "Protein, coating, standard match;\nreference value differs 3x"),
-        "同蛋白・濃度差": ("s", "#b2182b", "Same coating protein, 5x concentration"),
+        "identical":
+            ("o", "#2166ac", "All four conditions identical"),
+        "same protein, concentration and standard":
+            ("D", "#2166ac", "Protein, coating, standard match;\nreference value differs 3x"),
+        "same coating protein and concentration":
+            ("v", "#762a83", "Same protein and coating;\ndifferent internal standard"),
+        "same coating protein; concentration differs":
+            ("s", "#b2182b", "Same coating protein, 5x concentration"),
+        "same coating protein; concentration not recorded":
+            ("P", "#555555", "Same coating protein;\nconcentration not recorded"),
         # #9e9e9e 疊上 alpha=0.95 後對白底僅 2.52:1，未達非文字 3:1 → 改 TRI(3.54:1)
-        "塗覆蛋白不同":  ("^", TRI, "Different coating protein"),
+        "coating protein differs":
+            ("^", TRI, "Different coating protein"),
     }
 
     def key_of(d):
         for k in style:
             if d.startswith(k):
                 return k
-        return "塗覆蛋白不同"
+        raise AssertionError(
+            "assay_delta() returned %r, which matches no marker category. "
+            "The style dict above and blind_baseline_diagnostics.assay_delta() "
+            "have drifted apart; fix them together rather than adding a default." % (d,))
 
     # 先找出完全重疊的座標 —— 三個 αIIbβ3 對都落在 (0.500, 2)
     from collections import Counter
@@ -264,11 +282,16 @@ def figure2(rows, n_min=10):
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(length=2.5)
 
-    handles = [Line2D([], [], marker=style[k][0], color="none",
-                      markerfacecolor=style[k][1], markeredgecolor="white",
-                      markersize=5.5, label=style[k][2])
-               for k in ("完全相同", "三項同・內標準", "同蛋白・濃度差",
-                         "塗覆蛋白不同") if k in seen]
+    # 2026-12-09: iterate over `style` itself, never over a second hand-written
+    # list of keys. The earlier version listed the four Chinese keys here as well,
+    # so when `style` was switched to English the legend silently became empty --
+    # the same drift as key_of(), one layer down, and invisible because an empty
+    # legend renders as no legend at all rather than as an error.
+    handles = [Line2D([], [], marker=mk, color="none",
+                      markerfacecolor=col, markeredgecolor="white",
+                      markersize=5.5, label=lab)
+               for k, (mk, col, lab) in style.items() if k in seen]
+    assert handles, "Figure 2 legend is empty: `seen` and `style` have drifted apart"
     ax.legend(handles=handles, loc="upper right", frameon=False,
               bbox_to_anchor=(1.01, 1.02), handletextpad=0.5,
               borderpad=0.2, labelspacing=0.4)
@@ -467,7 +490,7 @@ CAPTIONS = {
     "fig2_subset_selection_two_axes": (
         "Figure 2. Every subtype pair placed on two axes that must be read "
         "together: the mixing index (1 - ligand-blind C) on the abscissa and the "
-        "number of resolvable pairs on the ordinate. Marker shape encodes "
+        "number of resolvable pairs on the ordinate. Marker shape and colour encode "
         "assay comparability. A pair is usable at n >= n_min and mixing > 0, and the two shaded regions mark where it is not: "
         "below n_min the mixing index is noise, and at mixing = 0 the subset has "
         "no discriminative power for any method. The floor is non-strict, so the n_min line itself is eligible - the control sits exactly on it at n = 10 - and the left band is drawn with a small width for visibility, while the degeneracy condition is mixing = 0 exactly."
@@ -485,7 +508,7 @@ CAPTIONS = {
         "i mod 350 = 349 the safe distance collapses to 350. The alpha-chain "
         "contact sits inside the first 350 residues for every subtype, so the "
         "threshold is set by the beta chain alone and does not depend on the "
-        "alpha-chain assignment or on beta-chain length. Each template is plotted at its own landmark index: i = 217 for the four alpha-v templates, i = 226 for alpha-5/beta-1, whose safe distance is 473 rather than 482."
+        "alpha-chain assignment or on beta-chain length. Each template is plotted at its own landmark index: i = 217 for the four rows whose alpha landmark sits there, i = 226 for alpha-5/beta-1, whose safe distance is 473 rather than 482."
     ),
 }
 
