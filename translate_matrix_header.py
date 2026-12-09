@@ -28,7 +28,10 @@ HEADER = """# Kapp et al. 2017, Sci Rep 7:39805, DOI 10.1038/srep39805 (CC BY 4.
 # === v2, finalised 2026-12-03 after an independent re-transcription and a two-way check ===
 # Transcribed from: the Nature publisher PDF (https://www.nature.com/articles/srep39805.pdf),
 #   pages 3 and 4. Both tables are vector-drawn in that PDF, not raster; they were rendered
-#   at 600 dpi and cut into 12 high-resolution tiles for reading.
+#   at 600 dpi and cut into high-resolution tiles for reading: 10 for Table 1, and
+#   Table 2 read in 3 overlapping views. (An earlier version of this header said
+#   "12 tiles" and then accounted for 10 + 3; the tiling itself was not recorded at
+#   the time, so the reader allocation below -- which was -- is what we state.)
 #   Verified: scaled down to the size of the PMC table JPEGs, the rendering differs from them
 #   by zero pixels after binarisation, for both tables. The PMC images and the published
 #   version therefore do not diverge. Europe PMC lists no erratum or correction.
@@ -127,6 +130,17 @@ def main():
     if n_head != sum(1 for l in lines if l.startswith("#")):
         print("header is not a contiguous prefix; refusing to touch the file")
         return 1
+
+    # 2026-12-09: refuse to re-run on an already-translated file. This script carries
+    # its own copy of the English header, so a second run silently reverts any later
+    # edit to the file's header -- which is exactly what happened: a correction made to
+    # the CSV on 2026-12-09 was undone the next time the script ran, restoring a count
+    # the correction had removed. Translating is a one-way, one-time operation.
+    if not CJK.search("\n".join(lines[:n_head])):
+        print("header is already English; nothing to translate.")
+        print("Refusing to rewrite it: this script holds its own copy of that text and")
+        print("would revert any edit made to the file since the translation.")
+        return 0
 
     body = "\n".join(lines[n_head:])
     if CJK.search(body):

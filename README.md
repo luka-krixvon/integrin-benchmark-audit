@@ -160,6 +160,32 @@ drift from the text.
 | `make_figure_s1.py`, `figS1_caption.md` | Figure S1 and its caption. The script re-derives each row's statistics from the histogram and prints them, so the figure can be checked against `si_cluster_permutation.csv` without rerunning anything. |
 | `MANIFEST_MANUSCRIPT_V1.json(.ots)` | See "Priority timestamp" below. |
 
+## Running the scripts
+
+Every script runs from a clone with no arguments, with three exceptions, all of
+which exit with a message saying what they need:
+
+- `copy_distances.py`, `verify_4um9_contacts.py` and `render_structure_panel.py`
+  read 4UM9 coordinates. PDB files are not shipped here -- they are large and
+  already public -- so fetch the file first:
+  `curl -O https://files.rcsb.org/download/4UM9.pdb` (and a copy at
+  `pdb_cache/4UM9.pdb`, which is where `copy_distances.py` looks).
+- `fig4_meta.py` and `interface_span_scan.py` need `--data` pointing at a
+  directory holding PSICHIC's `train.csv`, `valid.csv` and `test.csv`. Those are
+  that project's files, not ours, and the paper cites where to get them.
+- `citation_census.py` queries OpenAlex and Semantic Scholar, so a bare run
+  updates `citation_census_cache.json` with whatever the indexes hold today --
+  the count grows over time. Pass `--offline` to re-run it against the cached
+  retrieval the paper reports.
+
+`make_manifest.py` is a project-side tool. It covers files that are deliberately
+not published here, so in a clone it refuses to write a manifest rather than
+write one that silently drops them. That refusal is the correct behaviour.
+
+Regenerated figure files differ from the released ones only in their embedded
+creation timestamps. With `/CreationDate` and `/ModDate` stripped from the PDFs
+and `%%CreationDate` from the EPS, they are byte-identical.
+
 Every file the paper cites as Supporting Information is in English: the four CSV
 tables, the figure captions, and the two data files. In-code comments and four
 saved console logs - the LOCO permutation run, the Chen tiling cross-check, the
