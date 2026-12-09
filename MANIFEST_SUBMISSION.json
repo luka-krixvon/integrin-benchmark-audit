@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-09T12:41:30Z",
+  "created_utc": "2026-12-09T12:48:11Z",
   "schema": "integrin-benchmark-audit/submission/1",
   "study": "integrin-selectivity-benchmark-audit",
   "supersedes": "the manifest of sha256 39004f35... written ~2026-12-08T21:53Z, whose proof is kept as MANIFEST_SUBMISSION_20261209_codex-pass.json.ots; that JSON was overwritten before being archived and cannot be regenerated, because the format stamps its own created_utc - see the .MISSING note beside the proof. The intact stamped predecessor is MANIFEST_SUBMISSION_20261209_pre-codex.json (sha256 c6d5f954..., 2026-12-08T20:59:10Z).",
@@ -218,8 +218,8 @@
     },
     {
       "path": "make_manifest.py",
-      "sha256": "ccb7320e5105e7db91f93e740f17be11a6dd6a32f42138bdedefc69151bce737",
-      "bytes": 18276
+      "sha256": "631adf32f9ae24df613a20de4addc5287c6cac57915fa16e49db7fa0e347122b",
+      "bytes": 18501
     },
     {
       "path": "export_si.py",
@@ -287,10 +287,15 @@
       "bytes": 3174
     },
     {
+      "path": "submission/cover_letter.md",
+      "sha256": "02a2847eee7664f10ce3fcfb10ab61f5372af9128fb267dff08c9fcd21e2cb73",
+      "bytes": 5549
+    },
+    {
       "path": "改稿紀錄_20261208_三項升級.md",
       "sha256": "0483e2085fbc7fb3bce8c91054d536bda4a3ddc2212dc581d34fa0db051a17fd",
       "bytes": 20943
     }
   ],
-  "n_entries": 57
+  "n_entries": 58
 }

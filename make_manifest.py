@@ -82,6 +82,10 @@ ENTRIES = [
     "make_figure_s1.py",
     "figS1_permutation_nulls.pdf",
     "figS1_caption.md",
+    # The cover letter makes factual claims to the editor about what a bare clone
+    # of the repository does. Those claims deserve a timestamp as much as the
+    # manuscript's numbers do.
+    "submission/cover_letter.md",
     "\u6539\u7a3f\u7d00\u9304_20261208_\u4e09\u9805\u5347\u7d1a.md",
 ]
 
