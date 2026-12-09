@@ -122,7 +122,7 @@ def build():
     axL.text(0.5, 0.15, "ligand-only\n(identity)", ha="center", va="top",
              fontsize=6.0, color=GREY, linespacing=1.15)
     axL.text(1.0, 0.30, "1.000", ha="center", va="top", fontsize=6.4, color=INK)
-    axL.text(1.0, 0.15, "αvβ3 / αvβ5\nsubset", ha="center", va="top",
+    axL.text(1.0, 0.15, "αvβ3 / αvβ5\nsubset", ha="right", va="top",
              fontsize=6.0, color=GREY, linespacing=1.15)
 
     # 天花板：數字在色塊正上方，說明再往上，兩者不重疊
@@ -178,8 +178,13 @@ def build():
                  fontsize=6.0, color=RED,
                  arrowprops=dict(arrowstyle="-", lw=0.5, color=RED), zorder=5)
 
-    axR.text(L / 2, 1.02, r"cliff at $\alpha$ = 700 − $p_\beta$ (570–588 aa)", ha="center",
-             va="bottom", fontsize=8.5, color=RED, fontweight="bold")
+    # 2026-12-09: this label was "cliff at alpha = 581 aa", a single number that
+    # Section 6.3 explicitly warns readers against carrying away. The range is the
+    # correct statement, but on one line at 8.5 pt it overran both ends of the
+    # panel and the closing "aa)" was cut off, so it is set on two lines.
+    axR.text(L / 2, 1.02, "cliff at $\\alpha$ = 700 − $p_\\beta$\n(570–588 aa)", ha="center",
+             va="bottom", fontsize=7.6, color=RED, fontweight="bold",
+             linespacing=1.15)
 
     axR.text(L / 2, 1.42, "The input's blind spot", ha="center", va="bottom",
              fontsize=7.2, color=INK, fontweight="bold")

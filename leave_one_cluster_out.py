@@ -24,9 +24,13 @@ near_duplicate_check.py 已證實 34 個配體裡存在 Tanimoto ≥ 0.7 的近�
   * 21 個有機讀結構者：Butina 聚類（Morgan r=2 / 2048 bits 的 Tanimoto 距離）
   * 13 個無機讀結構者：**各自單獨成群**
 
-⚠️ 第二條讓觀測值成為**上界**：群合併得越少，留出時訓練集保留的近鄰越多，
-LOCO 越接近 LOO。若那 13 個其實與某個有結構者近似，真實的 LOCO 只會更低。
-這一句必須原樣寫進 Limitations，不可省略。
+⚠️ 第二條讓觀測值成為 resolvable 集上的**上界**：群合併得越少，留出時訓練集
+保留的近鄰越多，LOCO 越接近 LOO。2026-12-09 窮舉驗證：把 13 個無結構配體中的
+任一個併入任一有結構群（156 種併法），resolvable 集的 LOCO **沒有一種會上升**，
+所以「上界」在該集成立。但 resolvable+directional 集有 16 種併法會讓分數上升，
+最大的一種是把 (Ga)NOPO-c(RGDfK) 併入 cluster 1，0.788647 → 0.794686。
+因此這個單調性只能宣稱於 resolvable 集，不可寫成無條件的「只會更低」。
+限定後的這一句必須原樣寫進 Limitations，不可省略。
 
 計分有兩套獨立實作：loco()（直接遍歷，與 blind_baseline_diagnostics.loo()
 同構）與 loco_fast()（720×30 查表向量化）。main() 每次都強制比對，不一致
@@ -331,7 +335,7 @@ def main():
             pt = permutation_test(P, d, c, c_loo)
             if pt["null_frac_zero"] > 0.5:
                 clumped.append((1 - cut, pt))
-            print("  ≥ %-7.1f %-6d %-9.4f %-+10.4f %-8.4f %-+9.4f %-+9.4f %.1f%%"
+            print("  ≥ %-7.1f %-6d %-9.4f %-+10.4f %-8.4f %-+9.4f %-+9.4f %.2f%%"
                   % (1 - cut, d["n_clusters_total"], c, c - c_loo,
                      pt["p_one_sided"], pt["null_med"], pt["null_q05"],
                      100 * pt["null_frac_zero"]))
@@ -340,7 +344,7 @@ def main():
                 "%.4f" % c, "%+.4f" % (c - c_loo), "%.4f" % pt["p_one_sided"],
                 "%+.4f" % pt["null_med"], "%+.4f" % pt["null_q05"],
                 ("%+.4f" % pt["null_reject_floor"]) if pt["null_reject_floor"] is not None else "",
-                "%.1f" % (100 * pt["null_frac_zero"]),
+                "%.2f" % (100 * pt["null_frac_zero"]),
                 "yes" if pt["null_frac_zero"] > 0.5 else "no",
             ])
             null_draws.append((SET_EN[label], 1 - cut, d["n_clusters_total"],
@@ -381,8 +385,10 @@ def main():
 
     print("\n" + "=" * 78)
     print("⚠️ 寫進稿件時必須同時寫的兩句：")
-    print("  1. 13 個無機讀結構的配體各自單群，因此 LOCO 是**上界**；")
-    print("     若它們與某個有結構者近似，真實的 LOCO 只會更低。")
+    print("  1. 13 個無機讀結構的配體各自單群，因此 LOCO 是 resolvable 集上的**上界**；")
+    print("     窮舉 156 種併法：resolvable 集無一種上升，故該集的上界成立；")
+    print("     但 resolvable+directional 有 16 種上升（最大 0.788647 → 0.794686），")
+    print("     所以不可寫成無條件的「真實的 LOCO 只會更低」。")
     print("  2. Δ = 0 不等於『沒有近重複污染』。要看的是 Δ 相對 null 的位置，")
     print("     而 null 本身就有相當比例落在 0。單報 Δ 會誤導。")
     print("=" * 78)

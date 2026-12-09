@@ -186,6 +186,17 @@ def main():
             except Exception as exc:  # noqa: BLE001 -- report, never silently skip
                 print("  %-17s FAILED: %s" % (name, exc))
                 sources[name] = []
+        # 2026-12-09: refuse to overwrite the published cache with a failed run.
+        # Both fetches are caught above and set to [], so a network outage used to
+        # fall straight through to this dump and replace the retrieval the paper
+        # cites with two empty lists -- and the percentage below then divided by
+        # zero. The cache is released data, not scratch: a run that retrieved
+        # nothing has nothing to record.
+        if not any(sources.values()):
+            sys.exit(
+                "Both sources returned no records; refusing to overwrite %s.\n"
+                "Check network access, or re-run with --offline to use the "
+                "cached retrieval." % CACHE)
         json.dump(
             {
                 "retrieved_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -238,7 +249,7 @@ def main():
           "preprint/journal pairs, translated versions, chapter editions)"
           % (len(merged), len(dupes)))
     print("    %d of the %d records carry no indexed abstract (%.1f%%) and were screened"
-          % (len(no_abstract), len(pooled), 100.0 * len(no_abstract) / len(pooled)))
+          % (len(no_abstract), len(pooled), 100.0 * len(no_abstract) / len(pooled) if pooled else 0.0))
     print("        on title alone; %d of those matched the keyword list"
           % len(screen(no_abstract)))
     print("    %d computational hits from %d keywords" % (len(pooled_hits), len(KEYWORDS)))

@@ -22,3 +22,6 @@ manuscript_submission.md
 # submission copy, and neither of those belongs here, so in a clone it has
 # nothing to run on. Kept out rather than shipped broken.
 prepare_submission.py
+
+# TOC graphic: the journal takes TIF/EPS; the PNG is a working-copy by-product.
+toc_graphic.png

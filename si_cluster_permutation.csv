@@ -7,13 +7,13 @@
 # smallest_rejectable_shift is the least extreme realised null value whose
 # one-sided p is at most 0.05 -- empty where no value reaches it.
 scoring_set,tanimoto_threshold,n_clusters,loco_c,delta_vs_leave_one_ligand,p_one_sided,null_median,null_5th_percentile,smallest_rejectable_shift,null_frac_zero_pct,null_clumped_at_zero
-resolvable only,0.5,20,0.7609,-0.0093,0.1919,+0.0000,-0.0248,-0.0311,61.7,yes
-resolvable only,0.6,24,0.7609,-0.0093,0.1324,+0.0000,-0.0093,-0.0166,74.1,yes
-resolvable only,0.7,25,0.7702,+0.0000,0.9470,+0.0000,-0.0093,-0.0135,83.7,yes
-resolvable only,0.8,28,0.7702,+0.0000,0.9690,+0.0000,+0.0000,-0.0041,93.8,yes
-resolvable only,0.9,34,0.7702,+0.0000,1.0000,+0.0000,+0.0000,,100.0,yes
-resolvable + directional,0.5,20,0.7826,-0.0193,0.0130,-0.0072,-0.0145,-0.0157,21.8,no
-resolvable + directional,0.6,24,0.7850,-0.0169,0.0150,-0.0036,-0.0133,-0.0145,38.1,no
-resolvable + directional,0.7,25,0.7886,-0.0133,0.0335,-0.0036,-0.0121,-0.0133,44.3,no
-resolvable + directional,0.8,28,0.7983,-0.0036,0.3048,+0.0000,-0.0036,-0.0072,69.5,yes
-resolvable + directional,0.9,34,0.8019,+0.0000,1.0000,+0.0000,+0.0000,,100.0,yes
+resolvable only,0.5,20,0.7609,-0.0093,0.1919,+0.0000,-0.0248,-0.0311,61.65,yes
+resolvable only,0.6,24,0.7609,-0.0093,0.1324,+0.0000,-0.0093,-0.0166,74.10,yes
+resolvable only,0.7,25,0.7702,+0.0000,0.9470,+0.0000,-0.0093,-0.0135,83.65,yes
+resolvable only,0.8,28,0.7702,+0.0000,0.9690,+0.0000,+0.0000,-0.0041,93.80,yes
+resolvable only,0.9,34,0.7702,+0.0000,1.0000,+0.0000,+0.0000,,100.00,yes
+resolvable + directional,0.5,20,0.7826,-0.0193,0.0130,-0.0072,-0.0145,-0.0157,21.75,no
+resolvable + directional,0.6,24,0.7850,-0.0169,0.0150,-0.0036,-0.0133,-0.0145,38.15,no
+resolvable + directional,0.7,25,0.7886,-0.0133,0.0335,-0.0036,-0.0121,-0.0133,44.30,no
+resolvable + directional,0.8,28,0.7983,-0.0036,0.3048,+0.0000,-0.0036,-0.0072,69.55,yes
+resolvable + directional,0.9,34,0.8019,+0.0000,1.0000,+0.0000,+0.0000,,100.00,yes
