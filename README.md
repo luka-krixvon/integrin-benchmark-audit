@@ -54,13 +54,15 @@ they differ elsewhere.
 **3. Whether the binding site reaches the model is decided by construct
 length.** When a heterodimeric receptor is concatenated α-then-β into a single
 sequence and chunked by a sliding window, the RGD site falls outside every
-window unless the concatenated construct is short enough. The threshold is
-**not a single number**: it is 700 − p_β, where p_β is the position of the
-β chain's MIDAS aspartate inside the construct, and it runs from **570 (β1)
-to 588 (β8)** across the family. Three of the four pairings tabulated in the
+window unless the **α-chain** construct is short enough — the β chain's length
+does not enter. The threshold is **not a single number**: the interface is
+representable if and only if the α-chain construct length is **at most**
+700 − p_β, where p_β is the position of the MIDAS aspartate **within the β
+chain**, and it runs from **570 (β1) to 588 (β8)** across the five β chains
+tabulated. Three of the four pairings tabulated in the
 paper exceed their own threshold, two of them by only 10 and 24 residues —
-αvβ8 by 10 against a threshold of 588, αvβ6 by 24 against 581. Learning
-"keep it under 581" is therefore wrong for β8 in the safe direction and for
+αvβ8 by 10 against a threshold of 588, αvβ6 by 24 against 581. Learning "keep the α
+construct under 581" is therefore wrong for β8 in the safe direction and for
 β1 in the unsafe one. This is a property of the sequence bookkeeping, not of
 the biology, and neither PSICHIC nor DeepPurpose emits a warning when it
 happens.
