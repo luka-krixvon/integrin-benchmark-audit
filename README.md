@@ -55,11 +55,14 @@ they differ elsewhere.
 length.** When a heterodimeric receptor is concatenated α-then-β into a single
 sequence and chunked by a sliding window, the RGD site falls outside every
 window unless the **α-chain** construct is short enough — the β chain's length
-does not enter. The threshold is **not a single number**: the interface is
-representable if and only if the α-chain construct length is **at most**
+does not enter. The threshold is **not a single number**: the two anchor residues of
+the RGD site -- the αv propeller aspartate and the β-chain MIDAS aspartate --
+share a window if and only if the α-chain construct length is **at most**
 700 − p_β, where p_β is the position of the MIDAS aspartate **within the β
 chain**, and it runs from **570 (β1) to 588 (β8)** across the five β chains
-tabulated. Three of the four pairings tabulated in the
+tabulated. That is the weakest useful form of the requirement: asking that the
+*whole* contact span share a window is stricter, and on 4UM9 it has no solution
+that keeps the β-propeller intact (§7.1 of the paper works this out). Three of the four pairings tabulated in the
 paper exceed their own threshold, two of them by only 10 and 24 residues —
 αvβ8 by 10 against a threshold of 588, αvβ6 by 24 against 581. Learning "keep the α
 construct under 581" is therefore wrong for β8 in the safe direction and for
@@ -184,6 +187,10 @@ which exit with a message saying what they need:
   already public -- so fetch the file first:
   `curl -O https://files.rcsb.org/download/4UM9.pdb` (and a copy at
   `pdb_cache/4UM9.pdb`, which is where `copy_distances.py` looks).
+- `interface_span_scan.py` additionally reads seven more structures -- 3NIF,
+  3V4V, 4WK2, 4Z7N, 4Z7O, 4Z7Q and 6OM2 -- one per released integrin row, from
+  `pdb_cache/`. Fetch them the same way:
+  `for id in 3NIF 3V4V 4WK2 4Z7N 4Z7O 4Z7Q 6OM2; do curl -o pdb_cache/$id.pdb https://files.rcsb.org/download/$id.pdb; done`
 - `fig4_meta.py` and `interface_span_scan.py` need `--data` pointing at a
   directory holding PSICHIC's `train.csv`, `valid.csv` and `test.csv`. Those are
   that project's files, not ours, and the paper cites where to get them.
