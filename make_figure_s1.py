@@ -159,7 +159,7 @@ def build(data):
 
     handles = [
         Line2D([], [], marker="o", ls="none", color=INK, alpha=0.55, ms=2.4,
-               markeredgewidth=0, label="null draws (area ∝ count; 1 to 2000)"),
+               markeredgewidth=0, label="null draws (area ∝ count above a 2 pt² floor)"),
         Line2D([], [], marker="v", ls="none", color=ACCENT, ms=3.6,
                markeredgewidth=0, label="observed shift"),
         Line2D([], [], color=LABEL, lw=0.9, label="5th percentile of the null"),

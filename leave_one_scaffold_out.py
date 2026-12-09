@@ -180,10 +180,11 @@ def main():
         if r["null_frac_zero"] > 0.5:
             print("  ⚠️ null 有 %.1f%% 的質量恰在 0,p 值因離散結塊而不可直接解讀。"
                   % (100 * r["null_frac_zero"]))
-            print("     應報可偵測下限：本檢定只能排除大於 %.4f 的效應。"
-                  % abs(r["null_q05"]))
-        if abs(r["null_q05"]) < 1e-12:
-            print("  ⚠️ null 5%% 分位為 0 —— 檢定力已耗盡,此列不可引用為證據。")
+            fl = L._reject_floor(sorted(r["nulls"]), len(r["nulls"]))
+            print("     應報最小可拒絕位移：%s（第 5 百分位 %+.4f 不是拒絕界）。"
+                  % (("%+.4f" % fl) if fl is not None else "無", r["null_q05"]))
+        if L._reject_floor(sorted(r["nulls"]), len(r["nulls"])) is None:
+            print("  ⚠️ null 沒有任何值能達到 p ≤ 0.05 —— 檢定力已耗盡,此列不可引用為證據。")
 
     print("\n" + "=" * 78)
     print("""判讀
@@ -194,7 +195,7 @@ LOSO 是本專案最嚴的 holdout：同一 Murcko 骨架的配體一律一起�
 
 與 LOCO 一致的措辭紀律：
   - Δ = 0 不是「沒有效應」的證據,要看 null 有多少質量也落在 0。
-  - p 值在離散結塊時不可直接解讀,改報可偵測下限。
+  - p 值在離散結塊時不可直接解讀,改報最小可拒絕位移（非第 5 百分位）。
   - 一律寫 "no detectable effect"，不可寫 "no effect"。""")
 
 

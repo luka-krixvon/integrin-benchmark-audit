@@ -21,7 +21,9 @@
 #   every value referenced to that subtype's internal standard - so absolute values are NOT
 #   on one common scale across subtypes.
 # censored=1 marks a value printed as "> 10000" in the source: the upper measurement bound
-#   set by the highest tested concentration of 20 uM, not an arbitrary cut. For those rows
+#   set by the highest concentration reached in the well, 10 uM: the series starts at 20 uM
+#   and 50 uL of it is combined with an equal volume, so 10000 nM is the ceiling the assay
+#   can report, not an arbitrary cut. For those rows
 #   ic50_nM is recorded as 10000 and sd_nM is left empty.
 # ligand = an identifier suitable for programmatic matching; ligand_as_printed = exactly as
 #   the table prints it, footnote asterisks included.

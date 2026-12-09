@@ -1,0 +1,23 @@
+The OpenTimestamps proof beside this note, MANIFEST_SUBMISSION_20261209_codex-pass.json.ots,
+attests the SHA-256 digest
+
+    39004f3545d67272bbff38eca31b65730aae97b3d21fe627ef99e09b46999620
+
+for a manifest written at approximately 2026-12-08T21:53Z, recording the state of the
+submission after the read-only outside pass of that evening.
+
+That manifest file was overwritten by the next revision before it had been archived under a
+dated name, and it cannot be reconstructed: the manifest format stamps its own creation time
+into a created_utc field, so regenerating it from the same file set would produce a different
+digest. The proof therefore attests a digest whose content no longer exists.
+
+Nothing else is affected. The states on either side of it are intact and stamped:
+
+  MANIFEST_SUBMISSION_20261209_pre-codex.json   sha256 c6d5f954...  2026-12-08T20:59:10Z
+  MANIFEST_SUBMISSION.json                      the current state, stamped alongside this note
+
+and the two manifests that establish priority for the work itself -- MANIFEST_MANUSCRIPT_V1.json
+(first complete draft) and MANIFEST_SUBMISSION_20261204.json -- are intact, stamped, and already
+confirmed in the Bitcoin blockchain.
+
+Recorded 2026-12-09 rather than quietly deleting the orphaned proof.

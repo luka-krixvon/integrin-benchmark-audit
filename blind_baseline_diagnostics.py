@@ -70,9 +70,9 @@ ASSAY = {
                "std": "RTDLDSLRT",   "std_ref_nM": 33.0},
     "avb8":   {"coat": "LAP",         "coat_ug_ml": 0.4,
                "std": "RTDLDSLRT",   "std_ref_nM": 100.0},
-    "a5b1":   {"coat": "fibronectin", "coat_ug_ml": None,
+    "a5b1":   {"coat": "fibronectin", "coat_ug_ml": 0.5,
                "std": "cilengitide", "std_ref_nM": 15.4},
-    "aIIbb3": {"coat": "fibrinogen",  "coat_ug_ml": None,
+    "aIIbb3": {"coat": "fibrinogen",  "coat_ug_ml": 10.0,
                "std": "tirofiban",   "std_ref_nM": 1.2},
 }
 

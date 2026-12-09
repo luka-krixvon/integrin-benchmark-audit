@@ -457,8 +457,8 @@ def figure3():
 CAPTIONS = {
     "fig1_blind_ceiling_distribution": (
         "Figure 1. Ligand-blind C-index over all 6! = 720 orderings of the six "
-        "subtypes, for the resolvable set (n = 161, left) and the resolvable + "
-        "directional set (n = 414, right). Each ordering and its reverse sum to "
+        "subtypes, for the resolvable set (n = 161, panel a) and the resolvable + "
+        "directional set (n = 414, panel b). Each ordering and its reverse sum to "
         "C = 1, so the 720 scores are symmetric about 0.500 and their median is "
         "exactly 0.500 (0/720 violations in both panels). The bars are not quite symmetric in the right panel: four orderings attain C = 207/414 = 0.500 exactly, 0.500 is a bin edge, and bins are closed on the left, so all four are drawn to the right of it and the two central bars read 55 and 59. The ceiling (solid red) "
         "and its mirror (dotted red) are the best and worst values attainable by "
@@ -467,7 +467,7 @@ CAPTIONS = {
     "fig2_subset_selection_two_axes": (
         "Figure 2. Every subtype pair placed on two axes that must be read "
         "together: the mixing index (1 - ligand-blind C) on the abscissa and the "
-        "number of scorable ligand pairs on the ordinate. Marker shape encodes "
+        "number of resolvable pairs on the ordinate. Marker shape encodes "
         "assay comparability. A pair is usable at n >= n_min and mixing > 0, and the two shaded regions mark where it is not: "
         "below n_min the mixing index is noise, and at mixing = 0 the subset has "
         "no discriminative power for any method. The floor is non-strict, so the n_min line itself is eligible - the control sits exactly on it at n = 10 - and the left band is drawn with a small width for visibility, while the degeneracy condition is mixing = 0 exactly."

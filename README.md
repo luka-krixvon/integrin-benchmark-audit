@@ -20,7 +20,8 @@ feed it to sequence models, against two bounds that require no model at all:
 Both are trivial. The point is what they reveal about the benchmark.
 
 **This audit is prospective.** Before writing any of it we took a census of
-everything citing the source matrix — 676 distinct works across two citation
+everything citing the source matrix — 676 records after DOI deduplication -- 659 distinct works after a second merge on
+normalised title -- across two citation
 graphs — and read every computational hit. None uses the 34 × 6 matrix as
 training or evaluation data. So nothing here is a claim that the field has
 already made these mistakes; it is a claim about what a reasonable user would

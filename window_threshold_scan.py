@@ -188,7 +188,7 @@ def scan_threshold():
     print("(D) ⚠️ 邊界檢查：β 多短時『不分窗』會讓超長 α 仍然可見")
     print("=" * 72)
     # 三分類（Codex 2026-12-03 複核提出）：把「殘基不存在」與「未填」分開，
-    # 否則 β ≤ 119 的越界格會被誤計為「安全」。
+    # 否則 β < 119 的越界格會被誤計為「安全」。
     vis = unf = und = 0
     for a in range(max_visible_alpha(BETA_POS_1B) + 1, 1201):
         for b in range(0, 501):
@@ -225,8 +225,8 @@ def scan_threshold():
         print("             而 i = %d < %d ⟹ 唯一可用視窗是 [0, %d) ⟹ 需 j < %d，"
               % (ALPHA_POS_1B - 1, INTERVAL, WINDOW, WINDOW))
         print("             與 j = α + %d ≥ 700 矛盾。" % (BETA_POS_1B - 1))
-        print("    β ≤ 119：β 鏈根本沒有第 %d 號殘基，Asp%d 不存在 ——"
-              % (BETA_POS_1B, BETA_POS_1B))
+        print("    β < %d：β 鏈根本沒有第 %d 號殘基，Asp%d 不存在 ——"
+              % (BETA_POS_1B, BETA_POS_1B, BETA_POS_1B))
         print("             這是索引越界，不是『可見』，題目本身無意義。")
     print("  >>> 稿件敘述應為：在 β 鏈含有 Asp%d（即 β ≥ %d）的所有情形下，"
           % (BETA_POS_1B, BETA_POS_1B))

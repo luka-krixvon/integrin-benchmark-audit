@@ -191,6 +191,17 @@ def _fold_counts(pairs, assign):
 
 # ────────────────────────────── 置換檢定 ──────────────────────────────
 
+def _reject_floor(sorted_nulls, n_perm):
+    """Least extreme realised null value with (1 + #{d <= v}) / (1 + n_perm) <= 0.05."""
+    best = None
+    for v in sorted(set(sorted_nulls), reverse=True):
+        n_le = sum(1 for d in sorted_nulls if d <= v + 1e-12)
+        if (1 + n_le) / float(1 + n_perm) <= 0.05:
+            best = v
+            break
+    return best
+
+
 def permutation_test(pairs, diag, c_obs, c_loo, n_perm=N_PERM, seed=SEED,
                      scramble_all=False):
     """隨機分群的 null 分布。
@@ -239,6 +250,11 @@ def permutation_test(pairs, diag, c_obs, c_loo, n_perm=N_PERM, seed=SEED,
         "null_min": nulls[0], "null_max": nulls[-1],
         "null_med": nulls[len(nulls) // 2],
         "null_q05": nulls[int(0.05 * len(nulls))],
+        # The 5th percentile is NOT the smallest effect this test could reject: so many
+        # draws tie at it that an observed shift landing there can still give p > 0.05.
+        # The rejectable floor is the least extreme realised null value whose one-sided
+        # p is at most 0.05, or None when no value reaches it.
+        "null_reject_floor": _reject_floor(nulls, n_perm),
         "null_frac_zero": sum(1 for d in nulls if abs(d) < 1e-12) / float(len(nulls)),
         "pct_of_obs": 100.0 * n_le / len(nulls),
     }
@@ -323,6 +339,7 @@ def main():
                 SET_EN[label], "%.1f" % (1 - cut), d["n_clusters_total"],
                 "%.4f" % c, "%+.4f" % (c - c_loo), "%.4f" % pt["p_one_sided"],
                 "%+.4f" % pt["null_med"], "%+.4f" % pt["null_q05"],
+                ("%+.4f" % pt["null_reject_floor"]) if pt["null_reject_floor"] is not None else "",
                 "%.1f" % (100 * pt["null_frac_zero"]),
                 "yes" if pt["null_frac_zero"] > 0.5 else "no",
             ])
@@ -332,14 +349,16 @@ def main():
             print("\n  ⚠️ 門檻 %s 的 null 有過半落在 Δ=0（離散結塊），**p 值不可直接解讀**："
                   % "/".join("≥%.1f" % t for t, _ in clumped))
             print("     單尾 p 接近 1 只表示「null 大多也是 0」，不是「顯著地沒有效應」；")
-            print("     接受虛無假設是謬誤。改報可偵測下限：")
+            print("     接受虛無假設是謬誤。改報最小可拒絕位移（非第 5 百分位）：")
             for t, pt in clumped:
-                if abs(pt["null_q05"]) < 1e-12:
-                    print("       ≥%.1f：null 的 95%% 都落在 Δ=0 → **檢定力耗盡**，"
-                          "此門檻排除不了任何效應，不可引用" % t)
+                fl = pt["null_reject_floor"]
+                if fl is None:
+                    print("       ≥%.1f：null 沒有任何值能達到 p ≤ 0.05 → **檢定力耗盡**，"
+                          "此門檻拒絕不了任何觀測值，不可引用" % t)
                 else:
-                    print("       ≥%.1f：null 5%% 分位 = %+.4f → 本檢定僅能排除大於 %.4f 的效應"
-                          % (t, pt["null_q05"], abs(pt["null_q05"])))
+                    print("       ≥%.1f：null 5%% 分位 = %+.4f（p 在此不一定 ≤ 0.05），"
+                          "最小可拒絕位移 = %+.4f"
+                          % (t, pt["null_q05"], fl))
             print("     稿件措辭用 no **detectable** effect，不可寫成 no effect。")
         # 主門檻的寬版 null 當敏感度
         a, d = cluster_ligands(MAIN_CUT)
@@ -385,11 +404,15 @@ def _write_si_csv(rows, n_lig, n_res, n_both):
         w.writerow(["# ligands=%d; resolvable pairs=%d; resolvable+directional=%d; "
                     "permutations=%d; seed=%d" % (n_lig, n_res, n_both, N_PERM, SEED)])
         w.writerow(["# null_frac_zero above 50% means the null itself is clumped at delta=0,"])
-        w.writerow(["# so the one-sided p is not directly interpretable; read null_q05 as the"])
-        w.writerow(["# smallest effect this test could have detected."])
+        w.writerow(["# so the one-sided p is not directly interpretable. null_5th_percentile is a"])
+        w.writerow(["# summary of the null's spread and is NOT a rejection threshold: enough draws"])
+        w.writerow(["# tie at it that an observed shift landing there can still give p > 0.05."])
+        w.writerow(["# smallest_rejectable_shift is the least extreme realised null value whose"])
+        w.writerow(["# one-sided p is at most 0.05 -- empty where no value reaches it."])
         w.writerow(["scoring_set", "tanimoto_threshold", "n_clusters", "loco_c",
                     "delta_vs_leave_one_ligand", "p_one_sided", "null_median",
-                    "null_5th_percentile", "null_frac_zero_pct", "null_clumped_at_zero"])
+                    "null_5th_percentile", "smallest_rejectable_shift",
+                    "null_frac_zero_pct", "null_clumped_at_zero"])
         w.writerows(rows)
     print("\n  wrote %s (%d rows)" % (os.path.basename(out), len(rows)))
 
