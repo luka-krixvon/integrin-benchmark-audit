@@ -62,7 +62,11 @@ def fetch_json(url):
 
 def main():
     if not os.path.exists(PDB):
-        sys.exit(f"缺 {PDB}")
+        sys.exit(
+            "4UM9.pdb not found at %s.\n"
+            "This repository does not ship PDB coordinate files; fetch it with\n"
+            "  curl -o %s https://files.rcsb.org/download/4UM9.pdb\n"
+            "and re-run." % (PDB, PDB))
     atoms = read_pdb(PDB)
     out = {}
 

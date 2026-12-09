@@ -8,7 +8,7 @@
 
 PSICHIC 釋出的 id_4um9 用的是 C/D，配體為 F，所以 used = "C/D/F"。
 """
-import json, os
+import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PDB = os.path.join(HERE, "pdb_cache", "4UM9.pdb")
@@ -20,6 +20,15 @@ LIG_ARG, LIG_ASP = 241, 243
 
 
 def parse(path):
+    # 2026-12-09: a clone of this repository carries no PDB files, so this used to
+    # raise a bare FileNotFoundError naming an absolute path that means nothing to
+    # the reader. render_structure_panel.py already failed properly; these two did not.
+    if not os.path.exists(path):
+        sys.exit(
+            "4UM9.pdb not found at %s.\n"
+            "This repository does not ship PDB coordinate files; fetch it with\n"
+            "  curl --create-dirs -o %s https://files.rcsb.org/download/4UM9.pdb\n"
+            "and re-run." % (path, path))
     res = {}
     for L in open(path):
         if L.startswith(("ATOM", "HETATM")) and L[26] == " ":

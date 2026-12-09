@@ -109,7 +109,11 @@ hide labels, dMidas
 
 def main():
     if not os.path.exists(PDB):
-        sys.exit(f"找不到 {PDB}；請先取得 4UM9 座標（https://files.rcsb.org/download/4UM9.pdb）")
+        sys.exit(
+            "4UM9.pdb not found at %s.\n"
+            "This repository does not ship PDB coordinate files; fetch it with\n"
+            "  curl -o %s https://files.rcsb.org/download/4UM9.pdb\n"
+            "and re-run." % (PDB, PDB))
     import pymol
     pymol.finish_launching(["pymol", "-qck"])
     from pymol import cmd
