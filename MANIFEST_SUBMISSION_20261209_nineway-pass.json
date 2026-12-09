@@ -1,0 +1,296 @@
+{
+  "created_utc": "2026-12-09T04:07:28Z",
+  "schema": "integrin-benchmark-audit/submission/1",
+  "study": "integrin-selectivity-benchmark-audit",
+  "supersedes": "the manifest of sha256 39004f35... written ~2026-12-08T21:53Z, whose proof is kept as MANIFEST_SUBMISSION_20261209_codex-pass.json.ots; that JSON was overwritten before being archived and cannot be regenerated, because the format stamps its own created_utc - see the .MISSING note beside the proof. The intact stamped predecessor is MANIFEST_SUBMISSION_20261209_pre-codex.json (sha256 c6d5f954..., 2026-12-08T20:59:10Z).",
+  "note": "Submission-ready manuscript and every script, input and figure that produces a number in it. Supersedes the manifest stamped 2026-12-08T02:07:43Z in Bitcoin blocks 979227 and 979253, which recorded the state after the cross-paper-playbook upgrade review; that file is kept beside this one as MANIFEST_SUBMISSION_20261208_playbook-review.json with its proof, and remains valid as the timestamp of that state; the pre-review state is stamped separately as MANIFEST_SUBMISSION_20261208_pre-upgrade.json and preserved in FROZEN_20261208_pre-upgrade/. This revision records the state after completing the three items that review listed as worth upgrading but did not do, and after an independent recomputation of all three by ten agents that reproduced every number from the sources rather than reading it from the text. That pass raised fourteen defects; six were confirmed by returning to the data and fixed, two were checked and rejected, and the rest were minor and fixed with them. Three of the confirmed six were introduced by this revision itself: a count of observations left at four when a fifth was added, a superlative about which pair loses most that holds only among the pairs clearing the sample-size floor, and a caption claiming strict proportionality for a marker area that carries a visibility floor. Two were older and had survived earlier rounds: a p-value rounded twice, and a public README describing as customary practice the very thing the citation census of Section 1 found nobody has done. Rejecting one of the two allegations surfaced a real gap that neither it nor this revision had named, and Section 7.1 now states it: the two-landmark form of the construct-length criterion admits constructs that still split the interface Section 9 rests on, by sixty-one residues. Section 9 now rests on the 769-residue interface span measured on the released data rather than on two construct-length margins that inherit a sequence convention. The pairwise table of Section 5 gained the ligand-blind ceiling and mixing index over the resolvable + directional set - columns whose values were already in the released diagnostics but had never been shown - together with an observation that reads them, including the two readings that tell against the paper's own control. The permutation test of Section 4 gained a Supporting Information figure drawn from a new lossless histogram of all 20000 null draws, which the writing script asserts recovers every statistic previously reported from those draws. No number published before this revision changed: si_cluster_permutation.csv is byte-identical to its stamped copy, and the four main figures carry the digests they had. MANIFEST_MANUSCRIPT_V1.json remains valid as the timestamp of the first complete draft. A further pass on 2026-12-09, run by giving an agent the sources and asking it to recompute rather than to judge, found that the caption fix listed above was itself wrong. It had caught the visibility floor and so corrected the stated ratio from 1673 to 46, but kept 1673 as the largest marker; 1673 is the maximum of one row, and the two Tanimoto >= 0.9 rows put all 2000 draws on a single value, so the largest marker stands for 2000 and the realised ratio is 110/2 = 55. The figure's own legend had read '1 to 2000' through both passes. The same agent found that only the leave-one-cluster-out table had been moved to four decimal places; the leave-one-scaffold-out table beside it still carried three, as did the sentence comparing them, in a subsection whose text explains why four are needed. Both are now four, matching what leave_one_scaffold_out.py prints. The figure itself is unchanged and carries the digest it had: only its caption, the comment above AREA_PER_DRAW, and five digits of the manuscript moved.\n\n2026-12-09, second half. The frozen submission was sent to an outside model under a read-only sandbox with sixteen questions, each phrased so that the model had to recompute the quantity from the raw inputs rather than check a stated answer; nine further agents then recomputed a second set of claims the same way, with no expected answer supplied. Every surviving finding was recomputed again by hand before any text changed. The heaviest one: section 7.1 derived its whole-interface criterion as though the 700-residue window could be placed freely, giving alpha <= 520, and concluded that the minimal construct of 438 satisfied it. PSICHIC's windows start at multiples of 350, so the first 4UM9 contact at concatenated index 146 can only be covered by window 0 and the bound is alpha <= 374. The minimal construct fails it by 64 residues, and no construct can satisfy it while keeping the 438-residue beta-propeller. Section 7.2's own diagnostic, S = |i - j| + (min(i,j) mod I), returns 374 directly; the paper had carried the two numbers side by side without reconciling them. Also corrected: the fifth percentile of a discrete permutation null was being reported as a detection floor, where a shift landing on it gives p = 0.0910 at Tanimoto >= 0.7 and the >= 0.8 null rejects at -0.0041 despite being 93.8 percent zeros; the per-subtype rescaling invariance in the limitations was stated as if-and-only-if when the condition is necessary only, and the matrix supplies its own counterexample; figure 3(c) plotted every template at the alpha-v landmark index; figure 4's caption bounded the inter-copy difference at 0.14 A when the MIDAS aspartate-to-metal distance differs by 0.60 A; the citation census counted 676 records as 676 works where 17 are duplicates and 96 carry no abstract, and the released script never pooled the two graphs so it could not print the quoted figure at all. Twenty-two text locations, four scripts and three figures changed; two findings from the outside pass were set aside after recomputation.\n\n2026-12-09, third pass. The question this time was whether the corrections above were themselves right. An outside model recomputed twelve of them under a read-only sandbox, thirty agents recomputed every quantity twice from independent implementations with no expected answer supplied, and six more scanned the submission for the same quantity stated twice. Every surviving finding was recomputed by hand. The corrections held, but several had been applied in one place and not another, and two of the fixes introduced new faults. The largest finding is older than any of them: section 7.1 subtracted a two-landmark threshold read in mature numbering from a whole-interface threshold read in the released row's resolved numbering, giving a gap of 207 residues. In either numbering alone the gap is 215 - 589 minus 374 resolved, 581 minus 366 mature - and in the resolved numbering the two-landmark threshold coincides with the construct length the row actually uses, so the same sentence reported one quantity as both 207 and 215. The minimal construct's clearance and shortfall crossed the same two conventions. Also corrected: the SI permutation CSV still instructed readers to read the fifth percentile as the detection floor, which this file's previous entry had already retracted, and now carries the rejectable floor as a column of its own; figure 4's caption described a 3.55 A aspartate-to-metal separation as reached through a bridging water, where 3.55 A is the direct distance and the water-mediated path is 2.07 plus 2.68; the assay table left two of six coating concentrations empty while the text claimed all six; the enumeration rate behind the K-factorial projections was measured by no released script and varies by a third across Python installations on one machine; the concatenated-length column runs past the integrin heterodimer for four entries, carrying a crystallization Fab or a second copy, which no caption said. Twenty-three text locations, six scripts and two data files changed; two findings were set aside after recomputation.",
+  "pass_20261209_workflow": "Fourth pass of 2026-12-09. A 10-agent workflow recomputed the numbering conventions and concatenated lengths with two independent implementations each (all agreeing with the third pass, including the decomposition of the 8-residue offset into 12 unresolved positions minus a 4-residue numbering shift), and six scanners compared 66 quantities that the submission states twice. Seventeen disagreements were real and are fixed here; one was not. Two of the seventeen were half-finished corrections of my own: the Figure 2 legend was still built from a second hand-written list of the old Chinese keys, so the released figure carried no legend at all, and the Figure 4(b) in-panel label still read 'by one residue' after the caption had been corrected. Substantive fixes: Section 3.5 credited RDKit for Bemis-Murcko frameworks that Section 2.4 documents RDKit as unable to compute in this build; recommendation 3(i) of Section 7.1 hard-coded a single threshold of 581 while Section 6.3 states the threshold is beta-chain-specific; Section 5 asserted that monotone per-subtype rescaling preserves direction, which Section 8 denies and which a recomputation refutes (52 of 161 comparisons reverse); and the receptors of reference 4 were described as class A GPCRs, which the cited paper does not say. Separately, make_toc_graphic.py had been broken by a constant rename and could not run at all from the commit that renamed it; the released TOC graphic predates that rename. It runs again here, and its output differs from the released file in 0.36 % of pixels -- font rendering of one label, verified by 5x magnification -- which is recorded because it shows the byte-for-byte reproducibility check does not apply to that script. The previous manifest is archived with its proof as MANIFEST_SUBMISSION_20261209_workflow-pass.json.",
+  "entries": [
+    {
+      "path": "manuscript_submission.md",
+      "sha256": "5a9d9ab8efd91345d76b8c42054e4690ffe70f78d4de02ebcd29f053b70c2968",
+      "bytes": 128130
+    },
+    {
+      "path": "manuscript_v1_20261204.md",
+      "sha256": "e5792f3020e671c1cd56b0392231e846d28adf8563f0377cbb9f6acd542cdcb4",
+      "bytes": 129730
+    },
+    {
+      "path": "figure_captions.md",
+      "sha256": "92f535969953fff1699aae35a01f373c8f5bc0748bce659e207fd760672f233e",
+      "bytes": 6068
+    },
+    {
+      "path": "prepare_submission.py",
+      "sha256": "8473ce0135128827f5b2b0b75982dc2e0667619fe700e2f8a8605a395d3f1d10",
+      "bytes": 11237
+    },
+    {
+      "path": "blind_baseline_diagnostics.py",
+      "sha256": "20e983198592bb4fd644f5b26a0329c459e7ab81ce7484fda8a335d7abefa87a",
+      "bytes": 17952
+    },
+    {
+      "path": "leave_one_cluster_out.py",
+      "sha256": "e51e8b0a98b0a0850b8981f0775fdbc037387f718caa24de2d234435bbb264f6",
+      "bytes": 25160
+    },
+    {
+      "path": "near_duplicate_check.py",
+      "sha256": "0bc02081ba6b6f8524ada8f5bbddab3880706c05c3412a0befbbec3fddcb5072",
+      "bytes": 9028
+    },
+    {
+      "path": "window_threshold_scan.py",
+      "sha256": "e19bd5c96a0fb2dcd80ae08ecaa8c3b4c7daf6a3b79fc1bdc2161664c6dbd774",
+      "bytes": 14877
+    },
+    {
+      "path": "phase0_rdkit_gate.py",
+      "sha256": "6e88c4f71b125fd423703b6e240084fd156c33300ab9cfc2eb1d65c7f3dbd570",
+      "bytes": 11933
+    },
+    {
+      "path": "make_figures.py",
+      "sha256": "734e100141019817d1fd3e0f020eb90e46eb266cfe790ece20ffa06b1425b3ed",
+      "bytes": 30612
+    },
+    {
+      "path": "make_toc_graphic.py",
+      "sha256": "13f9cda7c694148a478ca26bd9a6bca6a8a8e5eaaa8e1e258dfd8be7c51b3184",
+      "bytes": 12815
+    },
+    {
+      "path": "kapp2017_IC50_matrix.csv",
+      "sha256": "497d034d43a767bb201ff6e958e09a2262e1668489d352bea4bf225e8ec8caaf",
+      "bytes": 16080
+    },
+    {
+      "path": "ligands.csv",
+      "sha256": "21aeb93067953862c2e47b50937ff96cc64b53ba95cf4e184913844c49edeeb1",
+      "bytes": 13043
+    },
+    {
+      "path": "table1_pairwise_diagnostics.csv",
+      "sha256": "1d7ec83ef12b1966003aa79b5040ad2eb305ebed464a16d0ed8c24a1c12367f5",
+      "bytes": 1794
+    },
+    {
+      "path": "kapp2017_SI解讀_20261203.md",
+      "sha256": "4eed272b42804b5541480972f8a6e7c390ce6c5accfa910b652ada5481e1ba6e",
+      "bytes": 18705
+    },
+    {
+      "path": "LOCO_結果_20261204.txt",
+      "sha256": "6004458206314bad2d16604cece98f7229e00b969bb6a93d0431655a7c89dd91",
+      "bytes": 6383
+    },
+    {
+      "path": "interface_span_scan.py",
+      "sha256": "a54ea32982abcde658bb5927de2bee36401159b5ba09afbad1bb169502a2d796",
+      "bytes": 12853
+    },
+    {
+      "path": "interface_span_scan.json",
+      "sha256": "9dadaefaed896dc931ac35f4d6590c83e076b14d34ab8f0eb08521d714efc41e",
+      "bytes": 23473
+    },
+    {
+      "path": "fig4_meta.py",
+      "sha256": "ccdc9305b73b0aa64a652d3dd4930834854fea885cc3dccfcf238b970ed95f1d",
+      "bytes": 6824
+    },
+    {
+      "path": "fig4_psichic_meta.json",
+      "sha256": "ff0c4d99a9fc0f57b5ecbd27aa5f0fc4782f2b469fa267f5a17b7b5aec9dc9e4",
+      "bytes": 1053
+    },
+    {
+      "path": "copy_distances.py",
+      "sha256": "8c09e7fe7004d81a0f4b7ba3676cb05fddf8f5abfdcef82e7a6ed492ba77c7d1",
+      "bytes": 5330
+    },
+    {
+      "path": "fig4_distances.json",
+      "sha256": "4007014bd0300548948395cefab3ecf84ec28f9b333d9868f95d51c55db51928",
+      "bytes": 1469
+    },
+    {
+      "path": "verify_4um9_contacts.py",
+      "sha256": "87d1aefb983677d1e4b30348aee677a8be34ac6fd5f4db029c2c1b054a351842",
+      "bytes": 8932
+    },
+    {
+      "path": "verify_4um9_contacts.json",
+      "sha256": "457ef67fa7c5224582dcd9b0305b9b01d68afd2fb3cf837f01b1097e0ca36317",
+      "bytes": 1872
+    },
+    {
+      "path": "render_structure_panel.py",
+      "sha256": "9cef18064c084430d5fa4f1b273dbb9a6b94e5ec1b7bfabe75ed810b77705687",
+      "bytes": 6396
+    },
+    {
+      "path": "fig4a_anchors.json",
+      "sha256": "8a30ef7c6711454fea0958439956cd3cab05a4d8d4fc13780327591c71331f1e",
+      "bytes": 335
+    },
+    {
+      "path": "make_figure4.py",
+      "sha256": "a7cc4302e00f6a4da1bd75e0b2799d3874f10c0dddbe5b5f1bc4940aab562ff7",
+      "bytes": 16116
+    },
+    {
+      "path": "4UM9.pdb",
+      "sha256": "fac080192b494728515270e96826b0aa3159a50c49d49a1bab0c60cc0e92ca3b",
+      "bytes": 2547531
+    },
+    {
+      "path": "fig1_blind_ceiling_distribution.pdf",
+      "sha256": "69410ae7959348b2ec2d543ad036bbce1999c5d6ed15a79da799c3b582cd41a7",
+      "bytes": 17636
+    },
+    {
+      "path": "fig2_subset_selection_two_axes.pdf",
+      "sha256": "0813982296b7492f1613ba9fac6c1b6274a1329fd0618bae037a96b62cfa7b3e",
+      "bytes": 26136
+    },
+    {
+      "path": "fig3_window_threshold.pdf",
+      "sha256": "da9d5ee600d7447f7149a965b748e6901b6a654c0814ba2b34ac3d133000d951",
+      "bytes": 34460
+    },
+    {
+      "path": "fig4_interface_vs_sequence.pdf",
+      "sha256": "e8da0e142b22dedb144ad3567d752accb053d97eec0d2a8ada1343f269185dec",
+      "bytes": 195355
+    },
+    {
+      "path": "toc_graphic.tif",
+      "sha256": "ab99bfb79157f4c2ab8e511969034c1977a985254d257f0e381799d3e2ab042b",
+      "bytes": 64800
+    },
+    {
+      "path": "toc_graphic.eps",
+      "sha256": "071c0c5c5d080435e2ccac539e0094d9600d10d6d111630baccfb7ffc69b0589",
+      "bytes": 30376
+    },
+    {
+      "path": "codex_review_prompt.md",
+      "sha256": "ef4bf5e7e6556473cafc9edb7d1b122e7900a2a00212f640d9281c5cbf48d518",
+      "bytes": 4527
+    },
+    {
+      "path": "codex_review_out.txt",
+      "sha256": "715ec94383ba762172dfaed0865e8e80db701de85e73f9c21b53b1e599caae3f",
+      "bytes": 11247
+    },
+    {
+      "path": "改稿紀錄_20261204_PSICHIC實證.md",
+      "sha256": "2b8687fcd0347e963d6062ef7ce97c5606e14343a7f7643612a4e45ec5185dfa",
+      "bytes": 22058
+    },
+    {
+      "path": "codex_refs_recheck_prompt.md",
+      "sha256": "82997cbf6da115a83bb5d8dd78ecb47df3911189959002a1508b8ccb8e6c8f27",
+      "bytes": 5937
+    },
+    {
+      "path": "codex_refs_out.txt",
+      "sha256": "41f0aab5f578d9414bbc7e5ec23ed89a5dc424f8ce726c46ec92a7dece079c43",
+      "bytes": 31081
+    },
+    {
+      "path": "Kim2026_原文核對_20261204.md",
+      "sha256": "da95ce29add4563275ee93dca2c9e3ec72feb28e873c1eab9b451a04e816bc8b",
+      "bytes": 8329
+    },
+    {
+      "path": "Ye_Chen_原文核對_20261204.md",
+      "sha256": "996c4ac57bb3cc063f93e91a1432b48f05c77bf995dc8689ec525501bd270c19",
+      "bytes": 12370
+    },
+    {
+      "path": "改稿紀錄_20261208_Codex三篇複核.md",
+      "sha256": "243a410ae891081570906b2469bef9bf8f04b3a181aa1395c083d770117ac344",
+      "bytes": 10076
+    },
+    {
+      "path": "make_manifest.py",
+      "sha256": "f7b1d6e7ecd2ae575a629c13df082a5becc817f9e9a6bb7f90cb1953aaf343f7",
+      "bytes": 16492
+    },
+    {
+      "path": "export_si.py",
+      "sha256": "d9d03200dfe08e272572228dc9338ffcdde3d2bcbcec2be25770ed44c08ad403",
+      "bytes": 4716
+    },
+    {
+      "path": "si_assay_conditions.csv",
+      "sha256": "3249802ed13217b67a4a4e9e5ca17f63245ed7290d09fd73fa5f6dc700e913fe",
+      "bytes": 416
+    },
+    {
+      "path": "si_window_coverage_scan.csv",
+      "sha256": "5a50035bb0f47307bb17008ced837e656eebefb59bb0f39f4059dfc2a80cfbd0",
+      "bytes": 6115
+    },
+    {
+      "path": "si_cluster_permutation.csv",
+      "sha256": "8ce974f74c9ecd206e0abe9a7e10b1b45e1e3126857b3632a66df2536c65246e",
+      "bytes": 1629
+    },
+    {
+      "path": "translate_ligand_notes.py",
+      "sha256": "33b258469f458df8edaeca7edfb7e782305f88ec154a09f11dfd9b1f968a012d",
+      "bytes": 13497
+    },
+    {
+      "path": "translate_matrix_header.py",
+      "sha256": "6b053b6b31f83bc46bee03a0d5533d224276a17312a7d0d7bd0e6069b21d8318",
+      "bytes": 10234
+    },
+    {
+      "path": "LOCO_結果_20261208.txt",
+      "sha256": "748460891d8bba7ffdd9a440cb4f8d061a2e06479dd054dc0695b1e8c049cb86",
+      "bytes": 6429
+    },
+    {
+      "path": "升級審查_20261208_PLAYBOOK.md",
+      "sha256": "456e04559593eb060631a2f78d3d4f6f738981a7b3c330a3bbb16ee179f0eaa3",
+      "bytes": 32008
+    },
+    {
+      "path": "codex_upgrade_verify_prompt.md",
+      "sha256": "eac6a28083ba9b3b66aa8ce1ca73987079a62b250f3779d79626f8086d049d92",
+      "bytes": 11888
+    },
+    {
+      "path": "si_cluster_permutation_nulls.csv",
+      "sha256": "29924f1ccdc547d13f74169555d49a33883eb3bbbd7316e9a0da4a45af2d8b8e",
+      "bytes": 4621
+    },
+    {
+      "path": "make_figure_s1.py",
+      "sha256": "3deab86dcd1290d2f73d5f45c674d1c8ac83a14eaca1f611c6b3d0dcbc3e78b6",
+      "bytes": 8917
+    },
+    {
+      "path": "figS1_permutation_nulls.pdf",
+      "sha256": "fcf5a9a8e2d5708733a6a6757cbf741391ff4e8f875d8e670cdd09deb13f815d",
+      "bytes": 30019
+    },
+    {
+      "path": "figS1_caption.md",
+      "sha256": "3c2b4b874c02122d75dc75b2ac8c3691680e4f8ee5ec8407acb26c2bb8b3fa08",
+      "bytes": 2950
+    },
+    {
+      "path": "改稿紀錄_20261208_三項升級.md",
+      "sha256": "0483e2085fbc7fb3bce8c91054d536bda4a3ddc2212dc581d34fa0db051a17fd",
+      "bytes": 20943
+    }
+  ],
+  "n_entries": 57
+}
