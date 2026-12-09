@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-09T03:30:33Z",
+  "created_utc": "2026-12-09T04:07:28Z",
   "schema": "integrin-benchmark-audit/submission/1",
   "study": "integrin-selectivity-benchmark-audit",
   "supersedes": "the manifest of sha256 39004f35... written ~2026-12-08T21:53Z, whose proof is kept as MANIFEST_SUBMISSION_20261209_codex-pass.json.ots; that JSON was overwritten before being archived and cannot be regenerated, because the format stamps its own created_utc - see the .MISSING note beside the proof. The intact stamped predecessor is MANIFEST_SUBMISSION_20261209_pre-codex.json (sha256 c6d5f954..., 2026-12-08T20:59:10Z).",
@@ -108,8 +108,8 @@
     },
     {
       "path": "copy_distances.py",
-      "sha256": "ee4ca30b149507d2b78b7ca854e7e4d0bc4f1a174fb680add8ffb4493032434e",
-      "bytes": 4770
+      "sha256": "8c09e7fe7004d81a0f4b7ba3676cb05fddf8f5abfdcef82e7a6ed492ba77c7d1",
+      "bytes": 5330
     },
     {
       "path": "fig4_distances.json",
@@ -118,8 +118,8 @@
     },
     {
       "path": "verify_4um9_contacts.py",
-      "sha256": "d947de562abecd2b0bf0a495dea1a7784d800806d9ad453d75ae0191c114ad73",
-      "bytes": 8711
+      "sha256": "87d1aefb983677d1e4b30348aee677a8be34ac6fd5f4db029c2c1b054a351842",
+      "bytes": 8932
     },
     {
       "path": "verify_4um9_contacts.json",
@@ -128,8 +128,8 @@
     },
     {
       "path": "render_structure_panel.py",
-      "sha256": "8ccfad3676a92a317d5122621318f123f6524ec951edadd31279ab002c19b53e",
-      "bytes": 6254
+      "sha256": "9cef18064c084430d5fa4f1b273dbb9a6b94e5ec1b7bfabe75ed810b77705687",
+      "bytes": 6396
     },
     {
       "path": "fig4a_anchors.json",
@@ -248,8 +248,8 @@
     },
     {
       "path": "translate_matrix_header.py",
-      "sha256": "63c1b0b0b1f42c4716538960aac5f12606a389e283bfa896249e51338a847873",
-      "bytes": 9244
+      "sha256": "6b053b6b31f83bc46bee03a0d5533d224276a17312a7d0d7bd0e6069b21d8318",
+      "bytes": 10234
     },
     {
       "path": "LOCO_結果_20261208.txt",
