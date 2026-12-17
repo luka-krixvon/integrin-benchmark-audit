@@ -1,0 +1,1431 @@
+[
+  {
+    "pdb": "4UM9",
+    "id": "id_4um9",
+    "split": "train",
+    "chains": [
+      "C",
+      "D"
+    ],
+    "mapping": {
+      "C": "exact",
+      "D": "exact"
+    },
+    "ligand": "chain F",
+    "total": 1044,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        1044
+      ]
+    ],
+    "contacts": {
+      "C": [
+        {
+          "concat": 147,
+          "aa": "D",
+          "auth": 150,
+          "d": 4.11
+        },
+        {
+          "concat": 174,
+          "aa": "F",
+          "auth": 177,
+          "d": 3.22
+        },
+        {
+          "concat": 175,
+          "aa": "Y",
+          "auth": 178,
+          "d": 3.29
+        },
+        {
+          "concat": 177,
+          "aa": "Q",
+          "auth": 180,
+          "d": 3.26
+        },
+        {
+          "concat": 212,
+          "aa": "A",
+          "auth": 215,
+          "d": 4.27
+        },
+        {
+          "concat": 215,
+          "aa": "D",
+          "auth": 218,
+          "d": 2.7
+        }
+      ],
+      "D": [
+        {
+          "concat": 702,
+          "aa": "S",
+          "auth": 125,
+          "d": 2.82
+        },
+        {
+          "concat": 703,
+          "aa": "A",
+          "auth": 126,
+          "d": 3.4
+        },
+        {
+          "concat": 704,
+          "aa": "S",
+          "auth": 127,
+          "d": 3.77
+        },
+        {
+          "concat": 707,
+          "aa": "D",
+          "auth": 130,
+          "d": 4.42
+        },
+        {
+          "concat": 756,
+          "aa": "P",
+          "auth": 179,
+          "d": 3.98
+        },
+        {
+          "concat": 757,
+          "aa": "C",
+          "auth": 180,
+          "d": 4.0
+        },
+        {
+          "concat": 759,
+          "aa": "S",
+          "auth": 182,
+          "d": 3.76
+        },
+        {
+          "concat": 760,
+          "aa": "I",
+          "auth": 183,
+          "d": 3.36
+        },
+        {
+          "concat": 762,
+          "aa": "Y",
+          "auth": 185,
+          "d": 3.74
+        },
+        {
+          "concat": 764,
+          "aa": "C",
+          "auth": 187,
+          "d": 4.29
+        },
+        {
+          "concat": 794,
+          "aa": "A",
+          "auth": 217,
+          "d": 3.54
+        },
+        {
+          "concat": 795,
+          "aa": "N",
+          "auth": 218,
+          "d": 3.24
+        },
+        {
+          "concat": 796,
+          "aa": "I",
+          "auth": 219,
+          "d": 2.86
+        },
+        {
+          "concat": 797,
+          "aa": "D",
+          "auth": 220,
+          "d": 4.01
+        },
+        {
+          "concat": 798,
+          "aa": "T",
+          "auth": 221,
+          "d": 3.37
+        },
+        {
+          "concat": 800,
+          "aa": "E",
+          "auth": 223,
+          "d": 2.38
+        },
+        {
+          "concat": 915,
+          "aa": "K",
+          "auth": 338,
+          "d": 3.82
+        }
+      ]
+    },
+    "n_contacts": 23,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 147,
+      "hi": 915,
+      "width": 769
+    },
+    "span_fits": [],
+    "nearest": {
+      "a": {
+        "concat": 215,
+        "aa": "D",
+        "auth": 218,
+        "d": 2.7
+      },
+      "b": {
+        "concat": 800,
+        "aa": "E",
+        "auth": 223,
+        "d": 2.38
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        1
+      ],
+      "shared": []
+    }
+  },
+  {
+    "pdb": "6OM2",
+    "id": "id_6om2",
+    "split": "train",
+    "chains": [
+      "A",
+      "B"
+    ],
+    "mapping": {
+      "A": "exact",
+      "B": "exact"
+    },
+    "ligand": "chain E",
+    "total": 1834,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        1050
+      ],
+      [
+        700,
+        1400
+      ],
+      [
+        1050,
+        1750
+      ],
+      [
+        1400,
+        1834
+      ]
+    ],
+    "contacts": {
+      "A": [
+        {
+          "concat": 150,
+          "aa": "D",
+          "auth": 150,
+          "d": 3.15
+        },
+        {
+          "concat": 177,
+          "aa": "F",
+          "auth": 177,
+          "d": 3.2
+        },
+        {
+          "concat": 178,
+          "aa": "Y",
+          "auth": 178,
+          "d": 2.88
+        },
+        {
+          "concat": 180,
+          "aa": "Q",
+          "auth": 180,
+          "d": 3.02
+        },
+        {
+          "concat": 215,
+          "aa": "A",
+          "auth": 215,
+          "d": 3.76
+        },
+        {
+          "concat": 218,
+          "aa": "D",
+          "auth": 218,
+          "d": 2.42
+        }
+      ],
+      "B": [
+        {
+          "concat": 624,
+          "aa": "S",
+          "auth": 114,
+          "d": 3.09
+        },
+        {
+          "concat": 625,
+          "aa": "A",
+          "auth": 115,
+          "d": 2.92
+        },
+        {
+          "concat": 626,
+          "aa": "S",
+          "auth": 116,
+          "d": 3.02
+        },
+        {
+          "concat": 628,
+          "aa": "H",
+          "auth": 118,
+          "d": 3.21
+        },
+        {
+          "concat": 676,
+          "aa": "Q",
+          "auth": 168,
+          "d": 3.86
+        },
+        {
+          "concat": 680,
+          "aa": "Y",
+          "auth": 172,
+          "d": 2.95
+        },
+        {
+          "concat": 714,
+          "aa": "G",
+          "auth": 206,
+          "d": 3.61
+        },
+        {
+          "concat": 715,
+          "aa": "N",
+          "auth": 207,
+          "d": 2.91
+        },
+        {
+          "concat": 716,
+          "aa": "I",
+          "auth": 208,
+          "d": 3.05
+        },
+        {
+          "concat": 717,
+          "aa": "D",
+          "auth": 209,
+          "d": 4.29
+        },
+        {
+          "concat": 718,
+          "aa": "T",
+          "auth": 210,
+          "d": 2.93
+        },
+        {
+          "concat": 720,
+          "aa": "E",
+          "auth": 212,
+          "d": 2.89
+        }
+      ]
+    },
+    "n_contacts": 18,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 150,
+      "hi": 720,
+      "width": 571
+    },
+    "span_fits": [],
+    "nearest": {
+      "a": {
+        "concat": 218,
+        "aa": "D",
+        "auth": 218,
+        "d": 2.42
+      },
+      "b": {
+        "concat": 720,
+        "aa": "E",
+        "auth": 212,
+        "d": 2.89
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        1,
+        2
+      ],
+      "shared": []
+    }
+  },
+  {
+    "pdb": "6OM2",
+    "id": "id_6om2",
+    "split": "train",
+    "chains": [
+      "C",
+      "D"
+    ],
+    "mapping": {
+      "C": "exact",
+      "D": "exact"
+    },
+    "ligand": "chain F",
+    "total": 1834,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        1050
+      ],
+      [
+        700,
+        1400
+      ],
+      [
+        1050,
+        1750
+      ],
+      [
+        1400,
+        1834
+      ]
+    ],
+    "contacts": {
+      "C": [
+        {
+          "concat": 1027,
+          "aa": "K",
+          "auth": 119,
+          "d": 4.31
+        },
+        {
+          "concat": 1056,
+          "aa": "D",
+          "auth": 148,
+          "d": 4.47
+        },
+        {
+          "concat": 1058,
+          "aa": "D",
+          "auth": 150,
+          "d": 3.4
+        },
+        {
+          "concat": 1085,
+          "aa": "F",
+          "auth": 177,
+          "d": 3.99
+        },
+        {
+          "concat": 1086,
+          "aa": "Y",
+          "auth": 178,
+          "d": 2.76
+        },
+        {
+          "concat": 1088,
+          "aa": "Q",
+          "auth": 180,
+          "d": 3.1
+        },
+        {
+          "concat": 1123,
+          "aa": "A",
+          "auth": 215,
+          "d": 3.91
+        },
+        {
+          "concat": 1126,
+          "aa": "D",
+          "auth": 218,
+          "d": 2.5
+        }
+      ],
+      "D": [
+        {
+          "concat": 1539,
+          "aa": "S",
+          "auth": 114,
+          "d": 3.14
+        },
+        {
+          "concat": 1540,
+          "aa": "A",
+          "auth": 115,
+          "d": 2.92
+        },
+        {
+          "concat": 1541,
+          "aa": "S",
+          "auth": 116,
+          "d": 2.99
+        },
+        {
+          "concat": 1543,
+          "aa": "H",
+          "auth": 118,
+          "d": 3.14
+        },
+        {
+          "concat": 1593,
+          "aa": "Q",
+          "auth": 168,
+          "d": 3.61
+        },
+        {
+          "concat": 1597,
+          "aa": "Y",
+          "auth": 172,
+          "d": 3.77
+        },
+        {
+          "concat": 1631,
+          "aa": "G",
+          "auth": 206,
+          "d": 3.66
+        },
+        {
+          "concat": 1632,
+          "aa": "N",
+          "auth": 207,
+          "d": 3.17
+        },
+        {
+          "concat": 1633,
+          "aa": "I",
+          "auth": 208,
+          "d": 2.93
+        },
+        {
+          "concat": 1634,
+          "aa": "D",
+          "auth": 209,
+          "d": 4.43
+        },
+        {
+          "concat": 1635,
+          "aa": "T",
+          "auth": 210,
+          "d": 3.27
+        },
+        {
+          "concat": 1637,
+          "aa": "E",
+          "auth": 212,
+          "d": 2.89
+        }
+      ]
+    },
+    "n_contacts": 20,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 1027,
+      "hi": 1637,
+      "width": 611
+    },
+    "span_fits": [],
+    "nearest": {
+      "a": {
+        "concat": 1126,
+        "aa": "D",
+        "auth": 218,
+        "d": 2.5
+      },
+      "b": {
+        "concat": 1637,
+        "aa": "E",
+        "auth": 212,
+        "d": 2.89
+      },
+      "w_a": [
+        2,
+        3
+      ],
+      "w_b": [
+        3,
+        4
+      ],
+      "shared": [
+        3
+      ]
+    }
+  },
+  {
+    "pdb": "4WK2",
+    "id": "id_4wk2",
+    "split": "valid",
+    "chains": [
+      "A",
+      "B"
+    ],
+    "mapping": {
+      "A": "exact",
+      "B": "exact"
+    },
+    "ligand": "chain C",
+    "total": 875,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        875
+      ]
+    ],
+    "contacts": {
+      "A": [
+        {
+          "concat": 182,
+          "aa": "Y",
+          "auth": 186,
+          "d": 3.37
+        },
+        {
+          "concat": 183,
+          "aa": "F",
+          "auth": 187,
+          "d": 3.14
+        },
+        {
+          "concat": 185,
+          "aa": "Q",
+          "auth": 189,
+          "d": 3.14
+        },
+        {
+          "concat": 217,
+          "aa": "Q",
+          "auth": 221,
+          "d": 3.45
+        },
+        {
+          "concat": 220,
+          "aa": "S",
+          "auth": 224,
+          "d": 3.88
+        },
+        {
+          "concat": 223,
+          "aa": "D",
+          "auth": 227,
+          "d": 2.59
+        }
+      ],
+      "B": [
+        {
+          "concat": 563,
+          "aa": "S",
+          "auth": 132,
+          "d": 3.33
+        },
+        {
+          "concat": 564,
+          "aa": "Y",
+          "auth": 133,
+          "d": 2.96
+        },
+        {
+          "concat": 565,
+          "aa": "S",
+          "auth": 134,
+          "d": 3.21
+        },
+        {
+          "concat": 654,
+          "aa": "G",
+          "auth": 223,
+          "d": 3.28
+        },
+        {
+          "concat": 655,
+          "aa": "N",
+          "auth": 224,
+          "d": 3.02
+        },
+        {
+          "concat": 656,
+          "aa": "L",
+          "auth": 225,
+          "d": 3.26
+        },
+        {
+          "concat": 657,
+          "aa": "D",
+          "auth": 226,
+          "d": 4.13
+        },
+        {
+          "concat": 658,
+          "aa": "S",
+          "auth": 227,
+          "d": 3.4
+        },
+        {
+          "concat": 660,
+          "aa": "E",
+          "auth": 229,
+          "d": 3.42
+        }
+      ]
+    },
+    "n_contacts": 15,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 182,
+      "hi": 660,
+      "width": 479
+    },
+    "span_fits": [
+      0
+    ],
+    "nearest": {
+      "a": {
+        "concat": 223,
+        "aa": "D",
+        "auth": 227,
+        "d": 2.59
+      },
+      "b": {
+        "concat": 564,
+        "aa": "Y",
+        "auth": 133,
+        "d": 2.96
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        0,
+        1
+      ],
+      "shared": [
+        0
+      ]
+    }
+  },
+  {
+    "pdb": "4Z7N",
+    "id": "id_4z7n",
+    "split": "train",
+    "chains": [
+      "A",
+      "B"
+    ],
+    "mapping": {
+      "A": "exact",
+      "B": "exact"
+    },
+    "ligand": "chain G",
+    "total": 919,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        919
+      ]
+    ],
+    "contacts": {
+      "A": [
+        {
+          "concat": 160,
+          "aa": "F",
+          "auth": 160,
+          "d": 4.08
+        },
+        {
+          "concat": 190,
+          "aa": "Y",
+          "auth": 190,
+          "d": 3.63
+        }
+      ],
+      "B": [
+        {
+          "concat": 574,
+          "aa": "S",
+          "auth": 121,
+          "d": 3.22
+        },
+        {
+          "concat": 575,
+          "aa": "Y",
+          "auth": 122,
+          "d": 2.89
+        },
+        {
+          "concat": 576,
+          "aa": "S",
+          "auth": 123,
+          "d": 3.14
+        },
+        {
+          "concat": 666,
+          "aa": "S",
+          "auth": 213,
+          "d": 4.5
+        },
+        {
+          "concat": 667,
+          "aa": "R",
+          "auth": 214,
+          "d": 3.73
+        },
+        {
+          "concat": 668,
+          "aa": "N",
+          "auth": 215,
+          "d": 3.04
+        },
+        {
+          "concat": 669,
+          "aa": "R",
+          "auth": 216,
+          "d": 3.49
+        },
+        {
+          "concat": 670,
+          "aa": "D",
+          "auth": 217,
+          "d": 4.26
+        },
+        {
+          "concat": 671,
+          "aa": "A",
+          "auth": 218,
+          "d": 3.34
+        },
+        {
+          "concat": 673,
+          "aa": "E",
+          "auth": 220,
+          "d": 2.79
+        }
+      ]
+    },
+    "n_contacts": 12,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 160,
+      "hi": 673,
+      "width": 514
+    },
+    "span_fits": [
+      0
+    ],
+    "nearest": {
+      "a": {
+        "concat": 190,
+        "aa": "Y",
+        "auth": 190,
+        "d": 3.63
+      },
+      "b": {
+        "concat": 673,
+        "aa": "E",
+        "auth": 220,
+        "d": 2.79
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        0,
+        1
+      ],
+      "shared": [
+        0
+      ]
+    }
+  },
+  {
+    "pdb": "4Z7O",
+    "id": "id_4z7o",
+    "split": "train",
+    "chains": [
+      "A",
+      "B"
+    ],
+    "mapping": {
+      "A": "exact",
+      "B": "exact"
+    },
+    "ligand": "chain G",
+    "total": 919,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        919
+      ]
+    ],
+    "contacts": {
+      "A": [
+        {
+          "concat": 160,
+          "aa": "F",
+          "auth": 160,
+          "d": 4.28
+        },
+        {
+          "concat": 190,
+          "aa": "Y",
+          "auth": 190,
+          "d": 3.66
+        }
+      ],
+      "B": [
+        {
+          "concat": 574,
+          "aa": "S",
+          "auth": 121,
+          "d": 2.85
+        },
+        {
+          "concat": 575,
+          "aa": "Y",
+          "auth": 122,
+          "d": 2.56
+        },
+        {
+          "concat": 576,
+          "aa": "S",
+          "auth": 123,
+          "d": 3.04
+        },
+        {
+          "concat": 666,
+          "aa": "S",
+          "auth": 213,
+          "d": 4.2
+        },
+        {
+          "concat": 667,
+          "aa": "R",
+          "auth": 214,
+          "d": 3.72
+        },
+        {
+          "concat": 668,
+          "aa": "N",
+          "auth": 215,
+          "d": 2.91
+        },
+        {
+          "concat": 669,
+          "aa": "R",
+          "auth": 216,
+          "d": 3.27
+        },
+        {
+          "concat": 670,
+          "aa": "D",
+          "auth": 217,
+          "d": 4.37
+        },
+        {
+          "concat": 671,
+          "aa": "A",
+          "auth": 218,
+          "d": 3.22
+        },
+        {
+          "concat": 673,
+          "aa": "E",
+          "auth": 220,
+          "d": 2.85
+        }
+      ]
+    },
+    "n_contacts": 12,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 160,
+      "hi": 673,
+      "width": 514
+    },
+    "span_fits": [
+      0
+    ],
+    "nearest": {
+      "a": {
+        "concat": 190,
+        "aa": "Y",
+        "auth": 190,
+        "d": 3.66
+      },
+      "b": {
+        "concat": 575,
+        "aa": "Y",
+        "auth": 122,
+        "d": 2.56
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        0,
+        1
+      ],
+      "shared": [
+        0
+      ]
+    }
+  },
+  {
+    "pdb": "4Z7Q",
+    "id": "id_4z7q",
+    "split": "train",
+    "chains": [
+      "A",
+      "B"
+    ],
+    "mapping": {
+      "A": "exact",
+      "B": "exact"
+    },
+    "ligand": "chain G",
+    "total": 1350,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        1050
+      ],
+      [
+        700,
+        1350
+      ]
+    ],
+    "contacts": {
+      "A": [
+        {
+          "concat": 160,
+          "aa": "F",
+          "auth": 160,
+          "d": 4.39
+        },
+        {
+          "concat": 190,
+          "aa": "Y",
+          "auth": 190,
+          "d": 3.7
+        }
+      ],
+      "B": [
+        {
+          "concat": 575,
+          "aa": "S",
+          "auth": 121,
+          "d": 2.92
+        },
+        {
+          "concat": 576,
+          "aa": "Y",
+          "auth": 122,
+          "d": 2.83
+        },
+        {
+          "concat": 577,
+          "aa": "S",
+          "auth": 123,
+          "d": 2.88
+        },
+        {
+          "concat": 667,
+          "aa": "S",
+          "auth": 213,
+          "d": 4.23
+        },
+        {
+          "concat": 668,
+          "aa": "R",
+          "auth": 214,
+          "d": 3.55
+        },
+        {
+          "concat": 669,
+          "aa": "N",
+          "auth": 215,
+          "d": 3.01
+        },
+        {
+          "concat": 670,
+          "aa": "R",
+          "auth": 216,
+          "d": 3.23
+        },
+        {
+          "concat": 671,
+          "aa": "D",
+          "auth": 217,
+          "d": 4.2
+        },
+        {
+          "concat": 672,
+          "aa": "A",
+          "auth": 218,
+          "d": 3.58
+        },
+        {
+          "concat": 674,
+          "aa": "E",
+          "auth": 220,
+          "d": 3.03
+        }
+      ]
+    },
+    "n_contacts": 12,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 160,
+      "hi": 674,
+      "width": 515
+    },
+    "span_fits": [
+      0
+    ],
+    "nearest": {
+      "a": {
+        "concat": 190,
+        "aa": "Y",
+        "auth": 190,
+        "d": 3.7
+      },
+      "b": {
+        "concat": 576,
+        "aa": "Y",
+        "auth": 122,
+        "d": 2.83
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        0,
+        1
+      ],
+      "shared": [
+        0
+      ]
+    }
+  },
+  {
+    "pdb": "3NIF",
+    "id": "id_3nif",
+    "split": "train",
+    "chains": [
+      "A",
+      "B"
+    ],
+    "mapping": {
+      "A": "exact",
+      "B": "exact"
+    },
+    "ligand": "NIF A455",
+    "total": 1353,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        1050
+      ],
+      [
+        700,
+        1353
+      ]
+    ],
+    "contacts": {
+      "A": [
+        {
+          "concat": 159,
+          "aa": "D",
+          "auth": 159,
+          "d": 4.16
+        },
+        {
+          "concat": 160,
+          "aa": "F",
+          "auth": 160,
+          "d": 3.22
+        },
+        {
+          "concat": 161,
+          "aa": "S",
+          "auth": 161,
+          "d": 4.43
+        },
+        {
+          "concat": 189,
+          "aa": "Y",
+          "auth": 189,
+          "d": 3.52
+        },
+        {
+          "concat": 190,
+          "aa": "Y",
+          "auth": 190,
+          "d": 3.39
+        },
+        {
+          "concat": 192,
+          "aa": "L",
+          "auth": 192,
+          "d": 3.11
+        },
+        {
+          "concat": 224,
+          "aa": "D",
+          "auth": 224,
+          "d": 2.81
+        },
+        {
+          "concat": 225,
+          "aa": "S",
+          "auth": 225,
+          "d": 3.1
+        },
+        {
+          "concat": 231,
+          "aa": "F",
+          "auth": 231,
+          "d": 3.57
+        }
+      ],
+      "B": [
+        {
+          "concat": 670,
+          "aa": "R",
+          "auth": 216,
+          "d": 4.37
+        },
+        {
+          "concat": 672,
+          "aa": "A",
+          "auth": 218,
+          "d": 3.99
+        }
+      ]
+    },
+    "n_contacts": 11,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 159,
+      "hi": 672,
+      "width": 514
+    },
+    "span_fits": [
+      0
+    ],
+    "nearest": {
+      "a": {
+        "concat": 224,
+        "aa": "D",
+        "auth": 224,
+        "d": 2.81
+      },
+      "b": {
+        "concat": 672,
+        "aa": "A",
+        "auth": 218,
+        "d": 3.99
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        0,
+        1
+      ],
+      "shared": [
+        0
+      ]
+    }
+  },
+  {
+    "pdb": "3V4V",
+    "id": "id_3v4v",
+    "split": "train",
+    "chains": [
+      "A",
+      "B"
+    ],
+    "mapping": {
+      "A": "exact",
+      "B": "exact"
+    },
+    "ligand": "0DU B4000",
+    "total": 1384,
+    "windows": [
+      [
+        0,
+        700
+      ],
+      [
+        350,
+        1050
+      ],
+      [
+        700,
+        1384
+      ]
+    ],
+    "contacts": {
+      "A": [
+        {
+          "concat": 187,
+          "aa": "Y",
+          "auth": 187,
+          "d": 3.24
+        },
+        {
+          "concat": 214,
+          "aa": "F",
+          "auth": 214,
+          "d": 3.43
+        }
+      ],
+      "B": [
+        {
+          "concat": 643,
+          "aa": "S",
+          "auth": 142,
+          "d": 2.91
+        },
+        {
+          "concat": 644,
+          "aa": "Y",
+          "auth": 143,
+          "d": 3.08
+        },
+        {
+          "concat": 645,
+          "aa": "S",
+          "auth": 144,
+          "d": 4.27
+        },
+        {
+          "concat": 697,
+          "aa": "P",
+          "auth": 196,
+          "d": 3.42
+        },
+        {
+          "concat": 698,
+          "aa": "C",
+          "auth": 197,
+          "d": 4.44
+        },
+        {
+          "concat": 699,
+          "aa": "P",
+          "auth": 198,
+          "d": 3.82
+        },
+        {
+          "concat": 735,
+          "aa": "G",
+          "auth": 234,
+          "d": 3.45
+        },
+        {
+          "concat": 736,
+          "aa": "N",
+          "auth": 235,
+          "d": 2.84
+        },
+        {
+          "concat": 737,
+          "aa": "L",
+          "auth": 236,
+          "d": 2.98
+        },
+        {
+          "concat": 738,
+          "aa": "D",
+          "auth": 237,
+          "d": 3.15
+        },
+        {
+          "concat": 739,
+          "aa": "S",
+          "auth": 238,
+          "d": 2.19
+        },
+        {
+          "concat": 741,
+          "aa": "E",
+          "auth": 240,
+          "d": 2.8
+        }
+      ]
+    },
+    "n_contacts": 14,
+    "ligand_touches_both": true,
+    "span": {
+      "lo": 187,
+      "hi": 741,
+      "width": 555
+    },
+    "span_fits": [],
+    "nearest": {
+      "a": {
+        "concat": 187,
+        "aa": "Y",
+        "auth": 187,
+        "d": 3.24
+      },
+      "b": {
+        "concat": 739,
+        "aa": "S",
+        "auth": 238,
+        "d": 2.19
+      },
+      "w_a": [
+        0
+      ],
+      "w_b": [
+        1,
+        2
+      ],
+      "shared": []
+    }
+  }
+]

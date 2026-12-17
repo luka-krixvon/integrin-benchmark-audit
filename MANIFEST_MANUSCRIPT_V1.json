@@ -1,0 +1,109 @@
+{
+ "created_utc": "2026-12-03T17:39:41Z",
+ "schema": "integrin-benchmark-audit/manuscript/1",
+ "study": "integrin-selectivity-benchmark-audit",
+ "note": "First complete manuscript draft plus every script, input table and figure that produces a number appearing in it. Stamped before submission, before any preprint, and before the code repository is made public, to fix the date of the three findings: the ligand-blind ceiling, the zero-discriminative-power core subset, and the 581-residue construct-length cliff.",
+ "entries": [
+  {
+   "path": "manuscript_v1_20261204.md",
+   "sha256": "6c4b1df60b0ee32697b431153c4b54ca12a6c64f8f92e9c78a12e07e37454cd9",
+   "bytes": 59400
+  },
+  {
+   "path": "論文架構_轉向後_20261203.md",
+   "sha256": "f52175e0378c79f03599332f6f677ed5ed2fff1f21383edf1b3275fc7c06b1fb",
+   "bytes": 97793
+  },
+  {
+   "path": "blind_baseline_diagnostics.py",
+   "sha256": "7011360d0a5ad1e826b0b648e0e8de0f84649d82bfe85d1d6245ca57c9268856",
+   "bytes": 16715
+  },
+  {
+   "path": "leave_one_cluster_out.py",
+   "sha256": "db6a9be51e9e5b6b11a1eddb10f445ecd897944faee025d73587b1930aa5cb5b",
+   "bytes": 16433
+  },
+  {
+   "path": "near_duplicate_check.py",
+   "sha256": "6673991dcec82a197705dfc429be143534efae3b697375fa6da0b5ef87737f40",
+   "bytes": 6687
+  },
+  {
+   "path": "window_threshold_scan.py",
+   "sha256": "9b922ec3a38532d93beda1ad27be5e7d36ffd75c737c49bf7de0f7cd446d6ae5",
+   "bytes": 11570
+  },
+  {
+   "path": "phase0_rdkit_gate.py",
+   "sha256": "6e88c4f71b125fd423703b6e240084fd156c33300ab9cfc2eb1d65c7f3dbd570",
+   "bytes": 11933
+  },
+  {
+   "path": "make_figures.py",
+   "sha256": "2d4c0a4ab913cda1bc756ccb4f87479788f470c4b8d1f8b7ded2d9764ac2bec4",
+   "bytes": 25312
+  },
+  {
+   "path": "make_toc_graphic.py",
+   "sha256": "580d90d1c29bb595ac620718e49d097277d80dceb5c3ca410d9fddda7dd4617f",
+   "bytes": 12412
+  },
+  {
+   "path": "kapp2017_IC50_matrix.csv",
+   "sha256": "bfc76ac0637aaba0ead2cfeb4c2c9648e5d4116d2de94c5e4ad7ecbc850894e7",
+   "bytes": 14144
+  },
+  {
+   "path": "ligands.csv",
+   "sha256": "6a83231873207f4802eb71a0606c761c9615f97c4234ac23d54228fced7c81f1",
+   "bytes": 11550
+  },
+  {
+   "path": "table1_pairwise_diagnostics.csv",
+   "sha256": "51b8163b3db3095fb944bcf84f91fabd77ea698f08172721efc2391b3427e219",
+   "bytes": 1620
+  },
+  {
+   "path": "kapp2017_SI解讀_20261203.md",
+   "sha256": "4eed272b42804b5541480972f8a6e7c390ce6c5accfa910b652ada5481e1ba6e",
+   "bytes": 18705
+  },
+  {
+   "path": "LOCO_結果_20261204.txt",
+   "sha256": "6004458206314bad2d16604cece98f7229e00b969bb6a93d0431655a7c89dd91",
+   "bytes": 6383
+  },
+  {
+   "path": "figure_captions.md",
+   "sha256": "452a9af4edc2c6d1c59447b6c5895311dd0c4e58066628263683137f56f986cf",
+   "bytes": 1813
+  },
+  {
+   "path": "fig1_blind_ceiling_distribution.pdf",
+   "sha256": "ea441d255243b27e0a57516c42e9fa332a7dfcfaac39df269874dbac851ecaf8",
+   "bytes": 17659
+  },
+  {
+   "path": "fig2_subset_selection_two_axes.pdf",
+   "sha256": "a4695d3100fd3f6702ed32afa274a9ef9bb1a9c0844df53144b212c8d0d092f0",
+   "bytes": 26057
+  },
+  {
+   "path": "fig3_window_threshold.pdf",
+   "sha256": "e3c0f17e636bc4c53c49d65f961b9f47520df2dca26236d4ed428322ec255c7d",
+   "bytes": 33295
+  },
+  {
+   "path": "toc_graphic.tif",
+   "sha256": "72ea5f450ea1a3c1391a4f75501986079accc639b163a957eb9c76f3f17411c8",
+   "bytes": 65040
+  },
+  {
+   "path": "toc_graphic.eps",
+   "sha256": "0284a578543b29a74c01b29efe8cbdc4159f193acfd6a01ec1f821b4790fedb2",
+   "bytes": 30426
+  }
+ ],
+ "n_entries": 20
+}

@@ -1,0 +1,22 @@
+# Two environments are required; they are deliberately NOT merged, because the
+# RDKit build and the matplotlib build used here live in different interpreters
+# on the author's machine. See README.md, "Reproducing the results".
+#
+# ---- Environment A: analysis + figures (python 3.11.15) -------------------
+numpy==2.2.6
+matplotlib==3.10.9
+#
+# ---- Environment B: cheminformatics only (python 3.11.15) -----------------
+# Needed by phase0_rdkit_gate.py and near_duplicate_check.py
+# rdkit==2026.9.3
+# numpy==2.4.6
+# pillow==13.0.0
+#
+# pymol-open-source==3.2.0a0
+#   render_structure_panel.py only. It draws the structural panel that
+#   make_figure4.py reads back as fig4a_struct.png, which is committed, so this
+#   package is needed only to redraw that panel from coordinates.
+#
+# No other third-party package is imported anywhere in this repository. Everything
+# else (csv, json, math, itertools, statistics, hashlib, ...) is stdlib. An earlier
+# version of this file made that claim while omitting PyMOL.

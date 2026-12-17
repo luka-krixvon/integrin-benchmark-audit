@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.DS_Store
+out*.txt
+
+# Internal working records - not published with the paper. The patterns are
+# Chinese because the filenames are.
+*原文核對*
+*改稿紀錄*
+*重大發現*
+稿件_審閱版*.pdf
+manuscript_v1_*.md
+*.bak-*
+
+# The manuscript itself, in either form. The journal's prior-publication policy
+# permits a preprint only on a recognised preprint server, so no copy of the
+# paper belongs in this repository; prepare_submission.py writes the submission
+# copy next to the working draft, outside it.
+manuscript_submission.md
+
+# The submission-preparation script. It reads the manuscript and writes the
+# submission copy, and neither of those belongs here, so in a clone it has
+# nothing to run on. Kept out rather than shipped broken.
+prepare_submission.py
+
+# TOC graphic: the journal takes TIF/EPS; the PNG is a working-copy by-product.
+toc_graphic.png
+figS1_permutation_nulls.png

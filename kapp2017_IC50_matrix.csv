@@ -1,0 +1,298 @@
+# Kapp et al. 2017, Sci Rep 7:39805, DOI 10.1038/srep39805 (CC BY 4.0, open access)
+# "A Comprehensive Evaluation of the Activity and Selectivity Profile of Ligands for RGD-binding Integrins"
+# Source: Table 1 (29 ligands) and Table 2 (5 functionalised compounds). Neither table
+#   exists in machine-readable form in the published paper.
+#
+# === v2, finalised 2026-12-03 after an independent re-transcription and a two-way check ===
+# Transcribed from: the Nature publisher PDF (https://www.nature.com/articles/srep39805.pdf),
+#   pages 3 and 4. Both tables are vector-drawn in that PDF, not raster; they were rendered
+#   at 600 dpi and cut into high-resolution tiles for reading: 10 for Table 1, and
+#   Table 2 read in 3 overlapping views. (An earlier version of this header said
+#   "12 tiles" and then accounted for 10 + 3; the tiling itself was not recorded at
+#   the time, so the reader allocation below -- which was -- is what we state.)
+#   Verified: scaled down to the size of the PMC table JPEGs, the rendering differs from them
+#   by zero pixels after binarisation, for both tables. The PMC images and the published
+#   version therefore do not diverge. Europe PMC lists no erratum or correction.
+# How it was checked: 45 blind readers who could not see each other's work (36 reading 10
+#   tiles for Table 1, 9 reading 3 views for Table 2). Cell-by-cell majority vote, then a
+#   cell-by-cell comparison against the v1 transcription. All 204 values agree; the readers
+#   disagreed on exactly one cell, which was adjudicated. The `highlighted` column was derived
+#   independently from raw pixel greyscale and matches the 45 readers' reports 100%.
+#
+# Units: nM. IC50 values come from a competitive ELISA (from 20 uM, 1:5 dilutions down to
+#   6.4 nM), each subtype using its own natural ligand as the immobilised competitor, and
+#   every value referenced to that subtype's internal standard - so absolute values are NOT
+#   on one common scale across subtypes.
+# censored=1 marks a value printed as "> 10000" in the source: the upper measurement bound
+#   set by the highest concentration reached in the well, 10 uM: the series starts at 20 uM
+#   and 50 uL of it is combined with an equal volume, so 10000 nM is the ceiling the assay
+#   can report, not an arbitrary cut. For those rows
+#   ic50_nM is recorded as 10000 and sd_nM is left empty.
+# ligand = an identifier suitable for programmatic matching; ligand_as_printed = exactly as
+#   the table prints it, footnote asterisks included.
+#   The original table uses italics to carry chemical meaning (c = cyclo-, phgiso, and so on),
+#   which CSV cannot preserve; consult the source when using that column.
+# highlighted = the subtype shaded grey in the original table (the caption calls it the
+#   "specificity or subtype with the lowest IC50-value"). Note that all six cells of the
+#   Echistatin row are shaded, which does not fit that description; read it as a marker for
+#   the reference compound.
+# table: 1=Table 1, 2=Table 2 (functionalised)
+#
+# !! The `ref` column gives the provenance of the COMPOUND, not of the number. The source
+#   states plainly: "we consider that a direct comparison under identical conditions is very
+#   important and thus only represent the data determined during this work". Every cell is
+#   first-hand data the group measured on one uniform ELISA panel. Treating `ref` as the source
+#   of the values would mislabel a primary table as a secondary compilation. (This has already
+#   happened in the literature: PMC11313252 reports fluciclatide as "EA-Hy926 Ki = 2.3 nM",
+#   taking the cell line from Indrevoll 2006 and the number from Table 2 of this paper.)
+#
+# ! Internal contradictions in the source paper: an initial reading on 2026-12-03 judged all
+#   four cases to be "table right, text wrong". Two of those four were WITHDRAWN on review
+#   the same day. The initial reading made one systematic error: having established that `ref`
+#   gives compound provenance and that every cell is Kapp's own measurement, it nevertheless
+#   compared table values against numbers in the cited original papers. Since the values do
+#   not come from those papers, the comparison was never valid. What follows is the reviewed
+#   version. The two upheld adjudications now rest ONLY on internal evidence - the table and
+#   the body text of the same paper - and on no external source.
+#
+#   [UPHELD] alpha-v beta-6 range for the cyclic peptides: the text says "49-75 nM", while the
+#       same batch of cyclic peptides reads 49 / 55 / 86 / 121 in the table.
+#       Adjudication: the table is right; the upper bound of 75 in the text should be 121. The
+#       basis is purely internal consistency - in the same passage the alpha-v beta-3 (1.5-6),
+#       alpha-v beta-5 (250-503) and alpha-5 beta-1 (141-236) ranges all match the table, and
+#       only this one does not.
+#   [UPHELD] NC100717 / alpha-v beta-5: the table gives 16.7 +/- 2.1, the text says
+#       "alpha-v beta-5 (41 nM) in our test system".
+#       Adjudication: the table is right; 41 looks like a copy slipped across cells. Basis:
+#       41 +/- 2.9 is the only value in the whole paper in the 40-42 range, and it sits at
+#       F-Galacto-c(RGDfK) / alpha-5 beta-1 in Table 2. A control shows the text is usually
+#       accurate - the same passage says of RGD-10 that "the alpha-v beta-5 affinity drops to
+#       102 nM", and the table reads exactly 102 +/- 11.
+#   [WITHDRAWN] Eptifibatide / alpha-IIb beta-3: the table gives 2.44 +/- 0.45, the text says
+#       "Eptifibatide (2.8 nM)". But 2.44 + 0.45 = 2.89, so the text value falls inside the
+#       table's own SD, and Tirofiban's 1.3 in the same passage matches the table exactly.
+#       This is not a contradiction. The initial claim that "2.8 cannot be an experimental
+#       value and can only be a misstatement of this table" over-read the evidence; withdrawn.
+#   [WITHDRAWN] RTDLDSLRT / alpha-v beta-8: the internal standard is declared at 100 nM while
+#       the table measures 320 +/- 25. The initial reading called this "a mis-attributed source,
+#       since Kraft 1999 never measured alpha-v beta-8" - which is wrong. Kapp's Methods state
+#       it explicitly, twice in the paper: "The following compounds were used as internal
+#       standards: ... linear peptide RTDLDSLRT (alpha-v beta-6 - 33 nM; alpha-v beta-8 - 100
+#       nM) ...", adding that "All determined IC50 were referenced to the activity of the
+#       internal standard". The figure is Kapp's own laboratory's declared standard, not a
+#       quotation from Kraft, so "Kraft did not measure alpha-v beta-8" does not contradict it
+#       at all. A declared standard and a tabulated measurement are free to differ, and do for
+#       alpha-v beta-6 as well: 33 against 29.5. Corroboration: Meena 2020 (BMCL) independently
+#       lists the same peptide at alpha-v beta-6 33 nM / alpha-v beta-8 100 nM. Writing the
+#       initial reading into a manuscript would have levelled an unfounded accusation at a
+#       published paper.
+#   Corrected conclusion: two cases are a copy slip or a typo in the body text, and two initial
+#   readings were themselves wrong. The 204 tabulated values are unaffected; not one was changed.
+#   - The Table 2 caption defines a ** footnote (= Peg), but no name in that table is printed
+#     with **.
+#   - Drug-name spelling: the table prints "Flucilatide"; the generic name is fluciclatide.
+ligand,ligand_as_printed,integrin,ic50_nM,sd_nM,censored,table,ref,highlighted
+Echistatin,Echistatin,avb3,0.46,0.14,0,1,"58,59",1
+Echistatin,Echistatin,avb5,1.4,0.2,0,1,"58,59",1
+Echistatin,Echistatin,avb6,13.7,0.3,0,1,"58,59",1
+Echistatin,Echistatin,avb8,12.8,2.5,0,1,"58,59",1
+Echistatin,Echistatin,a5b1,0.57,0.19,0,1,"58,59",1
+Echistatin,Echistatin,aIIbb3,0.90,0.24,0,1,"58,59",1
+RGD,RGD,avb3,89,12,0,1,,1
+RGD,RGD,avb5,440,65,0,1,,0
+RGD,RGD,avb6,10000,,1,1,,0
+RGD,RGD,avb8,10000,,1,1,,0
+RGD,RGD,a5b1,335,40,0,1,,1
+RGD,RGD,aIIbb3,10000,,1,1,,0
+RGDS,RGDS,avb3,45,5,0,1,,1
+RGDS,RGDS,avb5,433,34,0,1,,0
+RGDS,RGDS,avb6,10000,,1,1,,0
+RGDS,RGDS,avb8,10000,,1,1,,0
+RGDS,RGDS,a5b1,181,23,0,1,,1
+RGDS,RGDS,aIIbb3,10000,,1,1,,0
+GRGD,GRGD,avb3,55,7,0,1,,1
+GRGD,GRGD,avb5,580,23,0,1,,0
+GRGD,GRGD,avb6,10000,,1,1,,0
+GRGD,GRGD,avb8,10000,,1,1,,0
+GRGD,GRGD,a5b1,137,14,0,1,,1
+GRGD,GRGD,aIIbb3,10000,,1,1,,0
+GRGDS,GRGDS,avb3,28,3,0,1,,1
+GRGDS,GRGDS,avb5,260,42,0,1,,0
+GRGDS,GRGDS,avb6,1480,162,0,1,,0
+GRGDS,GRGDS,avb8,10000,,1,1,,0
+GRGDS,GRGDS,a5b1,77,8,0,1,,1
+GRGDS,GRGDS,aIIbb3,10000,,1,1,,0
+GRGDSP,GRGDSP,avb3,13.7,0.3,0,1,,1
+GRGDSP,GRGDSP,avb5,167,39,0,1,,0
+GRGDSP,GRGDSP,avb6,693,40,0,1,,0
+GRGDSP,GRGDSP,avb8,10000,,1,1,,0
+GRGDSP,GRGDSP,a5b1,51,8,0,1,,1
+GRGDSP,GRGDSP,aIIbb3,10000,,1,1,,0
+GRGDSPK,GRGDSPK,avb3,12.2,0.1,0,1,,1
+GRGDSPK,GRGDSPK,avb5,201,32,0,1,,0
+GRGDSPK,GRGDSPK,avb6,1030,242,0,1,,0
+GRGDSPK,GRGDSPK,avb8,10000,,1,1,,0
+GRGDSPK,GRGDSPK,a5b1,66,6,0,1,,1
+GRGDSPK,GRGDSPK,aIIbb3,10000,,1,1,,0
+GRGDNP,GRGDNP,avb3,45,12,0,1,63,1
+GRGDNP,GRGDNP,avb5,506,120,0,1,63,0
+GRGDNP,GRGDNP,avb6,10000,,1,1,63,0
+GRGDNP,GRGDNP,avb8,10000,,1,1,63,0
+GRGDNP,GRGDNP,a5b1,34,3,0,1,63,1
+GRGDNP,GRGDNP,aIIbb3,10000,,1,1,63,0
+GRGDTP,GRGDTP,avb3,28,5,0,1,64,1
+GRGDTP,GRGDTP,avb5,423,65,0,1,64,0
+GRGDTP,GRGDTP,avb6,10000,,1,1,64,0
+GRGDTP,GRGDTP,avb8,10000,,1,1,64,0
+GRGDTP,GRGDTP,a5b1,84,12,0,1,64,1
+GRGDTP,GRGDTP,aIIbb3,10000,,1,1,64,0
+c(RGDfV),c(RGDfV),avb3,1.54,0.12,0,1,"26,25",1
+c(RGDfV),c(RGDfV),avb5,250,15,0,1,"26,25",0
+c(RGDfV),c(RGDfV),avb6,49,5,0,1,"26,25",0
+c(RGDfV),c(RGDfV),avb8,10000,,1,1,"26,25",0
+c(RGDfV),c(RGDfV),a5b1,200,41,0,1,"26,25",1
+c(RGDfV),c(RGDfV),aIIbb3,10000,,1,1,"26,25",0
+Cilengitide,Cilengitide,avb3,0.61,0.06,0,1,"30,31",1
+Cilengitide,Cilengitide,avb5,8.4,2.1,0,1,"30,31",1
+Cilengitide,Cilengitide,avb6,2050,640,0,1,"30,31",0
+Cilengitide,Cilengitide,avb8,2350,438,0,1,"30,31",0
+Cilengitide,Cilengitide,a5b1,14.9,3.1,0,1,"30,31",1
+Cilengitide,Cilengitide,aIIbb3,5400,814,0,1,"30,31",0
+c(RGDfK),c(RGDfK),avb3,2.25,0.34,0,1,77,1
+c(RGDfK),c(RGDfK),avb5,340,24,0,1,77,0
+c(RGDfK),c(RGDfK),avb6,55,9,0,1,77,1
+c(RGDfK),c(RGDfK),avb8,5200,670,0,1,77,0
+c(RGDfK),c(RGDfK),a5b1,141,15,0,1,77,0
+c(RGDfK),c(RGDfK),aIIbb3,10000,,1,1,77,0
+c(RGDyK),c(RGDyK),avb3,3.8,0.42,0,1,80,1
+c(RGDyK),c(RGDyK),avb5,503,55,0,1,80,0
+c(RGDyK),c(RGDyK),avb6,86,7,0,1,80,1
+c(RGDyK),c(RGDyK),avb8,10000,,1,1,80,0
+c(RGDyK),c(RGDyK),a5b1,236,45,0,1,80,0
+c(RGDyK),c(RGDyK),aIIbb3,10000,,1,1,80,0
+c(RGDfC),c(RGDfC),avb3,6.3,0.5,0,1,81,1
+c(RGDfC),c(RGDfC),avb5,433,23,0,1,81,0
+c(RGDfC),c(RGDfC),avb6,121,10,0,1,81,1
+c(RGDfC),c(RGDfC),avb8,10000,,1,1,81,0
+c(RGDfC),c(RGDfC),a5b1,215,55,0,1,81,0
+c(RGDfC),c(RGDfC),aIIbb3,10000,,1,1,81,0
+sn243,sn243,avb3,0.65,0.05,0,1,37,1
+sn243,sn243,avb5,199,21,0,1,37,0
+sn243,sn243,avb6,10000,,1,1,37,0
+sn243,sn243,avb8,10000,,1,1,37,0
+sn243,sn243,a5b1,108,27.5,0,1,37,0
+sn243,sn243,aIIbb3,10000,,1,1,37,0
+RGD-4C,RGD-4C,avb3,8.3,2.1,0,1,83,1
+RGD-4C,RGD-4C,avb5,46,11,0,1,83,0
+RGD-4C,RGD-4C,avb6,380,44,0,1,83,0
+RGD-4C,RGD-4C,avb8,10000,,1,1,83,0
+RGD-4C,RGD-4C,a5b1,244,37,0,1,83,0
+RGD-4C,RGD-4C,aIIbb3,10000,,1,1,83,0
+RGD10 (RGD-2C),RGD10 (RGD-2C),avb3,10.3,2.9,0,1,84,1
+RGD10 (RGD-2C),RGD10 (RGD-2C),avb5,102,11,0,1,84,0
+RGD10 (RGD-2C),RGD10 (RGD-2C),avb6,278,34,0,1,84,0
+RGD10 (RGD-2C),RGD10 (RGD-2C),avb8,10000,,1,1,84,0
+RGD10 (RGD-2C),RGD10 (RGD-2C),a5b1,133,52,0,1,84,0
+RGD10 (RGD-2C),RGD10 (RGD-2C),aIIbb3,10000,,1,1,84,0
+NC100717,NC100717,avb3,1.1,0.1,0,1,85,1
+NC100717,NC100717,avb5,16.7,2.1,0,1,85,1
+NC100717,NC100717,avb6,10000,,1,1,85,0
+NC100717,NC100717,avb8,10000,,1,1,85,0
+NC100717,NC100717,a5b1,820,156,0,1,85,0
+NC100717,NC100717,aIIbb3,10000,,1,1,85,0
+c(phgisoDGRk),c(phgisoDGRk),avb3,10000,,1,1,52,0
+c(phgisoDGRk),c(phgisoDGRk),avb5,10000,,1,1,52,0
+c(phgisoDGRk),c(phgisoDGRk),avb6,18,2.5,0,1,52,1
+c(phgisoDGRk),c(phgisoDGRk),avb8,77,6,0,1,52,0
+c(phgisoDGRk),c(phgisoDGRk),a5b1,9.43,1.33,0,1,52,1
+c(phgisoDGRk),c(phgisoDGRk),aIIbb3,10000,,1,1,52,0
+44b,44b,avb3,10000,,1,1,91,0
+44b,44b,avb5,10000,,1,1,91,0
+44b,44b,avb6,433,101,0,1,91,0
+44b,44b,avb8,37,3,0,1,91,0
+44b,44b,a5b1,2.3,0.02,0,1,91,1
+44b,44b,aIIbb3,10000,,1,1,91,0
+ATN161,ATN161,avb3,10000,,1,1,90,0
+ATN161,ATN161,avb5,10000,,1,1,90,0
+ATN161,ATN161,avb6,3133,591,0,1,90,0
+ATN161,ATN161,avb8,10000,,1,1,90,0
+ATN161,ATN161,a5b1,4.2,0.5,0,1,90,1
+ATN161,ATN161,aIIbb3,10000,,1,1,90,0
+JSM6427,JSM6427,avb3,10000,,1,1,36,0
+JSM6427,JSM6427,avb5,10000,,1,1,36,0
+JSM6427,JSM6427,avb6,23,3.4,0,1,36,0
+JSM6427,JSM6427,avb8,8.2,0.52,0,1,36,1
+JSM6427,JSM6427,a5b1,2.5,0.4,0,1,36,1
+JSM6427,JSM6427,aIIbb3,10000,,1,1,36,0
+RTDLDSLRT,RTDLDSLRT,avb3,6233,540,0,1,93,0
+RTDLDSLRT,RTDLDSLRT,avb5,10000,,1,1,93,0
+RTDLDSLRT,RTDLDSLRT,avb6,29.5,4.5,0,1,93,1
+RTDLDSLRT,RTDLDSLRT,avb8,320,25,0,1,93,0
+RTDLDSLRT,RTDLDSLRT,a5b1,10000,,1,1,93,0
+RTDLDSLRT,RTDLDSLRT,aIIbb3,10000,,1,1,93,0
+A20FMDV2,A20FMDV2,avb3,10000,,1,1,94,0
+A20FMDV2,A20FMDV2,avb5,10000,,1,1,94,0
+A20FMDV2,A20FMDV2,avb6,0.93,0.07,0,1,94,1
+A20FMDV2,A20FMDV2,avb8,45,4.1,0,1,94,0
+A20FMDV2,A20FMDV2,a5b1,10000,,1,1,94,0
+A20FMDV2,A20FMDV2,aIIbb3,10000,,1,1,94,0
+Mol11,Mol11*,avb3,13.2,0.5,0,1,49,1
+Mol11,Mol11*,avb5,530,49,0,1,49,0
+Mol11,Mol11*,avb6,1.32,0.04,0,1,49,1
+Mol11,Mol11*,avb8,18.5,4.3,0,1,49,1
+Mol11,Mol11*,a5b1,3020,410,0,1,49,0
+Mol11,Mol11*,aIIbb3,10000,,1,1,49,0
+c(FRGDLAFp(NMe)K),c(FRGDLAFp(NMe)K),avb3,1200,240,0,1,38,0
+c(FRGDLAFp(NMe)K),c(FRGDLAFp(NMe)K),avb5,10000,,1,1,38,0
+c(FRGDLAFp(NMe)K),c(FRGDLAFp(NMe)K),avb6,0.28,0.019,0,1,38,1
+c(FRGDLAFp(NMe)K),c(FRGDLAFp(NMe)K),avb8,24,3.1,0,1,38,1
+c(FRGDLAFp(NMe)K),c(FRGDLAFp(NMe)K),a5b1,73,6,0,1,38,0
+c(FRGDLAFp(NMe)K),c(FRGDLAFp(NMe)K),aIIbb3,10000,,1,1,38,0
+Eptifibatide,Eptifibatide,avb3,10000,,1,1,95,0
+Eptifibatide,Eptifibatide,avb5,10000,,1,1,95,0
+Eptifibatide,Eptifibatide,avb6,10000,,1,1,95,0
+Eptifibatide,Eptifibatide,avb8,10000,,1,1,95,0
+Eptifibatide,Eptifibatide,a5b1,10000,,1,1,95,0
+Eptifibatide,Eptifibatide,aIIbb3,2.44,0.45,0,1,95,1
+Tirofiban,Tirofiban,avb3,10000,,1,1,96,0
+Tirofiban,Tirofiban,avb5,10000,,1,1,96,0
+Tirofiban,Tirofiban,avb6,10000,,1,1,96,0
+Tirofiban,Tirofiban,avb8,10000,,1,1,96,0
+Tirofiban,Tirofiban,a5b1,10000,,1,1,96,0
+Tirofiban,Tirofiban,aIIbb3,1.3,0.04,0,1,96,1
+GR144053,GR144053,avb3,10000,,1,1,97,0
+GR144053,GR144053,avb5,10000,,1,1,97,0
+GR144053,GR144053,avb6,10000,,1,1,97,0
+GR144053,GR144053,avb8,10000,,1,1,97,0
+GR144053,GR144053,a5b1,10000,,1,1,97,0
+GR144053,GR144053,aIIbb3,18,2.2,0,1,97,1
+F-Galacto-c(RGDfK),F-Galacto-c(RGDfK),avb3,8.2,0.46,0,2,100,1
+F-Galacto-c(RGDfK),F-Galacto-c(RGDfK),avb5,310,39,0,2,100,0
+F-Galacto-c(RGDfK),F-Galacto-c(RGDfK),avb6,840,192,0,2,100,0
+F-Galacto-c(RGDfK),F-Galacto-c(RGDfK),avb8,10000,,1,2,100,0
+F-Galacto-c(RGDfK),F-Galacto-c(RGDfK),a5b1,41,2.9,0,2,100,1
+F-Galacto-c(RGDfK),F-Galacto-c(RGDfK),aIIbb3,10000,,1,2,100,0
+(Ga)NOPO-c(RGDfK),(Ga)NOPO*-c(RGDfK),avb3,1.1,0.09,0,2,101,1
+(Ga)NOPO-c(RGDfK),(Ga)NOPO*-c(RGDfK),avb5,299,36,0,2,101,0
+(Ga)NOPO-c(RGDfK),(Ga)NOPO*-c(RGDfK),avb6,255,64,0,2,101,0
+(Ga)NOPO-c(RGDfK),(Ga)NOPO*-c(RGDfK),avb8,10000,,1,2,101,0
+(Ga)NOPO-c(RGDfK),(Ga)NOPO*-c(RGDfK),a5b1,25,2.1,0,2,101,1
+(Ga)NOPO-c(RGDfK),(Ga)NOPO*-c(RGDfK),aIIbb3,10000,,1,2,101,0
+c(RGDfK)-Peg-MPA,c(RGDfK)-Peg-MPA,avb3,15,1.8,0,2,52,1
+c(RGDfK)-Peg-MPA,c(RGDfK)-Peg-MPA,avb5,390,53,0,2,52,0
+c(RGDfK)-Peg-MPA,c(RGDfK)-Peg-MPA,avb6,422,44,0,2,52,0
+c(RGDfK)-Peg-MPA,c(RGDfK)-Peg-MPA,avb8,10000,,1,2,52,0
+c(RGDfK)-Peg-MPA,c(RGDfK)-Peg-MPA,a5b1,201,31,0,2,52,1
+c(RGDfK)-Peg-MPA,c(RGDfK)-Peg-MPA,aIIbb3,10000,,1,2,52,0
+Flucilatide,Flucilatide,avb3,2.3,0.3,0,2,86,1
+Flucilatide,Flucilatide,avb5,36,5,0,2,86,1
+Flucilatide,Flucilatide,avb6,10000,,1,2,86,0
+Flucilatide,Flucilatide,avb8,10000,,1,2,86,0
+Flucilatide,Flucilatide,a5b1,1170,230,0,2,86,0
+Flucilatide,Flucilatide,aIIbb3,10000,,1,2,86,0
+c(phgisoDGRk)-Peg-MPA,c(phgisoDGRk)-Peg-MPA,avb3,10000,,1,2,52,0
+c(phgisoDGRk)-Peg-MPA,c(phgisoDGRk)-Peg-MPA,avb5,10000,,1,2,52,0
+c(phgisoDGRk)-Peg-MPA,c(phgisoDGRk)-Peg-MPA,avb6,52,4.8,0,2,52,0
+c(phgisoDGRk)-Peg-MPA,c(phgisoDGRk)-Peg-MPA,avb8,10000,,1,2,52,0
+c(phgisoDGRk)-Peg-MPA,c(phgisoDGRk)-Peg-MPA,a5b1,31,3.4,0,2,52,1
+c(phgisoDGRk)-Peg-MPA,c(phgisoDGRk)-Peg-MPA,aIIbb3,10000,,1,2,52,0
