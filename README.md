@@ -173,6 +173,9 @@ drift from the text.
 | `figure_captions.md` | Figure captions for the ten main-text figures, synchronized with the manuscript. |
 | `build_submission_docx.py`, `build_si_bundle.py` | Turn the manuscript Markdown into the submitted DOCX/PDF and the Supporting Information bundle. |
 | `fix_table_widths.py` | Sizes each table's columns from what the cells actually hold, so a column of integers is not given the same width as a column of prose. |
+| `si_assay_conditions.csv` | Assay conditions for all six subtypes: coating protein, coating concentration, internal standard and reference IC50. Written by `export_si.py`. |
+| `si_window_coverage_scan.csv` | Measured and closed-form maximum separation at each of the 350 offsets in the 700/350 tiling, with a column recording agreement. Written by `export_si.py`. |
+| `si_cluster_permutation.csv` | Cluster permutation test over five similarity thresholds and both scoring sets, with the null-distribution summary, each null's 5th percentile and the rejection floor. |
 | `si_cluster_permutation_nulls.csv` | Every permutation draw behind the test above, as a lossless value-and-count histogram. The one-sided p, the 5th percentile and the mass at zero are all recoverable from it. |
 | `make_figure_s1.py`, `figS1_caption.md` | Figure S1 and its caption. The script re-derives each row's statistics from the histogram and prints them, so the figure can be checked against `si_cluster_permutation.csv` without rerunning anything. |
 | `MANIFEST_MANUSCRIPT_V1.json(.ots)` | See "Priority timestamp" below. |
@@ -222,8 +225,8 @@ This panel is provided as `fig4a_struct.png` because `make_figure4.py` reads it 
 an input. A reader without PyMOL, or without the coordinates, can still rebuild
 Figure 10 from the saved panel and its annotation coordinates.
 
-Every file the paper cites as Supporting Information is in English: the four CSV
-tables, the figure captions, and the two data files.
+Every file the paper cites as Supporting Information is in English: the seven CSV
+files, the figure captions, and the figure and table PDFs.
 
 Traditional Chinese remains in three places, and an earlier version of this
 paragraph understated the third. (1) In-code comments throughout. (2) Four saved
