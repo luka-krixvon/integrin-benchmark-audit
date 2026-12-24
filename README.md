@@ -249,7 +249,7 @@ existence on the stamped date can be proven without publishing either.
 
 ## Data provenance and licensing
 
-`kapp2017_IC50_matrix.csv` is transcribed by hand from Tables 1 and 2 of:
+`kapp2017_IC50_matrix.csv` is a transcription of Tables 1 and 2 of:
 
 > Kapp, T. G. et al. A Comprehensive Evaluation of the Activity and Selectivity
 > Profile of Ligands for RGD-binding Integrins. *Sci. Rep.* **7**, 39805 (2017).
@@ -260,10 +260,19 @@ published in any machine-readable form; this transcription is redistributed
 under the same CC BY 4.0 terms, with attribution to the original authors. Any
 transcription error is ours, and the file header records the exact source rows.
 
+The subset printed in the source's first table was transcribed manually by the author;
+the remainder was transcribed by an ensemble of independent language-model instances
+under majority vote, and the two agree on every cell they share. The matrix has not been
+independently adjudicated. The file header records how that check was run, and
+`CORRECTIONS.md` records a 2026-12-24 correction to the wording of that header.
+
 `ligands.csv` is assembled from PubChem, which the U.S. National Library of
 Medicine places in the public domain.
 
-Code in this repository is MIT licensed; see `LICENSE`.
+Code in this repository is MIT licensed; see `LICENSE`. The data files are not covered by
+that licence: `kapp2017_IC50_matrix.csv` is CC BY 4.0 as described above, and `ligands.csv`
+is public domain. The Zenodo record for this repository is registered under CC BY 4.0, the
+more restrictive of the two, so that the attribution owed to Kapp et al. travels with it.
 
 ## Priority timestamp
 
