@@ -4,6 +4,25 @@ Corrections made to this repository after its files were first published, newest
 Each entry states what changed, why, and what it does not change. Nothing here alters a
 measurement or a reported number.
 
+## 2026-12-25 — the same overstatement in the README
+
+**What was wrong.** The README said `kapp2017_IC50_matrix.csv` "is transcribed by hand from
+Tables 1 and 2". That overstates the human share in the same way the matrix header did before
+the correction below, and it does not agree with the manuscript, which states that only the
+subset printed in the source's first table was transcribed manually by the author, the
+remainder by an ensemble of independent language-model instances under majority vote.
+
+**What changed.** That sentence now reads "is a transcription of Tables 1 and 2", and the
+section states who transcribed which part, in the manuscript's own words. The licensing
+paragraph was also extended to say which files the MIT licence does not cover.
+
+**What did not change.** No data file, no number, no result. The transcription itself and its
+check are unchanged.
+
+**Why it was missed on 2026-12-24.** That pass searched for "blind readers" and "readers",
+which the README never used. The lesson for any future pass: search for the claim, not for the
+phrasing — "by hand", "manually", "human" and "independent" all carry it.
+
 ## 2026-12-24 — provenance wording in the matrix header
 
 **What was wrong.** The header of `kapp2017_IC50_matrix.csv` described the transcription
