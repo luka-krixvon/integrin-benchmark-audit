@@ -31,15 +31,16 @@ HEADER = """# Kapp et al. 2017, Sci Rep 7:39805, DOI 10.1038/srep39805 (CC BY 4.
 #   at 600 dpi and cut into high-resolution tiles for reading: 10 for Table 1, and
 #   Table 2 read in 3 overlapping views. (An earlier version of this header said
 #   "12 tiles" and then accounted for 10 + 3; the tiling itself was not recorded at
-#   the time, so the reader allocation below -- which was -- is what we state.)
+#   the time, so the allocation of instances below -- which was -- is what we state.)
 #   Verified: scaled down to the size of the PMC table JPEGs, the rendering differs from them
 #   by zero pixels after binarisation, for both tables. The PMC images and the published
 #   version therefore do not diverge. Europe PMC lists no erratum or correction.
-# How it was checked: 45 blind readers who could not see each other's work (36 reading 10
-#   tiles for Table 1, 9 reading 3 views for Table 2). Cell-by-cell majority vote, then a
-#   cell-by-cell comparison against the v1 transcription. All 204 values agree; the readers
-#   disagreed on exactly one cell, which was adjudicated. The `highlighted` column was derived
-#   independently from raw pixel greyscale and matches the 45 readers' reports 100%.
+# How it was checked: 45 independent language-model instances, none able to see another's
+#   output (36 reading 10 tiles for Table 1, 9 reading 3 views for Table 2). Cell-by-cell
+#   majority vote, then a cell-by-cell comparison against the v1 transcription. All 204
+#   values agree; the instances disagreed on exactly one cell, which was adjudicated. The
+#   `highlighted` column was derived independently from raw pixel greyscale and matches the
+#   45 instances' reports 100%.
 #
 # Units: nM. IC50 values come from a competitive ELISA (from 20 uM, 1:5 dilutions down to
 #   6.4 nM), each subtype using its own natural ligand as the immobilised competitor, and
